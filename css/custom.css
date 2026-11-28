@@ -11894,6 +11894,7 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 	display: flex;
 	align-items: center;
 	gap: 24px;
+	margin-bottom: 16px;
 }
 
 .join-radio-label{

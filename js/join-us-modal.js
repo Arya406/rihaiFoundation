@@ -62,8 +62,7 @@
             '    <button type="button" class="join-modal-close" id="joinModalClose" aria-label="Close modal">&times;</button>' +
             '    <div class="contact-form">' +
             '      <div class="section-title">' +
-            '        <span id="joinModalSubtitle" class="section-sub-title">Volunteer With Us</span>' +
-            '        <h2 id="joinModalTitle">Join as a Volunteer</h2>' +
+            '        <h2 id="joinModalTitle">Join Us</h2>' +
             '      </div>' +
             '      <form id="joinUsVolunteerForm" novalidate>' +
             '        <div class="row">' +
@@ -152,8 +151,6 @@
     function bindModalEvents() {
         var overlay = document.getElementById('joinUsModalOverlay');
         var closeBtn = document.getElementById('joinModalClose');
-        var subtitleEl = document.getElementById('joinModalSubtitle');
-        var titleEl = document.getElementById('joinModalTitle');
         var stateSelect = document.getElementById('joinState');
         var districtSelect = document.getElementById('joinDistrict');
         var batchGroup = document.getElementById('joinBatchYearGroup');
@@ -167,15 +164,11 @@
         function updateJoinTypeUI(type) {
             errorBox.style.display = 'none';
             if (type === 'advocate') {
-                subtitleEl.textContent = 'Advocate With Us';
-                titleEl.textContent = 'Join as an Advocate';
                 batchGroup.classList.add('is-visible');
                 batchGroup.setAttribute('aria-hidden', 'false');
                 batchSelect.disabled = false;
                 batchSelect.required = true;
             } else {
-                subtitleEl.textContent = 'Volunteer With Us';
-                titleEl.textContent = 'Join as a Volunteer';
                 batchGroup.classList.remove('is-visible');
                 batchGroup.setAttribute('aria-hidden', 'true');
                 batchSelect.required = false;
