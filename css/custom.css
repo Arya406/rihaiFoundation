@@ -11915,6 +11915,22 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 	cursor: pointer;
 }
 
+.join-batch-group{
+	overflow: hidden;
+	max-height: 0;
+	opacity: 0;
+	margin-bottom: 0 !important;
+	pointer-events: none;
+	transition: max-height 0.28s ease, opacity 0.22s ease, margin-bottom 0.28s ease;
+}
+
+.join-batch-group.is-visible{
+	max-height: 115px;
+	opacity: 1;
+	margin-bottom: 14px !important;
+	pointer-events: auto;
+}
+
 .join-form-error{
 	background: #fdecea;
 	color: #b71c1c;

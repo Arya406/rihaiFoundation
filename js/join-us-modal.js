@@ -50,17 +50,29 @@
             stateOptions += '<option value="' + state + '">' + state + '</option>';
         });
 
+        var currentYear = new Date().getFullYear();
+        var yearOptions = '<option value="">Select Year</option>';
+        for (var y = currentYear; y >= 1900; y--) {
+            yearOptions += '<option value="' + y + '">' + y + '</option>';
+        }
+
         var modalHTML = '' +
             '<div id="joinUsModalOverlay" class="join-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" style="display:none;">' +
             '  <div class="join-modal-box">' +
             '    <button type="button" class="join-modal-close" id="joinModalClose" aria-label="Close modal">&times;</button>' +
             '    <div class="contact-form">' +
             '      <div class="section-title">' +
-            '        <span class="section-sub-title">Volunteer With Us</span>' +
-            '        <h2 id="joinModalTitle">Join Rihai Foundation</h2>' +
+            '        <span id="joinModalSubtitle" class="section-sub-title">Volunteer With Us</span>' +
+            '        <h2 id="joinModalTitle">Join as a Volunteer</h2>' +
             '      </div>' +
             '      <form id="joinUsVolunteerForm" novalidate>' +
             '        <div class="row">' +
+            '          <div class="form-group col-md-12 mb-4">' +
+            '            <div class="join-radio-inline">' +
+            '              <label class="join-radio-label"><input type="radio" name="joinType" value="volunteer" checked> Volunteer With Us</label>' +
+            '              <label class="join-radio-label"><input type="radio" name="joinType" value="advocate"> Advocate With Us</label>' +
+            '            </div>' +
+            '          </div>' +
             '          <div class="form-group col-md-12 mb-4">' +
             '            <label for="joinName">Full Name *</label>' +
             '            <input type="text" id="joinName" name="name" class="form-control" placeholder="Enter your full name" required>' +
@@ -79,12 +91,9 @@
             '            <label for="joinPhone">Phone Number *</label>' +
             '            <input type="tel" id="joinPhone" name="phone" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="15" required>' +
             '          </div>' +
-            '          <div class="form-group col-md-12 mb-4">' +
-            '            <label>Are you an Advocate? *</label>' +
-            '            <div class="join-radio-inline">' +
-            '              <label class="join-radio-label"><input type="radio" name="isAdvocate" value="Yes" required> Yes</label>' +
-            '              <label class="join-radio-label"><input type="radio" name="isAdvocate" value="No" required> No</label>' +
-            '            </div>' +
+            '          <div id="joinBatchYearGroup" class="form-group col-md-12 mb-4 join-batch-group" aria-hidden="true">' +
+            '            <label for="joinBatchYear">LLB Batch Year *</label>' +
+            '            <select id="joinBatchYear" name="batchYear" class="form-control" disabled>' + yearOptions + '</select>' +
             '          </div>' +
             '          <div class="col-md-12">' +
             '            <div id="joinFormError" class="join-form-error" style="display:none;"></div>' +
@@ -143,12 +152,52 @@
     function bindModalEvents() {
         var overlay = document.getElementById('joinUsModalOverlay');
         var closeBtn = document.getElementById('joinModalClose');
+        var subtitleEl = document.getElementById('joinModalSubtitle');
+        var titleEl = document.getElementById('joinModalTitle');
         var stateSelect = document.getElementById('joinState');
         var districtSelect = document.getElementById('joinDistrict');
+        var batchGroup = document.getElementById('joinBatchYearGroup');
+        var batchSelect = document.getElementById('joinBatchYear');
         var form = document.getElementById('joinUsVolunteerForm');
         var errorBox = document.getElementById('joinFormError');
         var successBox = document.getElementById('joinFormSuccess');
         var resetBtn = document.getElementById('joinResetBtn');
+        var joinTypeRadios = form.querySelectorAll('input[name="joinType"]');
+
+        function updateJoinTypeUI(type) {
+            errorBox.style.display = 'none';
+            if (type === 'advocate') {
+                subtitleEl.textContent = 'Advocate With Us';
+                titleEl.textContent = 'Join as an Advocate';
+                batchGroup.classList.add('is-visible');
+                batchGroup.setAttribute('aria-hidden', 'false');
+                batchSelect.disabled = false;
+                batchSelect.required = true;
+            } else {
+                subtitleEl.textContent = 'Volunteer With Us';
+                titleEl.textContent = 'Join as a Volunteer';
+                batchGroup.classList.remove('is-visible');
+                batchGroup.setAttribute('aria-hidden', 'true');
+                batchSelect.required = false;
+                batchSelect.disabled = true;
+                batchSelect.value = '';
+            }
+        }
+
+        function resetToVolunteer() {
+            form.reset();
+            var volunteerRadio = form.querySelector('input[name="joinType"][value="volunteer"]');
+            if (volunteerRadio) volunteerRadio.checked = true;
+            updateJoinTypeUI('volunteer');
+            districtSelect.innerHTML = '<option value="">Select State First</option>';
+            districtSelect.disabled = true;
+        }
+
+        Array.prototype.forEach.call(joinTypeRadios, function (radio) {
+            radio.addEventListener('change', function () {
+                updateJoinTypeUI(this.value);
+            });
+        });
 
         closeBtn.addEventListener('click', closeModal);
 
@@ -185,12 +234,13 @@
             e.preventDefault();
             errorBox.style.display = 'none';
 
+            var selectedTypeRadio = form.querySelector('input[name="joinType"]:checked');
+            var joinType = selectedTypeRadio ? selectedTypeRadio.value : 'volunteer';
             var name = document.getElementById('joinName').value.trim();
             var state = stateSelect.value.trim();
             var district = districtSelect.value.trim();
             var phone = document.getElementById('joinPhone').value.trim();
-            var advocateRadio = form.querySelector('input[name="isAdvocate"]:checked');
-            var isAdvocate = advocateRadio ? advocateRadio.value : '';
+            var batchYear = batchSelect.value.trim();
 
             if (!name) {
                 showError('Please enter your full name.');
@@ -209,8 +259,8 @@
                 showError('Please enter a valid 10-digit mobile number starting with 6-9.');
                 return;
             }
-            if (!isAdvocate) {
-                showError('Please select whether you are an advocate (Yes or No).');
+            if (joinType === 'advocate' && !batchYear) {
+                showError('Please select your LLB batch year.');
                 return;
             }
 
@@ -221,38 +271,41 @@
                 submitBtn.textContent = 'Submitting...';
             }
 
-            var payload = new URLSearchParams({
-                formType: 'volunteer',
+            var payloadObj = {
+                formType: joinType,
                 fullName: name,
                 state: state,
                 district: district,
                 phone: digitsOnly,
-                advocate: isAdvocate,
                 page: window.location.pathname
-            });
+            };
+            if (joinType === 'advocate') {
+                payloadObj.batchYear = batchYear;
+            }
+            var payload = new URLSearchParams(payloadObj);
 
             fetch(SHEET_URL, {
                 method: 'POST',
                 mode: 'no-cors',
                 body: payload
             }).then(function () {
+                var roleLabel = joinType === 'advocate' ? 'an Advocate' : 'a Volunteer';
                 var messageText =
-                    'Hello Rihai Foundation, I would like to join as a Volunteer:\n' +
+                    'Hello Rihai Foundation, I would like to join as ' + roleLabel + ':\n' +
                     'Name: ' + name + '\n' +
                     'State: ' + state + '\n' +
                     'District: ' + district + '\n' +
-                    'Phone: ' + digitsOnly + '\n' +
-                    'Advocate: ' + isAdvocate;
+                    'Phone: ' + digitsOnly +
+                    (joinType === 'advocate' ? '\nLLB Batch Year: ' + batchYear : '');
 
                 var waUrl = 'https://wa.me/917906996070?text=' + encodeURIComponent(messageText);
 
                 document.getElementById('joinSuccessSummary').textContent =
-                    'Thank you, ' + name + '! Your volunteer application (' + district + ', ' + state + ' | Advocate: ' + isAdvocate + ') has been submitted.';
+                    'Thank you, ' + name + '! Your ' + joinType + ' application (' + district + ', ' + state +
+                    (joinType === 'advocate' ? ' | LLB Batch: ' + batchYear : '') + ') has been submitted.';
                 document.getElementById('joinWhatsAppSendBtn').setAttribute('href', waUrl);
 
-                form.reset();
-                districtSelect.innerHTML = '<option value="">Select State First</option>';
-                districtSelect.disabled = true;
+                resetToVolunteer();
                 form.style.display = 'none';
                 successBox.style.display = 'block';
             }).catch(function () {
@@ -266,9 +319,7 @@
         });
 
         resetBtn.addEventListener('click', function () {
-            form.reset();
-            districtSelect.innerHTML = '<option value="">Select State First</option>';
-            districtSelect.disabled = true;
+            resetToVolunteer();
             errorBox.style.display = 'none';
             successBox.style.display = 'none';
             form.style.display = 'block';
