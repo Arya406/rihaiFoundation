@@ -11711,3 +11711,107 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 	color: #111111 !important;
 	text-decoration: underline !important;
 }
+
+/* Join Us Button Styles Start */
+.header-btn{
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.btn-default.btn-join-us{
+	background: #FFD54F;
+	color: #1a1a1a !important;
+	border: 1px solid #FFD54F;
+}
+
+.btn-default.btn-join-us::before{
+	filter: brightness(0);
+}
+
+.btn-default.btn-join-us:hover{
+	color: #1a1a1a !important;
+}
+
+.btn-default.btn-join-us::after{
+	background: #ffffff;
+}
+
+.btn-default.btn-join-us:hover::before{
+	filter: brightness(0);
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1280px){
+	.header-btn .btn-default{
+		padding: 13px 42px 13px 16px;
+		font-size: 14px;
+	}
+	.header-btn .btn-default::before{
+		right: 14px;
+		width: 16px;
+		height: 16px;
+	}
+	.main-menu ul li{
+		margin: 0 6px;
+	}
+	.main-menu ul li a{
+		font-size: 15px;
+		padding: 10px 6px !important;
+	}
+}
+
+/* Floating Join Us Button */
+.floating-join-us{
+	position: fixed;
+	left: 28px;
+	bottom: 28px;
+	z-index: 9999;
+}
+
+.floating-join-us-btn{
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	background: #FFD54F;
+	color: #1a1a1a !important;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	text-decoration: none !important;
+	padding: 14px 22px;
+	border-radius: 50px;
+	border: 2px solid #ffffff;
+	box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+	transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.floating-join-us-btn i{
+	font-size: 16px;
+	color: #9F4D3B;
+}
+
+.floating-join-us-btn:hover,
+.floating-join-us-btn:focus{
+	background: #ffffff;
+	color: #9F4D3B !important;
+	transform: translateY(-3px);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+@media only screen and (max-width: 767px){
+	.floating-join-us{
+		left: 16px;
+		bottom: 18px;
+	}
+	.floating-join-us-btn{
+		padding: 12px 18px;
+		font-size: 13px;
+		gap: 7px;
+	}
+	.floating-join-us-btn i{
+		font-size: 14px;
+	}
+}
+/* Join Us Button Styles End */
