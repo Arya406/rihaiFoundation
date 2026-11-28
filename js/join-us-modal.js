@@ -68,8 +68,8 @@
             '        <div class="row">' +
             '          <div class="form-group col-md-12 mb-4">' +
             '            <div class="join-radio-inline">' +
-            '              <label class="join-radio-label"><input type="radio" name="joinType" value="volunteer" checked> Volunteer With Us</label>' +
-            '              <label class="join-radio-label"><input type="radio" name="joinType" value="advocate"> Advocate With Us</label>' +
+            '              <label class="join-radio-label"><input type="radio" name="joinType" value="volunteer" checked> As a Volunteer</label>' +
+            '              <label class="join-radio-label"><input type="radio" name="joinType" value="advocate"> As an Advocate</label>' +
             '            </div>' +
             '          </div>' +
             '          <div class="form-group col-md-12 mb-4">' +
