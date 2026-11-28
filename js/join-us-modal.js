@@ -53,56 +53,52 @@
         var modalHTML = '' +
             '<div id="joinUsModalOverlay" class="join-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" style="display:none;">' +
             '  <div class="join-modal-box">' +
-            '    <div class="join-modal-header">' +
-            '      <div>' +
-            '        <span class="join-modal-badge">Volunteer With Us</span>' +
+            '    <button type="button" class="join-modal-close" id="joinModalClose" aria-label="Close modal">&times;</button>' +
+            '    <div class="contact-form">' +
+            '      <div class="section-title">' +
+            '        <span class="section-sub-title">Volunteer With Us</span>' +
             '        <h2 id="joinModalTitle">Join Rihai Foundation</h2>' +
             '      </div>' +
-            '      <button type="button" class="join-modal-close" id="joinModalClose" aria-label="Close modal">&times;</button>' +
+            '      <form id="joinUsVolunteerForm" novalidate>' +
+            '        <div class="row">' +
+            '          <div class="form-group col-md-12 mb-4">' +
+            '            <label for="joinName">Full Name *</label>' +
+            '            <input type="text" id="joinName" name="name" class="form-control" placeholder="Enter your full name" required>' +
+            '          </div>' +
+            '          <div class="form-group col-md-6 mb-4">' +
+            '            <label for="joinState">State *</label>' +
+            '            <select id="joinState" name="state" class="form-control" required>' + stateOptions + '</select>' +
+            '          </div>' +
+            '          <div class="form-group col-md-6 mb-4">' +
+            '            <label for="joinDistrict">District *</label>' +
+            '            <select id="joinDistrict" name="district" class="form-control" required disabled>' +
+            '              <option value="">Select State First</option>' +
+            '            </select>' +
+            '          </div>' +
+            '          <div class="form-group col-md-12 mb-4">' +
+            '            <label for="joinPhone">Phone Number *</label>' +
+            '            <input type="tel" id="joinPhone" name="phone" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="15" required>' +
+            '          </div>' +
+            '          <div class="form-group col-md-12 mb-4">' +
+            '            <label>Are you an Advocate? *</label>' +
+            '            <div class="join-radio-inline">' +
+            '              <label class="join-radio-label"><input type="radio" name="isAdvocate" value="Yes" required> Yes</label>' +
+            '              <label class="join-radio-label"><input type="radio" name="isAdvocate" value="No" required> No</label>' +
+            '            </div>' +
+            '          </div>' +
+            '          <div class="col-md-12">' +
+            '            <div id="joinFormError" class="join-form-error" style="display:none;"></div>' +
+            '            <button type="submit" class="btn-default">Submit Application</button>' +
+            '          </div>' +
+            '        </div>' +
+            '      </form>' +
             '    </div>' +
-            '    <form id="joinUsVolunteerForm" class="join-modal-form" novalidate>' +
-            '      <div class="join-form-group">' +
-            '        <label for="joinName">Full Name <span class="req">*</span></label>' +
-            '        <input type="text" id="joinName" name="name" placeholder="Enter your full name" required>' +
-            '      </div>' +
-            '      <div class="join-form-row">' +
-            '        <div class="join-form-group">' +
-            '          <label for="joinState">State <span class="req">*</span></label>' +
-            '          <select id="joinState" name="state" required>' + stateOptions + '</select>' +
-            '        </div>' +
-            '        <div class="join-form-group">' +
-            '          <label for="joinDistrict">District <span class="req">*</span></label>' +
-            '          <select id="joinDistrict" name="district" required disabled>' +
-            '            <option value="">Select State First</option>' +
-            '          </select>' +
-            '        </div>' +
-            '      </div>' +
-            '      <div class="join-form-group">' +
-            '        <label for="joinPhone">Phone Number <span class="req">*</span></label>' +
-            '        <input type="tel" id="joinPhone" name="phone" placeholder="Enter 10-digit mobile number" maxlength="15" required>' +
-            '      </div>' +
-            '      <div class="join-form-group">' +
-            '        <label>Are you an Advocate? <span class="req">*</span></label>' +
-            '        <div class="join-radio-group">' +
-            '          <label class="join-radio-option">' +
-            '            <input type="radio" name="isAdvocate" value="Yes" required>' +
-            '            <span>Yes</span>' +
-            '          </label>' +
-            '          <label class="join-radio-option">' +
-            '            <input type="radio" name="isAdvocate" value="No" required>' +
-            '            <span>No</span>' +
-            '          </label>' +
-            '        </div>' +
-            '      </div>' +
-            '      <div id="joinFormError" class="join-form-error" style="display:none;"></div>' +
-            '      <button type="submit" class="join-submit-btn">Submit Volunteer Application</button>' +
-            '    </form>' +
             '    <div id="joinFormSuccess" class="join-form-success" style="display:none;">' +
             '      <div class="join-success-icon"><i class="fa-solid fa-circle-check"></i></div>' +
             '      <h3>Thank You for Stepping Up!</h3>' +
             '      <p id="joinSuccessSummary"></p>' +
             '      <div class="join-success-actions">' +
-            '        <a id="joinWhatsAppSendBtn" href="#" target="_blank" rel="noopener" class="join-wa-btn"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</a>' +
+            '        <a id="joinWhatsAppSendBtn" href="#" target="_blank" rel="noopener" class="btn-default btn-highlighted">Send via WhatsApp</a>' +
             '        <button type="button" id="joinResetBtn" class="join-secondary-btn">Submit Another</button>' +
             '      </div>' +
             '    </div>' +
