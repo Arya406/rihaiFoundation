@@ -1,3 +1,5 @@
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz2qlO4X8p1x5SHn18lVuQtubuWSLfm1uHKa-GzmaQLJ0w85Nk7KNcNMKzWqiKRGF0Cmw/exec';
+
 (function ($) {
     "use strict";
 	
@@ -304,41 +306,55 @@
 
 	/* Contact form validation */
 	var $contactform = $("#contactForm");
-	$contactform.validator({focus: false}).on("submit", function (event) {
-		if (!event.isDefaultPrevented()) {
-			event.preventDefault();
-			submitForm();
-		}
-	});
+	if ($contactform.length) {
+		$contactform.validator({focus: false}).on("submit", function (event) {
+			if (!event.isDefaultPrevented()) {
+				event.preventDefault();
+				submitForm();
+			}
+		});
+	}
 
 	function submitForm(){
-		/* Ajax call to submit form */
-		$.ajax({
-			type: "POST",
-			url: "form-process.php",
-			data: $contactform.serialize(),
-			success : function(text){
-				if (text === "success"){
-					formSuccess();
-				} else {
-					submitMSG(false,text);
-				}
-			}
+		var $submitBtn = $contactform.find('button[type="submit"]');
+		var originalBtnText = $submitBtn.text();
+		$submitBtn.prop("disabled", true).text("Submitting...");
+
+		var payload = new URLSearchParams({
+			formType: "contact",
+			firstName: ($("#fname").val() || "").trim(),
+			lastName: ($("#lname").val() || "").trim(),
+			phone: ($("#phone").val() || "").trim(),
+			email: ($("#email").val() || "").trim(),
+			message: ($("#message").val() || "").trim(),
+			page: window.location.pathname
+		});
+
+		fetch(SHEET_URL, {
+			method: "POST",
+			mode: "no-cors",
+			body: payload
+		}).then(function () {
+			formSuccess();
+		}).catch(function () {
+			submitMSG(false, "Something went wrong. Please try again or contact us on WhatsApp.");
+		}).finally(function () {
+			$submitBtn.prop("disabled", false).text(originalBtnText);
 		});
 	}
 
 	function formSuccess(){
 		$contactform[0].reset();
-		submitMSG(true, "Message Sent Successfully!")
+		submitMSG(true, "Thank you! We will contact you soon.");
 	}
 
 	function submitMSG(valid, msg){
-		if(valid){
-			var msgClasses = "h4 text-success";
-		} else {
-			var msgClasses = "h4 text-danger";
-		}
-		$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
+		var msgClasses = valid ? "h5 mt-3" : "h5 mt-3 text-danger";
+		$("#msgSubmit")
+			.removeClass()
+			.addClass(msgClasses)
+			.css("color", valid ? "#9F4D3B" : "")
+			.text(msg);
 	}
 	/* Contact form validation end */
 

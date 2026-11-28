@@ -205,8 +205,8 @@
                 return;
             }
             var digitsOnly = phone.replace(/\D/g, '');
-            if (digitsOnly.length < 10) {
-                showError('Please enter a valid 10-digit phone number.');
+            if (!/^[6-9]\d{9}$/.test(digitsOnly)) {
+                showError('Please enter a valid 10-digit mobile number starting with 6-9.');
                 return;
             }
             if (!isAdvocate) {
@@ -214,24 +214,55 @@
                 return;
             }
 
-            var messageText =
-                'Hello Rihai Foundation, I would like to join as a Volunteer:\n' +
-                'Name: ' + name + '\n' +
-                'State: ' + state + '\n' +
-                'District: ' + district + '\n' +
-                'Phone: ' + phone + '\n' +
-                'Advocate: ' + isAdvocate;
+            var submitBtn = form.querySelector('button[type="submit"]');
+            var originalBtnText = submitBtn ? submitBtn.textContent : 'Submit Application';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+            }
 
-            var waUrl = 'https://wa.me/917906996070?text=' + encodeURIComponent(messageText);
+            var payload = new URLSearchParams({
+                formType: 'volunteer',
+                fullName: name,
+                state: state,
+                district: district,
+                phone: digitsOnly,
+                advocate: isAdvocate,
+                page: window.location.pathname
+            });
 
-            document.getElementById('joinSuccessSummary').textContent =
-                'Details recorded for ' + name + ' (' + district + ', ' + state + ' | Advocate: ' + isAdvocate + '). Click below to complete sending your volunteer details to our team on WhatsApp.';
-            document.getElementById('joinWhatsAppSendBtn').setAttribute('href', waUrl);
+            fetch(SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: payload
+            }).then(function () {
+                var messageText =
+                    'Hello Rihai Foundation, I would like to join as a Volunteer:\n' +
+                    'Name: ' + name + '\n' +
+                    'State: ' + state + '\n' +
+                    'District: ' + district + '\n' +
+                    'Phone: ' + digitsOnly + '\n' +
+                    'Advocate: ' + isAdvocate;
 
-            form.style.display = 'none';
-            successBox.style.display = 'block';
+                var waUrl = 'https://wa.me/917906996070?text=' + encodeURIComponent(messageText);
 
-            window.open(waUrl, '_blank', 'noopener');
+                document.getElementById('joinSuccessSummary').textContent =
+                    'Thank you, ' + name + '! Your volunteer application (' + district + ', ' + state + ' | Advocate: ' + isAdvocate + ') has been submitted.';
+                document.getElementById('joinWhatsAppSendBtn').setAttribute('href', waUrl);
+
+                form.reset();
+                districtSelect.innerHTML = '<option value="">Select State First</option>';
+                districtSelect.disabled = true;
+                form.style.display = 'none';
+                successBox.style.display = 'block';
+            }).catch(function () {
+                showError('Something went wrong. Please try again or contact us on WhatsApp.', true);
+            }).finally(function () {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                }
+            });
         });
 
         resetBtn.addEventListener('click', function () {
@@ -243,8 +274,17 @@
             form.style.display = 'block';
         });
 
-        function showError(msg) {
+        function showError(msg, brandStyle) {
             errorBox.textContent = msg;
+            if (brandStyle) {
+                errorBox.style.color = '#9F4D3B';
+                errorBox.style.backgroundColor = '#FDF4F2';
+                errorBox.style.borderColor = '#9F4D3B';
+            } else {
+                errorBox.style.color = '';
+                errorBox.style.backgroundColor = '';
+                errorBox.style.borderColor = '';
+            }
             errorBox.style.display = 'block';
         }
     }
