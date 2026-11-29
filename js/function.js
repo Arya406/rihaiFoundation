@@ -116,11 +116,6 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz2qlO4X8p1x5SHn18lVu
 		var myPlayer = $("#herovideo").YTPlayer();
 	}
 
-	/* Init Counter */
-	if ($('.counter').length) {
-		$('.counter').counterUp({ delay: 6, time: 3000 });
-	}
-
 	/* Image Reveal Animation */
 	if ($('.reveal').length) {
         gsap.registerPlugin(ScrollTrigger);
