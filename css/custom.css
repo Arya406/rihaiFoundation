@@ -526,25 +526,31 @@ header.main-header .header-sticky.active{
 }
 
 .navbar{
-	padding: 30px 0;
+	padding: 16px 0;
 	align-items: center;
 }
 
 .navbar-brand{
 	padding: 0;
-	margin: 0;
+	margin: 0 18px 0 0;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
 }
 
 .navbar-brand img{
-	width: 166px !important;
-    position: absolute;
-    margin-top: -45px;
+	width: 82px !important;
+	height: 82px;
+	object-fit: contain;
+	position: static;
+	margin-top: 0;
+	display: block;
 }
 
 .main-menu .nav-menu-wrapper{
 	flex: 1;
 	text-align: center;
-	margin: 0 1.042vw;
+	margin: 0 12px;
 }
 
 .main-menu .nav-menu-wrapper > ul{
@@ -553,15 +559,16 @@ header.main-header .header-sticky.active{
 }
 
 .main-menu ul li{
-	margin: 0 10px;
+	margin: 0 7px;
 	position: relative;
 }
 
 .main-menu ul li a{
-	font-size: 17px;
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 1.2em;
-	padding: 12px 10px !important;
+	padding: 10px 8px !important;
+	white-space: nowrap;
 	color: var(--white-color);
 	background: transparent;
 	border-radius: 0px;
@@ -5637,7 +5644,12 @@ header.main-header .header-sticky.active{
 	}
 
 	.navbar{
-		padding: 31px 0;
+		padding: 14px 0;
+	}
+
+	.navbar-brand img{
+		width: 64px !important;
+		height: 64px;
 	}
 
 	.responsive-menu,
@@ -11716,8 +11728,20 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 .header-btn{
 	display: inline-flex;
 	align-items: center;
-	gap: 12px;
+	gap: 10px;
 	flex-shrink: 0;
+}
+
+.header-btn .btn-default{
+	padding: 13px 38px 13px 16px;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.header-btn .btn-default::before{
+	right: 13px;
+	width: 16px;
+	height: 16px;
 }
 
 .btn-default.btn-join-us{
