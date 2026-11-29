@@ -335,7 +335,7 @@
 
     // Delegate click events for any Join Us button on the page (desktop header, mobile SlickNav, floating CTA)
     document.addEventListener('click', function (e) {
-        var trigger = e.target.closest('.btn-join-us, .floating-join-us-btn, a[href="#joinUsModal"]');
+        var trigger = e.target.closest('a[href="#joinUsModal"], .floating-join-us-btn');
         if (trigger) {
             e.preventDefault();
             openModal();
