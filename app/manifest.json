@@ -1,6 +1,6 @@
 {
-  "name": "Rihai Foundation | रिहाई फाउंडेशन",
-  "short_name": "Rihai",
+  "name": "Rihai Foundation",
+  "short_name": "Rihai Foundation",
   "description": "Register a legal matter for guidance, or join as an advocate.",
   "start_url": "/app/",
   "scope": "/app/",
@@ -10,7 +10,18 @@
   "theme_color": "#2a1510",
   "lang": "hi",
   "icons": [
-    {"src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
-  ]
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/app/"
 }
