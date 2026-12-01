@@ -84,7 +84,7 @@
                                 <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                                 <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
                                 <li class="nav-item"><a class="nav-link" href="/app/">App / ऐप</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="submit-case.html">Submit Your Case</a></li>
+                                <li class="nav-item d-lg-none"><a class="nav-link" href="/app/#reg-family">Submit Your Case</a></li>
                                 <li class="nav-item d-lg-none"><a class="nav-link" href="#joinUsModal">Join Us</a></li>
                                 <li class="nav-item d-lg-none"><a class="nav-link" href="donate.html">Support Us</a></li>
                             </ul>
@@ -92,7 +92,7 @@
 
                         <!-- Header Btn Start -->
                         <div class="header-btn">
-                            <a href="submit-case.html" class="btn-default btn-join-us btn-submit-case">Submit Your Case</a>
+                            <a href="/app/#reg-family" class="btn-default btn-join-us btn-submit-case">Submit Your Case</a>
                             <a href="#joinUsModal" class="btn-default btn-join-us">Join Us</a>
                             <a href="donate.html" class="btn-default btn-highlighted">Support Us</a>
                         </div>
@@ -139,7 +139,7 @@
                                 <div class="hero-cta-row">
                                     <a href="https://www.youtube.com/@rihaifoundation" target="_blank" rel="noopener" class="btn-default btn-highlighted">कानूनी वीडियो देखें</a>
                                     <a href="about.html" class="btn-default">Learn More</a>
-                                    <a href="submit-case.html" class="btn-default btn-join-us">Submit Your Case</a>
+                                    <a href="/app/#reg-family" class="btn-default btn-join-us">Submit Your Case</a>
                                 </div>
                                 <p class="hero-hindi-note">जेल में बंद परिजन की बेल के लिए फॉर्म भरें</p>
                             </div>
@@ -208,7 +208,9 @@
     <script>
     (function(){
       var URL='https://script.google.com/macros/s/AKfycbz5Sgzamb1lkkcXZoPViWrJaxx-MA3v3HHyVtx_Oeanv5eZ5t_Z5O9mXSh0PuXkG5Hg/exec';
-      fetch(URL).then(function(r){return r.json();}).then(function(d){
+      var APP='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec?action=counts';
+      var get=function(u){return fetch(u).then(function(r){return r.json();}).catch(function(){return {};});};
+      Promise.all([get(URL),get(APP)]).then(function(x){var d={};['families','advocates','volunteers'].forEach(function(k){d[k]=Number(x[0][k]||0)+Number(x[1][k]||0);});
         var any=false;
         document.querySelectorAll('#rfCounters .rf-counter').forEach(function(el){
           var n=Number(d[el.getAttribute('data-key')]||0);
@@ -607,7 +609,7 @@
                         <h2 class="text-anime-style-3" data-cursor="-opaque">Need Legal Guidance? Talk to Us</h2>
                         <p class="wow fadeInUp" data-wow-delay="0.2s">If someone in your family is in custody and you need guidance on the legal process or bail, call us on 7906996070 or submit your case online. You can also join us as an advocate or volunteer.</p>
                         <div class="mt-4">
-                            <a href="submit-case.html" class="btn-default btn-highlighted">Submit Your Case</a>
+                            <a href="/app/#reg-family" class="btn-default btn-highlighted">Submit Your Case</a>
                             <a href="contact.html" class="btn-default" style="margin-left: 15px;">Contact Us</a>
                         </div>
                     </div>
