@@ -132,7 +132,7 @@ var X={
  hello:['Welcome','स्वागत है'],myCases:['My matters','मेरे मामले'],newCase:['Register a new matter','नया मामला दर्ज करें'],noCases:['No matter registered yet.','अभी कोई मामला दर्ज नहीं है।'],logout:['Log out','लॉगआउट'],
  adv:['Advocate','अधिवक्ता'],caseT:['Register a matter','मामला दर्ज करें'],
  person:['Name of the person in custody / concerned','हिरासत में व्यक्ति / जिसका मामला है उसका नाम'],relation:['Your relation','आपका रिश्ता'],
- ps:['Police station','थाने का नाम'],type:['Type of matter','मामले का प्रकार'],fir:['FIR number (if any)','FIR नंबर (अगर है)'],
+ ps:['Police station','थाने का नाम'],type:['Type of matter','मामले का प्रकार'],fir:['FIR number (if any)','FIR नंबर (अगर है)'],secs:['BNS sections in the FIR (if any)','FIR में लिखी BNS धाराएँ (अगर हैं)'],secsH:['As written in the FIR, e.g. BNS 318(4), 115(2). Old IPC numbers are fine too.','जैसे BNS 318(4), 115(2)। पुरानी IPC धारा लिखी हो तो वही लिख दें।'],
  desc:['What happened? Explain in simple words','क्या हुआ? आसान शब्दों में बताइए'],descH:['Tap 🎤 to speak instead of typing','🎤 दबाकर बोलकर भी लिख सकते हैं'],
  docs:['Documents (FIR, orders, ID etc.)','दस्तावेज़ (FIR, आदेश, ID आदि)'],docsH:['Photos or PDF, up to 5','फ़ोटो या PDF, अधिकतम 5'],submit:['Submit matter','मामला भेजें'],
  sent:['Your matter is registered. Case number:','आपका मामला दर्ज हो गया। केस नंबर:'],sentH:['Our team will contact you soon. You can see the status in My account.','हमारी टीम जल्द संपर्क करेगी। स्टेटस "मेरा खाता" में दिखेगा।'],
@@ -291,6 +291,7 @@ function newCase(){setNav('cases');needAuth(function(){
   '<label>'+B(k('relation'))+'</label><select id="relation">'+rels+'</select>'+distField()+
   '<label>'+B(k('ps'))+' *</label><input id="ps">'+
   '<label>'+B(k('fir'))+'</label><input id="fir">'+
+  '<label>'+B(k('secs'))+'<small>'+esc(P(k('secsH')))+'</small></label><input id="secs" placeholder="BNS 318(4), 115(2)">'+
   '<label>'+B(k('desc'))+' *'+(SpeechRec?'<small>'+esc(P(k('descH')))+'</small>':'')+'</label><div class="mic"><textarea id="desc"></textarea>'+(SpeechRec?'<button type="button" class="micbtn" id="micBtn" aria-label="Speak">🎤</button>':'')+'</div>'+
   (SpeechRec?'<div class="miclang"><button type="button" class="on" data-l="hi-IN">हिंदी</button><button type="button" data-l="en-IN">English</button></div>':'')+
   '<label>'+B(k('docs'))+'<small>'+esc(P(k('docsH')))+'</small></label><input id="docs" type="file" accept="image/*,application/pdf" multiple><div class="files" id="fl"></div>'+
@@ -305,7 +306,7 @@ function newCase(){setNav('cases');needAuth(function(){
     rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)ta.value+=(ta.value?' ':'')+e.results[i][0].transcript};
     rec.onend=function(){rec=null;mb.className='micbtn'};rec.onerror=function(){rec=null;mb.className='micbtn'};rec.start();mb.className='micbtn on'}}
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
-    var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:distVal('district','distOther'),policeStation:val('ps'),firNumber:val('fir'),description:val('desc'),clientName:S.user.name};
+    var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:distVal('district','distOther'),policeStation:val('ps'),firNumber:val('fir'),sections:val('secs'),description:val('desc'),clientName:S.user.name};
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
     var fs=[].slice.call(document.getElementById('docs').files,0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
@@ -321,7 +322,7 @@ function advocate(){setNav('cases');needAuth(function(){
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
     el.innerHTML='<h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
-      '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • PS '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+'</p>'+
+      '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • PS '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+(c.sections?' • '+esc(c.sections):'')+'</p>'+
       '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+'<details style="margin-top:8px"><summary style="font-weight:700;color:var(--p);cursor:pointer">✏️ '+esc(P(k('upd')))+'</summary><select data-st="'+esc(c.caseId)+'">'+['In progress','Hearing scheduled','Bail granted','Closed'].map(function(x){return '<option value="'+x+'"'+(x===c.status?' selected':'')+'>'+esc(STAT[x][0]+' / '+STAT[x][1])+'</option>'}).join('')+'</select>'+'<label>'+B(k('note'))+'</label><textarea data-nt="'+esc(c.caseId)+'" style="min-height:80px">'+esc(c.note||'')+'</textarea><button class="btn pri" type="button" data-up="'+esc(c.caseId)+'">'+B(k('save'))+'</button><div class="okbox" data-ok="'+esc(c.caseId)+'" hidden>'+B(k('saved'))+'</div></details></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');el.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-up');busy(b,true);call({action:'updateCase',token:S.token,caseId:id,status:el.querySelector('[data-st="'+id+'"]').value,note:el.querySelector('[data-nt="'+id+'"]').value}).then(function(r){busy(b,false);if(!r.ok)return alertErr(b,errMsg(r.error));el.querySelector('[data-ok="'+id+'"]').hidden=false}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
