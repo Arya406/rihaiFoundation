@@ -229,7 +229,7 @@ function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next()
   call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}S.user=r.user;next()}).catch(function(){page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
-function typeTxt(t){var a=TYPES[t]||[t,t];return a[0]+' / '+a[1]}
+function typeTxt(t){var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
 
 function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':'Family')+')';
   return '<div class="card" style="border:2px solid #F3C9A8"><div class="lbl">'+esc(P(k('vT')))+'</div><p style="margin:0 0 6px">'+B(k('vP'))+'</p>'+
