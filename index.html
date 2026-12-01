@@ -190,6 +190,36 @@
     </div>
     <!-- Scrolling Ticker Section End -->
 
+    <!-- Live Counters Section Start -->
+    <div class="rf-counters" id="rfCounters" hidden>
+        <div class="container">
+            <div class="rf-counters-head">
+                <span class="section-sub-title">हमारा बढ़ता परिवार</span>
+                <p>ये संख्याएँ हमारे फ़ॉर्म में आई असली एंट्री से अपने-आप अपडेट होती हैं।</p>
+            </div>
+            <div class="rf-counter-grid">
+                <div class="rf-counter" data-key="families" hidden><b>0</b><span>कानूनी मार्गदर्शन के लिए जुड़े परिवार</span><small>Families who reached out</small></div>
+                <div class="rf-counter" data-key="advocates" hidden><b>0</b><span>जुड़े अधिवक्ता साथी</span><small>Advocates joined</small></div>
+                <div class="rf-counter" data-key="volunteers" hidden><b>0</b><span>जुड़े वॉलंटियर</span><small>Volunteers joined</small></div>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function(){
+      var URL='https://script.google.com/macros/s/AKfycbz5Sgzamb1lkkcXZoPViWrJaxx-MA3v3HHyVtx_Oeanv5eZ5t_Z5O9mXSh0PuXkG5Hg/exec';
+      fetch(URL).then(function(r){return r.json();}).then(function(d){
+        var any=false;
+        document.querySelectorAll('#rfCounters .rf-counter').forEach(function(el){
+          var n=Number(d[el.getAttribute('data-key')]||0);
+          if(n>0){any=true;el.hidden=false;var b=el.querySelector('b'),i=0,step=Math.max(1,Math.ceil(n/40));
+            (function tick(){i=Math.min(n,i+step);b.textContent=i.toLocaleString('en-IN')+(i===n?'+':'');if(i<n)setTimeout(tick,30);})();}
+        });
+        if(any)document.getElementById('rfCounters').hidden=false;
+      }).catch(function(){});
+    })();
+    </script>
+    <!-- Live Counters Section End -->
+
     <!-- About US Section Start -->
     <div class="about-us">
         <div class="container">

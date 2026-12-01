@@ -12134,3 +12134,15 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 .rf-footer-qr span{font-size:14px;opacity:.9}
 @media (max-width:991px){.rf-connect-box{grid-template-columns:1fr;gap:30px}.rf-connect-qr{max-width:320px;margin:0 auto}.rf-social-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:575px){.rf-connect{padding:60px 0}.rf-social-grid{grid-template-columns:1fr 1fr;gap:10px}.rf-social{padding:10px}.rf-social-ic{width:36px;height:36px;font-size:17px}.rf-social b{font-size:13px}.rf-social small{font-size:10.5px}}
+
+/*** Rihai: live counters ***/
+.rf-counters{padding:60px 0 20px}
+.rf-counters[hidden],.rf-counter[hidden]{display:none!important}
+.rf-counters-head{text-align:center;margin-bottom:26px}
+.rf-counters-head p{margin:10px 0 0;color:#6b5d52;font-size:15px}
+.rf-counter-grid{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.rf-counter{flex:1 1 220px;max-width:320px;background:#fff;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.06);border-top:4px solid var(--primary-color)}
+.rf-counter b{display:block;font-size:52px;line-height:1;color:var(--primary-color);font-weight:800}
+.rf-counter span{display:block;margin-top:12px;font-weight:700;font-size:17px;color:#2b2622}
+.rf-counter small{display:block;margin-top:4px;color:#8a7d72;font-size:13px}
+@media (max-width:575px){.rf-counter{flex-basis:140px;padding:20px 12px}.rf-counter b{font-size:38px}.rf-counter span{font-size:14px}}
