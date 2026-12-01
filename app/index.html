@@ -129,6 +129,10 @@ var X={
  pending:['Your registration is received. The team will verify your Bar Council ID and approve. Matters assigned to you will then appear here.','आपका रजिस्ट्रेशन मिल गया है। टीम बार काउंसिल ID जाँचकर मंज़ूरी देगी, उसके बाद सौंपे गए मामले यहाँ दिखेंगे।'],
  assigned:['Matters assigned to you','आपको सौंपे गए मामले'],noAssigned:['No matter assigned yet.','अभी कोई मामला सौंपा नहीं गया है।'],
  client:['Family','परिवार'],contactHidden:['Phone is shared after team approval','नंबर टीम की अनुमति के बाद दिखेगा'],wait:['Please wait…','कृपया रुकें…'],
+ vT:['Verify your mobile number','अपना मोबाइल नंबर सत्यापित करें'],
+ vP:['To stop fake accounts, send one WhatsApp message from this same number. Our team will mark your number as verified.','फ़र्ज़ी खाते रोकने के लिए, इसी नंबर से एक WhatsApp मैसेज भेजें। हमारी टीम आपका नंबर सत्यापित कर देगी।'],
+ vBtn:['Verify on WhatsApp','WhatsApp पर सत्यापित करें'],vCode:['Your code','आपका कोड'],vLater:['Continue','आगे बढ़ें'],
+ vPending:['Number not verified yet — please send the WhatsApp message','नंबर अभी सत्यापित नहीं — कृपया WhatsApp मैसेज भेजें'],vOk:['Number verified','नंबर सत्यापित'],
  disc:['For legal guidance and information only. Decisions are made only by courts.','केवल कानूनी मार्गदर्शन और जानकारी के लिए। फ़ैसले केवल अदालत करती है।']
 };
 var TYPES={'Bail':['Bail','ज़मानत'],'FIR / Police':['FIR / Police','FIR / पुलिस'],'Cyber crime':['Cyber crime','साइबर क्राइम'],'Family / Dowry':['Family / Dowry','परिवार / दहेज'],'Property':['Property','संपत्ति'],'Other':['Other','अन्य']};
@@ -200,7 +204,7 @@ function regForm(role){setNav('');
       var f=document.getElementById('idcard').files[0];if(!f)return showErr(P(ERR.idcard));
       p=prep(f).then(function(x){b.idCard=x})}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(adv?'#advocate':'#new-case')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -224,9 +228,15 @@ function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'nume
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
 function typeTxt(t){var a=TYPES[t]||[t,t];return a[0]+' / '+a[1]}
 
+function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':'Family')+')';
+  return '<div class="card" style="border:2px solid #F3C9A8"><div class="lbl">'+esc(P(k('vT')))+'</div><p style="margin:0 0 6px">'+B(k('vP'))+'</p>'+
+  '<p class="mut" style="margin:8px 0">'+esc(P(k('vCode')))+': <b style="font-size:20px;color:var(--p);letter-spacing:2px">'+esc(u.code)+'</b></p>'+
+  '<a class="btn pri" style="background:#25D366;box-shadow:none" href="https://wa.me/917906996070?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">💬 '+B(k('vBtn'))+'</a>'+
+  (next?'<button class="btn ghost" onclick="location.hash=\''+next+'\'">'+esc(P(k('vLater')))+' →</button>':'')+'</div>'}
+function verifyPage(){needAuth(function(){var next=S.user.role==='advocate'?'#advocate':'#new-case';if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role==='advocate')return go('#advocate');
-  page('<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button></div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button></div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
@@ -270,7 +280,7 @@ function newCase(){setNav('cases');needAuth(function(){
 
 function advocate(){setNav('cases');needAuth(function(){
   if(S.user.role!=='advocate')return go('#cases');
-  page('<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>Adv. '+esc(S.user.name)+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>Adv. '+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
@@ -288,7 +298,7 @@ function prep(file){return new Promise(function(res,rej){
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#login')return login();
-  if(h==='#cases')return S.token?cases():login();if(h==='#new-case')return newCase();if(h==='#advocate')return advocate();
+  if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();
   home()}
 window.addEventListener('hashchange',route);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
