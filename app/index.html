@@ -343,10 +343,27 @@ function waLink(ph,msg){return 'https://wa.me/91'+String(ph).replace(/\D/g,'').s
 function team(){setNav('cases');needAuth(function(){
   if(!S.user.admin)return go(homeOf(S.user.role));
   page('<div class="card">'+backBtn('#cases')+'<h2>🛡️ Team panel <span class="hi">टीम पैनल</span></h2>'+
-  '<div class="tabs"><button type="button" class="on" id="tL">'+esc(P(['Leads by district','ज़िलेवार लीड']))+'</button><button type="button" id="tR">'+esc(P(['Register for a family','परिवार का मामला दर्ज करें']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
-  var tL=document.getElementById('tL'),tR=document.getElementById('tR');
-  tL.onclick=function(){tL.className='on';tR.className='';teamLeads(true)};tR.onclick=function(){tR.className='on';tL.className='';teamReg()};
-  teamLeads(true)})}
+  '<div class="tabs"><button type="button" class="on" id="tD">'+esc(P(['Dashboard','डैशबोर्ड']))+'</button><button type="button" id="tL">'+esc(P(['Leads','लीड']))+'</button><button type="button" id="tR">'+esc(P(['Register','दर्ज करें']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
+  var tabs={tD:teamDash,tL:function(){teamLeads(true)},tR:teamReg};
+  Object.keys(tabs).forEach(function(id){document.getElementById(id).onclick=function(){Object.keys(tabs).forEach(function(x){document.getElementById(x).className=x===id?'on':''});tabs[id]()}});
+  teamDash()})}
+function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wait'));
+  call({action:'adminStats',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
+    var t=r.totals,box=function(n,a,sub){return '<div><b>'+n+'</b><span>'+B(a)+(sub?'<small class="mut" style="display:block">'+esc(sub)+'</small>':'')+'</span></div>'};
+    var ds=r.districts.slice().sort(function(a,b){return (b.cases+b.families+b.advocates+b.volunteers)-(a.cases+a.families+a.advocates+a.volunteers)});
+    var bar=function(obj,lab){var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}),mx=Math.max.apply(null,ks.map(function(x){return obj[x]}).concat([1]));
+      return ks.length?ks.map(function(x){return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+esc(lab(x))+'</span><b>'+obj[x]+'</b></div><div style="background:#F3ECE5;border-radius:6px;height:8px"><div style="background:var(--p);height:8px;border-radius:6px;width:'+Math.round(obj[x]/mx*100)+'%"></div></div></div>'}).join(''):'<p class="mut">—</p>'};
+    var mn=r.months.slice(-6),mmx=Math.max.apply(null,mn.map(function(m){return Math.max(m.cases,m.users)}).concat([1]));
+    el.innerHTML='<div class="card"><div class="lbl">'+esc(P(['Overview','एक नज़र में']))+'</div>'+
+      '<div class="stats" style="grid-template-columns:repeat(3,1fr)">'+box(r.installs,['App installs','ऐप इंस्टॉल'],P(['counted from today','आज से गिनती']))+box(t.users,['Registrations','रजिस्ट्रेशन'])+box(t.families,['Families','परिवार'])+'</div>'+
+      '<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:10px">'+box(t.cases,['Matters','मामले'],P(['open','खुले'])+': '+t.openCases)+box(t.advocates,['Advocates','अधिवक्ता'],P(['pending','मंज़ूरी बाकी'])+': '+t.advPending)+box(t.volunteers,['Volunteers','वॉलंटियर'],P(['pending','मंज़ूरी बाकी'])+': '+t.volPending)+'</div></div>'+
+      '<div class="card"><h2>'+B(['District-wise','ज़िलेवार'])+'</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:420px"><tr style="text-align:left;color:var(--mut)"><th>'+esc(P(['District','ज़िला']))+'</th><th>'+esc(P(['Families','परिवार']))+'</th><th>'+esc(P(['Matters','मामले']))+'</th><th>'+esc(P(['Advocates','अधिवक्ता']))+'</th><th>'+esc(P(['Volunteers','वॉलंटियर']))+'</th></tr>'+
+      (ds.length?ds.map(function(d){var gap=d.cases>0&&d.advocates===0;return '<tr style="border-top:1px solid var(--line)'+(gap?';background:#FFF4EC':'')+'"><td style="padding:8px 4px"><b>'+esc(d.district)+'</b><br><small class="mut">'+esc(d.state)+'</small></td><td>'+d.families+'</td><td>'+d.cases+'</td><td>'+d.advocates+(d.advPending?' <small class="mut">(+'+d.advPending+')</small>':'')+'</td><td>'+d.volunteers+(d.volPending?' <small class="mut">(+'+d.volPending+')</small>':'')+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">—</td></tr>')+
+      '</table></div><p class="mut" style="margin:8px 0 0;font-size:13px">'+esc(P(['(+n) = waiting for approval. Orange rows have matters but no advocate yet.','(+n) = मंज़ूरी बाकी। नारंगी लाइन = वहाँ मामले हैं पर अधिवक्ता नहीं।']))+'</p></div>'+
+      '<div class="card"><h2>'+B(['Month by month','महीनेवार'])+'</h2>'+(mn.length?mn.map(function(m){return '<div style="margin:8px 0"><div style="font-size:14px;font-weight:700">'+esc(m.month)+'</div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Matters','मामले']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:var(--p);height:8px;border-radius:6px;width:'+Math.round(m.cases/mmx*100)+'%"></div></div><b>'+m.cases+'</b></div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Sign-ups','रजिस्ट्रेशन']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:#2563eb;height:8px;border-radius:6px;width:'+Math.round(m.users/mmx*100)+'%"></div></div><b>'+m.users+'</b></div></div>'}).join(''):'<p class="mut">—</p>')+'</div>'+
+      '<div class="card"><h2>'+B(['Matters by type','मामलों के प्रकार'])+'</h2>'+bar(r.byType,function(x){return typeTxt(x)})+'</div>'+
+      '<div class="card"><h2>'+B(['Matters by status','मामलों का स्टेटस'])+'</h2>'+bar(r.byStatus,function(x){var a=STAT[x]||[x,x];return a[0]+' · '+a[1]})+'</div>'+
+      '<div class="card"><h2>'+B(['Where matters came from','मामले कहाँ से आए'])+'</h2>'+bar(r.bySource,function(x){return x})+'</div>'}).catch(function(){el.textContent=P(ERR.net)})}
 function teamLeads(reload){var el=document.getElementById('tb');
   var draw=function(){var d=TD,cs=d.cases,by={};
     cs.forEach(function(c){var key=(c.district||'—')+'|'+(c.state||'');by[key]=by[key]||{d:c.district||'—',s:c.state||'',t:0,n:0,v:0};var o=by[key];o.t++;if(!c.volunteerId&&!c.advocateId&&c.status!=='Closed')o.n++});
@@ -414,6 +431,8 @@ function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h==='#forgot')return forgot();
   home()}
 window.addEventListener('hashchange',route);
+try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install'}).catch(function(){})}}catch(e){}
+window.addEventListener('appinstalled',function(){try{if(!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install'}).catch(function(){})}}catch(e){}});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
 route();
