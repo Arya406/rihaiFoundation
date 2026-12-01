@@ -212,7 +212,7 @@
         document.querySelectorAll('#rfCounters .rf-counter').forEach(function(el){
           var n=Number(d[el.getAttribute('data-key')]||0);
           if(n>0){any=true;el.hidden=false;var b=el.querySelector('b'),i=0,step=Math.max(1,Math.ceil(n/40));
-            (function tick(){i=Math.min(n,i+step);b.textContent=i.toLocaleString('en-IN')+(i===n?'+':'');if(i<n)setTimeout(tick,30);})();}
+            (function tick(){i=Math.min(n,i+step);b.textContent=i.toLocaleString('en-IN');if(i<n)setTimeout(tick,30);})();}
         });
         if(any)document.getElementById('rfCounters').hidden=false;
       }).catch(function(){});
