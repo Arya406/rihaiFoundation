@@ -282,7 +282,7 @@ function cases(){setNav('cases');needAuth(function(){
 
 var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
 function newCase(){setNav('cases');needAuth(function(){
-  if(S.user.role==='advocate')return go('#advocate');
+  if(S.user.role!=='client')return go(homeOf(S.user.role));
   var types='<option value="">— '+esc(P(['Select','चुनें']))+' —</option>'+TYPE_GROUPS.map(function(g){return '<optgroup label="'+esc(g[0]+' / '+g[1])+'">'+g[2].map(function(t){return '<option value="'+esc(t)+'">'+esc(typeTxt(t))+'</option>'}).join('')+'</optgroup>'}).join('');
   var rels='<option value=""></option>'+REL.map(function(x){return '<option>'+esc(x[0]+' / '+x[1])+'</option>'}).join('');
   page('<div class="card">'+backBtn('#cases')+'<h2>'+B(k('caseT'))+'</h2><form id="f" novalidate>'+

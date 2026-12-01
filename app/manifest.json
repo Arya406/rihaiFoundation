@@ -1,7 +1,7 @@
 {
   "name": "Rihai Foundation",
   "short_name": "Rihai Foundation",
-  "description": "Register a legal matter for guidance, or join as an advocate.",
+  "description": "Register a legal matter for guidance, or join as an advocate or volunteer.",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",
