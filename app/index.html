@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rihai Foundation App | रिहाई फाउंडेशन</title>
+<meta name="description" content="Rihai Foundation app: families can register their legal matter, advocates can join the network.">
+<meta name="theme-color" content="#9F4D3B">
+<link rel="manifest" href="/app/manifest.json">
+<link rel="icon" href="/images/logo/favicon.ico">
+<link rel="apple-touch-icon" href="/app/icon-192.png">
+<meta property="og:title" content="Rihai Foundation App">
+<meta property="og:image" content="https://www.rihaifoundation.com/images/logo/logo.png">
+<style>
+:root{--p:#9F4D3B;--pd:#7d3a2b;--bg:#F6F1EA;--card:#fff;--ink:#2b2622;--mut:#6b5d52;--ok:#2e7d32;--line:#e7ddd2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--p);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+header img{width:38px;height:38px;border-radius:50%;background:#fff}
+header b{font-size:17px;flex:1;line-height:1.2}
+header b small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.lang{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:20px;padding:6px 12px;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:16px 14px 90px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+h1{font-size:22px;margin:4px 0 6px}h2{font-size:19px;margin:0 0 10px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 0;font-family:inherit}
+.btn.pri{background:var(--p);color:#fff}.btn.sec{background:#fff;color:var(--p);border:2px solid var(--p)}
+.btn.wa{background:#25D366;color:#fff}.btn.ghost{background:transparent;color:var(--p);font-weight:600;padding:8px}
+.btn[disabled]{opacity:.6}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p);border-color:var(--p)}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:24px;color:var(--p)}.stats span{font-size:12px;color:var(--mut)}
+.err{background:#fbebeb;color:#9b1c1c;border-radius:10px;padding:10px;margin:10px 0;font-size:15px}
+.okbox{background:#e5f4e4;color:#1b5e20;border-radius:10px;padding:12px;margin:10px 0}
+.case{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.case .top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.tag{display:inline-block;background:var(--bg);color:var(--p);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.mic{position:relative}.mic button{position:absolute;right:8px;bottom:10px;border:0;background:var(--p);color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px}
+.mic button.on{background:#c62828;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.1)}}
+.files{font-size:14px;color:var(--mut);margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.tabs{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:8px}.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-size:15px;font-weight:700;color:var(--mut);font-family:inherit}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:18px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;gap:8px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.bar a{flex:1;margin:0;padding:11px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/images/logo/logo-circle.png" alt="">
+  <b>रिहाई फाउंडेशन<small data-t="tag"></small></b>
+  <button class="lang" id="langBtn" type="button">English</button>
+</header>
+<main id="app"></main>
+<div class="bar">
+  <a class="btn sec" href="tel:+917906996070">📞 <span data-t="call"></span></a>
+  <a class="btn wa" href="https://wa.me/917906996070" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<script src="/app/districts.js"></script>
+<script>
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
+var T={
+hi:{tag:'कानूनी जागरूकता • मार्गदर्शन • सहयोग',call:'कॉल करें',welcome:'नमस्ते! रिहाई फाउंडेशन में आपका स्वागत है',
+ intro:'अगर आपके परिवार का कोई सदस्य हिरासत में है या आपको कानूनी मार्गदर्शन चाहिए, तो यहाँ अपना मामला दर्ज करें। हमारी टीम आपसे संपर्क करेगी।',
+ family:'परिवार: अपना मामला दर्ज करें',advocate:'अधिवक्ता: नेटवर्क से जुड़ें',login:'पहले से रजिस्टर हैं? लॉगिन करें',
+ sFam:'जुड़े परिवार',sCase:'दर्ज मामले',sAdv:'अधिवक्ता साथी',install:'📲 ऐप फ़ोन में इंस्टॉल करें',
+ regFam:'परिवार रजिस्ट्रेशन',regAdv:'अधिवक्ता रजिस्ट्रेशन',name:'आपका पूरा नाम',phone:'मोबाइल नंबर',state:'राज्य',district:'ज़िला',
+ selState:'राज्य चुनें',selDist:'ज़िला चुनें',pin:'अपना PIN बनाएँ',pinH:'4 से 6 अंक, याद रखें — इसी से लॉगिन होगा',pin2:'PIN दोबारा लिखें',
+ consent:'मैं सहमत हूँ कि मेरी जानकारी सिर्फ़ कानूनी मार्गदर्शन के लिए रिहाई फाउंडेशन की टीम देखेगी। मैं समझता/समझती हूँ कि फ़ाउंडेशन किसी केस के नतीजे का वादा नहीं करता।',
+ privacy:'गोपनीयता नीति',register:'रजिस्टर करें',back:'← वापस',barState:'बार काउंसिल (राज्य)',enroll:'एनरोलमेंट नंबर',batch:'LLB बैच वर्ष',
+ idcard:'बार काउंसिल ID कार्ड की फ़ोटो',idH:'साफ़ फ़ोटो लें; टीम जाँच के बाद ही मंज़ूरी देगी',
+ loginT:'लॉगिन',asFam:'परिवार',asAdv:'अधिवक्ता',yourPin:'आपका PIN',doLogin:'लॉगिन करें',noAcc:'नया खाता बनाएँ',
+ hello:'नमस्ते',myCases:'मेरे मामले',newCase:'+ नया मामला दर्ज करें',noCases:'अभी कोई मामला दर्ज नहीं है।',logout:'लॉगआउट',
+ status:'स्टेटस',adv:'अधिवक्ता',advPhone:'अधिवक्ता का नंबर',caseT:'मामला दर्ज करें',person:'हिरासत में व्यक्ति / जिसका मामला है उसका नाम',
+ relation:'आपका रिश्ता',ps:'थाने का नाम',type:'मामले का प्रकार',fir:'FIR नंबर (अगर है)',desc:'क्या हुआ? आसान शब्दों में बताइए',
+ descH:'🎤 माइक दबाकर बोलकर भी लिख सकते हैं',docs:'दस्तावेज़ (FIR, आदेश, ID आदि)',docsH:'फ़ोटो या PDF, अधिकतम 5',submit:'मामला भेजें',
+ sent:'आपका मामला दर्ज हो गया। केस नंबर:',sentH:'हमारी टीम जल्द संपर्क करेगी। स्टेटस यहीं ऐप में दिखेगा।',
+ pending:'आपका रजिस्ट्रेशन मिल गया है। टीम आपका बार काउंसिल ID जाँचकर मंज़ूरी देगी। उसके बाद आपको सौंपे गए मामले यहाँ दिखेंगे।',
+ assigned:'आपको सौंपे गए मामले',noAssigned:'अभी कोई मामला सौंपा नहीं गया है।',client:'परिवार',clientPhone:'परिवार का नंबर',
+ contactHidden:'नंबर टीम की अनुमति के बाद दिखेगा',wait:'कृपया रुकें…',
+ types:{'Bail':'ज़मानत (बेल)','FIR / Police':'FIR / पुलिस','Cyber crime':'साइबर क्राइम','Family / Dowry':'परिवार / दहेज','Property':'संपत्ति','Other':'अन्य'},
+ statuses:{'New':'नया','Under review':'जाँच में','Advocate assigned':'अधिवक्ता सौंपे गए','In progress':'काम जारी','Closed':'बंद'},
+ rel:['माता/पिता','पति/पत्नी','भाई/बहन','बेटा/बेटी','रिश्तेदार','मित्र','स्वयं'],
+ e:{bad_phone:'सही 10 अंकों का मोबाइल नंबर लिखें',bad_pin:'PIN 4 से 6 अंकों का होना चाहिए',pinmatch:'दोनों PIN एक जैसे नहीं हैं',exists:'यह नंबर पहले से रजिस्टर है — लॉगिन करें',
+  wrong:'नंबर या PIN गलत है',locked:'बहुत बार गलत PIN — 15 मिनट बाद कोशिश करें',auth:'दोबारा लॉगिन करें',net:'इंटरनेट या सर्वर की दिक्कत — दोबारा कोशिश करें',
+  req:'कृपया सभी ज़रूरी जानकारी भरें',consent:'आगे बढ़ने के लिए सहमति दें',idcard:'बार काउंसिल ID कार्ड की फ़ोटो लगाएँ',big:'फ़ाइल बहुत बड़ी है (5 MB से कम रखें)',server:'सर्वर में दिक्कत — दोबारा कोशिश करें'},
+ disc:'यह ऐप केवल कानूनी मार्गदर्शन और जानकारी के लिए है। फ़ैसले केवल अदालत करती है।'},
+en:{tag:'Legal Awareness • Guidance • Support',call:'Call us',welcome:'Welcome to Rihai Foundation',
+ intro:'If a family member is in custody or you need legal guidance, register your matter here. Our team will contact you.',
+ family:'Family: register your matter',advocate:'Advocate: join our network',login:'Already registered? Log in',
+ sFam:'Families',sCase:'Matters',sAdv:'Advocates',install:'📲 Install the app on your phone',
+ regFam:'Family registration',regAdv:'Advocate registration',name:'Full name',phone:'Mobile number',state:'State',district:'District',
+ selState:'Select state',selDist:'Select district',pin:'Create a PIN',pinH:'4–6 digits — you will use it to log in',pin2:'Re-enter PIN',
+ consent:'I agree that my details will be seen only by the Rihai Foundation team for legal guidance. I understand the Foundation does not promise the outcome of any case.',
+ privacy:'Privacy policy',register:'Register',back:'← Back',barState:'Bar Council (state)',enroll:'Enrollment number',batch:'LLB batch year',
+ idcard:'Photo of Bar Council ID card',idH:'Take a clear photo; the team approves after checking',
+ loginT:'Log in',asFam:'Family',asAdv:'Advocate',yourPin:'Your PIN',doLogin:'Log in',noAcc:'Create a new account',
+ hello:'Hello',myCases:'My matters',newCase:'+ Register a new matter',noCases:'No matter registered yet.',logout:'Log out',
+ status:'Status',adv:'Advocate',advPhone:'Advocate phone',caseT:'Register a matter',person:'Name of the person in custody / concerned',
+ relation:'Your relation',ps:'Police station',type:'Type of matter',fir:'FIR number (if any)',desc:'What happened? Explain in simple words',
+ descH:'🎤 Tap the mic to speak instead of typing',docs:'Documents (FIR, orders, ID etc.)',docsH:'Photos or PDF, up to 5',submit:'Submit matter',
+ sent:'Your matter is registered. Case number:',sentH:'Our team will contact you soon. You can see the status here in the app.',
+ pending:'Your registration is received. The team will verify your Bar Council ID and approve. After that, matters assigned to you will appear here.',
+ assigned:'Matters assigned to you',noAssigned:'No matter assigned yet.',client:'Family',clientPhone:'Family phone',
+ contactHidden:'Phone shown after team approval',wait:'Please wait…',
+ types:{'Bail':'Bail','FIR / Police':'FIR / Police','Cyber crime':'Cyber crime','Family / Dowry':'Family / Dowry','Property':'Property','Other':'Other'},
+ statuses:{'New':'New','Under review':'Under review','Advocate assigned':'Advocate assigned','In progress':'In progress','Closed':'Closed'},
+ rel:['Parent','Spouse','Sibling','Son/Daughter','Relative','Friend','Self'],
+ e:{bad_phone:'Enter a valid 10-digit mobile number',bad_pin:'PIN must be 4–6 digits',pinmatch:'PINs do not match',exists:'This number is already registered — please log in',
+  wrong:'Wrong number or PIN',locked:'Too many wrong attempts — try after 15 minutes',auth:'Please log in again',net:'Network or server problem — please try again',
+  req:'Please fill all required details',consent:'Please give consent to continue',idcard:'Please add a photo of your Bar Council ID card',big:'File too large (keep under 5 MB)',server:'Server problem — please try again'},
+ disc:'This app is for legal guidance and information only. Decisions are made only by courts.'}
+};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+var L=store.get('rf_lang')||'hi', S={token:store.get('rf_token'),user:null}, app=document.getElementById('app'), deferredPrompt=null;
+function t(k){return T[L][k]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function applyStatic(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.getAttribute('data-t'))});document.getElementById('langBtn').textContent=L==='hi'?'English':'हिंदी'}
+document.getElementById('langBtn').onclick=function(){L=L==='hi'?'en':'hi';store.set('rf_lang',L);applyStatic();route()};
+function call(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function errMsg(code){return t('e')[code]||t('e').net}
+function busy(btn,on){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+t('wait');btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
+function stateOpts(){return '<option value="">'+t('selState')+'</option>'+Object.keys(window.RF_DISTRICTS||{}).map(function(s){return '<option>'+esc(s)+'</option>'}).join('')}
+function wireDistricts(sid,did){var s=document.getElementById(sid),d=document.getElementById(did);s.onchange=function(){var l=(window.RF_DISTRICTS||{})[s.value]||[];d.innerHTML='<option value="">'+t('selDist')+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function showErr(m){var e=document.getElementById('err');if(e){e.textContent=m;e.hidden=false;e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function go(h){location.hash=h}
+
+function home(){
+  app.innerHTML='<div class="card"><h1>'+t('welcome')+'</h1><p class="mut">'+t('intro')+'</p>'+
+  '<button class="btn pri" onclick="location.hash=\'#reg-family\'">⚖️ '+t('family')+'</button>'+
+  '<button class="btn sec" onclick="location.hash=\'#reg-advocate\'">👨‍⚖️ '+t('advocate')+'</button>'+
+  '<button class="btn ghost" onclick="location.hash=\'#login\'">'+t('login')+'</button></div>'+
+  '<div class="card" id="statsCard" hidden><div class="stats"><div><b id="cF">0</b><span>'+t('sFam')+'</span></div><div><b id="cC">0</b><span>'+t('sCase')+'</span></div><div><b id="cA">0</b><span>'+t('sAdv')+'</span></div></div></div>'+
+  '<button class="btn sec" id="instBtn" hidden>'+t('install')+'</button>'+
+  '<p class="foot">'+t('disc')+'<br><a href="/privacy-policy" style="color:var(--p)">'+t('privacy')+'</a> · <a href="/" style="color:var(--p)">rihaifoundation.com</a></p>';
+  fetch(API+'?action=counts').then(function(r){return r.json()}).then(function(d){if((d.families||0)+(d.cases||0)+(d.advocates||0)>0){document.getElementById('cF').textContent=d.families||0;document.getElementById('cC').textContent=d.cases||0;document.getElementById('cA').textContent=d.advocates||0;document.getElementById('statsCard').hidden=false}}).catch(function(){});
+  var ib=document.getElementById('instBtn');if(deferredPrompt){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}
+}
+
+function regForm(role){
+  var adv=role==='advocate',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
+  app.innerHTML='<div class="card"><button class="btn ghost" style="width:auto" onclick="history.back()">'+t('back')+'</button><h2>'+(adv?t('regAdv'):t('regFam'))+'</h2>'+
+  '<form id="f" novalidate><label>'+t('name')+' *</label><input id="name" autocomplete="name" required>'+
+  '<label>'+t('phone')+' *</label><input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" required>'+
+  '<div class="row"><div><label>'+t('state')+' *</label><select id="state">'+stateOpts()+'</select></div><div><label>'+t('district')+' *</label><select id="district"><option value="">'+t('selDist')+'</option></select></div></div>'+
+  (adv?'<label>'+t('barState')+' *</label><select id="barState">'+stateOpts()+'</select>'+
+    '<div class="row"><div><label>'+t('enroll')+' *</label><input id="enroll"></div><div><label>'+t('batch')+'</label><select id="batch">'+years+'</select></div></div>'+
+    '<label>'+t('idcard')+' * <small>'+t('idH')+'</small></label><input id="idcard" type="file" accept="image/*" capture="environment">':'')+
+  '<label>'+t('pin')+' * <small>'+t('pinH')+'</small></label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">'+
+  '<label>'+t('pin2')+' *</label><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">'+
+  '<label class="chk"><input type="checkbox" id="consent"> <span>'+t('consent')+' <a href="/privacy-policy" target="_blank" style="color:var(--p)">'+t('privacy')+'</a></span></label>'+
+  '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+t('register')+'</button></form></div>';
+  wireDistricts('state','district');
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
+    var b={action:'register',role:role,name:val('name'),phone:val('phone'),state:val('state'),district:val('district'),pin:val('pin'),lang:L};
+    if(!b.name||!b.state||!b.district)return showErr(t('e').req);
+    if(!/^[6-9]\d{9}$/.test(b.phone.replace(/\D/g,'').slice(-10)))return showErr(t('e').bad_phone);
+    if(!/^\d{4,6}$/.test(b.pin))return showErr(t('e').bad_pin);
+    if(b.pin!==val('pin2'))return showErr(t('e').pinmatch);
+    if(!document.getElementById('consent').checked)return showErr(t('e').consent);
+    var btn=document.getElementById('sb'),p=Promise.resolve();
+    if(adv){b.barState=val('barState');b.enrollment=val('enroll');b.batchYear=val('batch');
+      if(!b.barState||!b.enrollment)return showErr(t('e').req);
+      var f=document.getElementById('idcard').files[0];if(!f)return showErr(t('e').idcard);
+      p=prep(f).then(function(x){b.idCard=x})}
+    busy(btn,true);
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(adv?'#advocate':'#new-case')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?t('e').big:t('e').net)});
+  };
+}
+
+function login(){
+  var role='client';
+  app.innerHTML='<div class="card"><button class="btn ghost" style="width:auto" onclick="history.back()">'+t('back')+'</button><h2>'+t('loginT')+'</h2>'+
+  '<div class="tabs"><button id="tF" class="on" type="button">'+t('asFam')+'</button><button id="tA" type="button">'+t('asAdv')+'</button></div>'+
+  '<form id="f"><label>'+t('phone')+'</label><input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel">'+
+  '<label>'+t('yourPin')+'</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">'+
+  '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+t('doLogin')+'</button></form>'+
+  '<button class="btn ghost" onclick="location.hash=\'#\'">'+t('noAcc')+'</button></div>';
+  var tF=document.getElementById('tF'),tA=document.getElementById('tA');
+  tF.onclick=function(){role='client';tF.className='on';tA.className=''};tA.onclick=function(){role='advocate';tA.className='on';tF.className=''};
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var btn=document.getElementById('sb');busy(btn,true);
+    call({action:'login',role:role,phone:val('phone'),pin:val('pin')}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(r.user.role==='advocate'?'#advocate':'#cases')}).catch(function(){busy(btn,false);showErr(t('e').net)})};
+}
+
+function logout(){S.token=null;S.user=null;store.set('rf_token',null);go('#')}
+function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();app.innerHTML='<div class="card"><p>'+t('wait')+'</p></div>';
+  call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}S.user=r.user;next()}).catch(function(){app.innerHTML='<div class="card err">'+t('e').net+'</div>'})}
+function fmtDate(d){try{return new Date(d).toLocaleDateString(L==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+
+function cases(){needAuth(function(){
+  if(S.user.role==='advocate')return go('#advocate');
+  app.innerHTML='<div class="card"><h2>'+t('hello')+', '+esc(S.user.name)+'</h2><button class="btn pri" onclick="location.hash=\'#new-case\'">'+t('newCase')+'</button></div><div class="card"><h2>'+t('myCases')+'</h2><div id="list">'+t('wait')+'</div></div><button class="btn ghost" id="lo">'+t('logout')+'</button>';
+  document.getElementById('lo').onclick=logout;
+  call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
+    el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="top"><span>'+esc(c.caseId)+'</span><span class="tag">'+esc(t('statuses')[c.status]||c.status)+'</span></div>'+
+      '<p class="mut">'+esc(t('types')[c.caseType]||c.caseType)+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
+      (c.advocate?'<p>'+t('adv')+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+t('contactHidden')+'</small>')+'</p>':'')+'</div>'}).join(''):'<p class="mut">'+t('noCases')+'</p>'}).catch(function(){document.getElementById('list').textContent=t('e').net});
+})}
+
+var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+function newCase(){needAuth(function(){
+  if(S.user.role==='advocate')return go('#advocate');
+  var types=Object.keys(t('types')).map(function(k){return '<option value="'+esc(k)+'">'+esc(t('types')[k])+'</option>'}).join('');
+  var rels='<option value=""></option>'+t('rel').map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
+  app.innerHTML='<div class="card"><button class="btn ghost" style="width:auto" onclick="location.hash=\'#cases\'">'+t('back')+'</button><h2>'+t('caseT')+'</h2><form id="f" novalidate>'+
+  '<label>'+t('type')+' *</label><select id="type">'+types+'</select>'+
+  '<label>'+t('person')+' *</label><input id="person">'+
+  '<label>'+t('relation')+'</label><select id="relation">'+rels+'</select>'+
+  '<div class="row"><div><label>'+t('state')+' *</label><select id="state">'+stateOpts()+'</select></div><div><label>'+t('district')+' *</label><select id="district"><option value="">'+t('selDist')+'</option></select></div></div>'+
+  '<label>'+t('ps')+' *</label><input id="ps">'+
+  '<label>'+t('fir')+'</label><input id="fir">'+
+  '<label>'+t('desc')+' * <small>'+(SpeechRec?t('descH'):'')+'</small></label><div class="mic"><textarea id="desc"></textarea>'+(SpeechRec?'<button type="button" id="micBtn" aria-label="mic">🎤</button>':'')+'</div>'+
+  '<label>'+t('docs')+' <small>'+t('docsH')+'</small></label><input id="docs" type="file" accept="image/*,application/pdf" multiple><div class="files" id="fl"></div>'+
+  '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+t('submit')+'</button></form></div>';
+  wireDistricts('state','district');
+  var st=document.getElementById('state');if(S.user.state){st.value=S.user.state;st.onchange();document.getElementById('district').value=S.user.district||''}
+  document.getElementById('docs').onchange=function(){var fs=[].slice.call(this.files,0,5);document.getElementById('fl').textContent=fs.map(function(f){return '📄 '+f.name}).join('  ')};
+  var mb=document.getElementById('micBtn');if(mb){var rec=null;mb.onclick=function(){
+    if(rec){rec.stop();return}rec=new SpeechRec();rec.lang=L==='hi'?'hi-IN':'en-IN';rec.interimResults=false;rec.continuous=true;var ta=document.getElementById('desc');
+    rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)ta.value+=(ta.value?' ':'')+e.results[i][0].transcript};
+    rec.onend=function(){rec=null;mb.className=''};rec.onerror=function(){rec=null;mb.className=''};rec.start();mb.className='on'}}
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
+    var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:val('district'),policeStation:val('ps'),firNumber:val('fir'),description:val('desc'),clientName:S.user.name};
+    if(!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(t('e').req);
+    var fs=[].slice.call(document.getElementById('docs').files,0,5),btn=document.getElementById('sb');busy(btn,true);
+    Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
+      app.innerHTML='<div class="card"><div class="okbox"><b>✅ '+t('sent')+' '+esc(r.caseId)+'</b></div><p>'+t('sentH')+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+t('myCases')+'</button><a class="btn wa" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">WhatsApp</a></div>'})
+    .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?t('e').big:t('e').net)});
+  };
+})}
+
+function advocate(){needAuth(function(){
+  if(S.user.role!=='advocate')return go('#cases');
+  app.innerHTML='<div class="card"><h2>'+t('hello')+', '+esc(S.user.name)+'</h2><div id="list">'+t('wait')+'</div></div><button class="btn ghost" id="lo">'+t('logout')+'</button>';
+  document.getElementById('lo').onclick=logout;
+  call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
+    if(r.pending){el.innerHTML='<div class="okbox">'+t('pending')+'</div>';return}
+    el.innerHTML='<h2>'+t('assigned')+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="top"><span>'+esc(c.caseId)+'</span><span class="tag">'+esc(t('statuses')[c.status]||c.status)+'</span></div>'+
+      '<p class="mut">'+esc(t('types')[c.caseType]||c.caseType)+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+'</p>'+
+      '<p>'+esc(c.description)+'</p><p>'+t('client')+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+t('contactHidden')+'</small>')+'</p></div>'}).join(''):'<p class="mut">'+t('noAssigned')+'</p>')}).catch(function(){document.getElementById('list').textContent=t('e').net});
+})}
+
+// Files: images are resized to keep uploads small; PDFs up to 5 MB.
+function prep(file){return new Promise(function(res,rej){
+  if(file.type==='application/pdf'){if(file.size>5*1024*1024)return rej(new Error('big'));var fr=new FileReader();fr.onload=function(){res({name:file.name,type:file.type,data:fr.result})};fr.onerror=rej;fr.readAsDataURL(file);return}
+  if(!/^image\//.test(file.type))return rej(new Error('big'));
+  var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,w=img.width,h=img.height,s=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res({name:(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)})};
+  img.onerror=function(){rej(new Error('big'))};img.src=u})}
+
+function route(){var h=location.hash;window.scrollTo(0,0);
+  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#login')return login();
+  if(h==='#cases')return cases();if(h==='#new-case')return newCase();if(h==='#advocate')return advocate();
+  if(S.token&&h!=='#home')return needAuth(function(){go(S.user.role==='advocate'?'#advocate':'#cases')});
+  home()}
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
+applyStatic();route();
+})();
+</script>
+</body>
+</html>
