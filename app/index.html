@@ -136,10 +136,15 @@ var X={
  vP:['To stop fake accounts, send one WhatsApp message from this same number. Our team will mark your number as verified.','फ़र्ज़ी खाते रोकने के लिए, इसी नंबर से एक WhatsApp मैसेज भेजें। हमारी टीम आपका नंबर सत्यापित कर देगी।'],
  vBtn:['Verify on WhatsApp','WhatsApp पर सत्यापित करें'],vCode:['Your code','आपका कोड'],vLater:['Continue','आगे बढ़ें'],
  vPending:['Number not verified yet — please send the WhatsApp message','नंबर अभी सत्यापित नहीं — कृपया WhatsApp मैसेज भेजें'],vOk:['Number verified','नंबर सत्यापित'],
+ forgot:['Forgot PIN?','PIN भूल गए?'],fT:['Reset your PIN','PIN दोबारा पाएँ'],
+ fP:['Send a WhatsApp message from your registered number. Our team will check it and reply with a temporary PIN. Log in with it.','अपने रजिस्टर्ड नंबर से WhatsApp मैसेज भेजें। टीम जाँचकर एक नया अस्थायी PIN भेजेगी, उससे लॉगिन करें।'],
+ fBtn:['Request PIN reset on WhatsApp','WhatsApp पर PIN रीसेट माँगें'],
+ upd:['Update status','स्टेटस अपडेट करें'],note:['Note for the family (optional)','परिवार के लिए नोट (वैकल्पिक)'],save:['Save update','अपडेट सेव करें'],
+ saved:['Update saved. The family will be informed on WhatsApp by our team.','अपडेट सेव हो गया। टीम WhatsApp पर परिवार को सूचना देगी।'],lastUpd:['Latest update','ताज़ा अपडेट'],
  disc:['For legal guidance and information only. Decisions are made only by courts.','केवल कानूनी मार्गदर्शन और जानकारी के लिए। फ़ैसले केवल अदालत करती है।']
 };
 var TYPES={'Bail':['Bail','ज़मानत'],'FIR / Police':['FIR / Police','FIR / पुलिस'],'Cyber crime':['Cyber crime','साइबर क्राइम'],'Family / Dowry':['Family / Dowry','परिवार / दहेज'],'Property':['Property','संपत्ति'],'Other':['Other','अन्य']};
-var STAT={'New':['New','नया'],'Under review':['Under review','जाँच में'],'Advocate assigned':['Advocate assigned','अधिवक्ता सौंपे गए'],'In progress':['In progress','काम जारी'],'Closed':['Closed','बंद']};
+var STAT={'New':['New','नया'],'Under review':['Under review','जाँच में'],'Advocate assigned':['Advocate assigned','अधिवक्ता सौंपे गए'],'In progress':['In progress','काम जारी'],'Hearing scheduled':['Hearing scheduled','सुनवाई तय'],'Bail granted':['Bail granted','ज़मानत मिली'],'Closed':['Closed','बंद']};
 var REL=[['Parent','माता/पिता'],['Spouse','पति/पत्नी'],['Sibling','भाई/बहन'],['Son / Daughter','बेटा/बेटी'],['Relative','रिश्तेदार'],['Friend','मित्र'],['Self','स्वयं']];
 var ERR={bad_phone:['Enter a valid 10-digit mobile number','सही 10 अंकों का मोबाइल नंबर लिखें'],bad_pin:['PIN must be 4–6 digits','PIN 4 से 6 अंकों का होना चाहिए'],pinmatch:['PINs do not match','दोनों PIN एक जैसे नहीं हैं'],
  exists:['This number is already registered — please log in','यह नंबर पहले से रजिस्टर है — लॉगिन करें'],wrong:['Wrong number or PIN','नंबर या PIN गलत है'],locked:['Too many wrong attempts — try after 15 minutes','बहुत बार गलत PIN — 15 मिनट बाद कोशिश करें'],
@@ -218,12 +223,21 @@ function login(){setNav('cases');
   '<form id="f"><label>'+B(k('phone'))+'</label><input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel">'+
   '<label>'+B(k('yourPin'))+'</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('loginT'))+'</button></form>'+
-  '<button class="btn ghost" onclick="location.hash=\'#home\'">'+esc(P(k('noAcc')))+'</button></div>');
+  '<button class="btn ghost" onclick="location.hash=\'#forgot\'">'+esc(P(k('forgot')))+'</button><button class="btn ghost" onclick="location.hash=\'#home\'">'+esc(P(k('noAcc')))+'</button></div>');
   var tF=document.getElementById('tF'),tA=document.getElementById('tA');
   tF.onclick=function(){role='client';tF.className='on';tA.className=''};tA.onclick=function(){role='advocate';tA.className='on';tF.className=''};
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var btn=document.getElementById('sb');busy(btn,true);
     call({action:'login',role:role,phone:val('phone'),pin:val('pin')}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(r.user.role==='advocate'?'#advocate':'#cases')}).catch(function(){busy(btn,false);showErr(P(ERR.net))})};
 }
+function forgot(){setNav('cases');
+  page('<div class="card">'+backBtn('#login')+'<h2>'+B(k('fT'))+'</h2><p>'+B(k('fP'))+'</p><label>'+B(k('phone'))+'</label><input id="phone" type="tel" inputmode="numeric" maxlength="13">'+
+  '<div class="tabs" style="margin-top:12px"><button id="tF" class="on" type="button">'+esc(P(k('asFam')))+'</button><button id="tA" type="button">'+esc(P(k('asAdv')))+'</button></div>'+
+  '<div class="err" id="err" hidden></div><button class="btn pri" style="background:#25D366;box-shadow:none" id="sb" type="button">💬 '+B(k('fBtn'))+'</button></div>');
+  var role='Family',tF=document.getElementById('tF'),tA=document.getElementById('tA');
+  tF.onclick=function(){role='Family';tF.className='on';tA.className=''};tA.onclick=function(){role='Advocate';tA.className='on';tF.className=''};
+  document.getElementById('sb').onclick=function(){var ph=val('phone').replace(/\D/g,'').slice(-10);if(!/^[6-9]\d{9}$/.test(ph))return showErr(P(ERR.bad_phone));
+    window.open('https://wa.me/917906996070?text='+encodeURIComponent('RESET PIN — '+ph+' ('+role+')'),'_blank')}}
+function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
 function logout(){S.token=null;S.user=null;store.set('rf_token',null);go('#home')}
 function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
   call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}S.user=r.user;next()}).catch(function(){page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
@@ -244,7 +258,7 @@ function cases(){setNav('cases');needAuth(function(){
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
-      (c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>'}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
+      (c.note?'<p style="background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0"><small class="mut">'+esc(P(k('lastUpd')))+':</small><br>'+esc(c.note)+'</p>':'')+(c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>'}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
 var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -289,7 +303,7 @@ function advocate(){setNav('cases');needAuth(function(){
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
     el.innerHTML='<h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • PS '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+'</p>'+
-      '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>')}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
+      '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+'<details style="margin-top:8px"><summary style="font-weight:700;color:var(--p);cursor:pointer">✏️ '+esc(P(k('upd')))+'</summary><select data-st="'+esc(c.caseId)+'">'+['In progress','Hearing scheduled','Bail granted','Closed'].map(function(x){return '<option value="'+x+'"'+(x===c.status?' selected':'')+'>'+esc(STAT[x][0]+' / '+STAT[x][1])+'</option>'}).join('')+'</select>'+'<label>'+B(k('note'))+'</label><textarea data-nt="'+esc(c.caseId)+'" style="min-height:80px">'+esc(c.note||'')+'</textarea><button class="btn pri" type="button" data-up="'+esc(c.caseId)+'">'+B(k('save'))+'</button><div class="okbox" data-ok="'+esc(c.caseId)+'" hidden>'+B(k('saved'))+'</div></details></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');el.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-up');busy(b,true);call({action:'updateCase',token:S.token,caseId:id,status:el.querySelector('[data-st="'+id+'"]').value,note:el.querySelector('[data-nt="'+id+'"]').value}).then(function(r){busy(b,false);if(!r.ok)return alertErr(b,errMsg(r.error));el.querySelector('[data-ok="'+id+'"]').hidden=false}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
 // Images are resized before upload to keep them small; PDFs up to 5 MB.
@@ -301,7 +315,7 @@ function prep(file){return new Promise(function(res,rej){
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#login')return login();
-  if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();
+  if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h==='#forgot')return forgot();
   home()}
 window.addEventListener('hashchange',route);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
