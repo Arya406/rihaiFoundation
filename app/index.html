@@ -170,6 +170,8 @@ function B(a){return esc(a[0])+'<span class="hi">'+esc(a[1])+'</span>'}   // blo
 function P(a){return a[0]+' / '+a[1]}                                     // plain: English / Hindi
 function k(key){return X[key]}
 var store={get:function(x){try{return localStorage.getItem(x)}catch(e){return null}},set:function(x,v){try{v==null?localStorage.removeItem(x):localStorage.setItem(x,v)}catch(e){}}};
+// Traffic source (e.g. Instagram ad link with ?utm_source=instagram&utm_campaign=...) - remembered on this phone so later installs / sign-ups count for it
+var SRC=(function(){try{var q=new URLSearchParams(location.search),u=(q.get('utm_source')||q.get('src')||'').toLowerCase(),c=(q.get('utm_campaign')||'').toLowerCase();if(u){var v=(u+(c?'_'+c:'')).replace(/[^a-z0-9_]/g,'').slice(0,30);if(v)store.set('rf_src',v)}}catch(e){}return store.get('rf_src')||'direct'})();
 var S={token:store.get('rf_token'),user:null},app=document.getElementById('app'),deferredPrompt=null;
 function call(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function errMsg(c){return P(ERR[c]||ERR.net)}
@@ -221,7 +223,7 @@ function regForm(role){setNav('');
   var OTP={s:null};document.getElementById('phone').addEventListener('input',function(){OTP.s=null;document.getElementById('otpBox').hidden=true;document.getElementById('sb').innerHTML=B(k('register'))});
   wireDistricts('state','district','distOther');
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
-    var b={action:'register',role:role,name:val('name'),phone:val('phone'),state:val('state'),district:distVal('district','distOther'),pin:val('pin'),lang:'en-hi'};
+    var b={action:'register',role:role,name:val('name'),phone:val('phone'),state:val('state'),district:distVal('district','distOther'),pin:val('pin'),lang:'en-hi',src:SRC};
     if(!b.name||!b.state||!b.district)return showErr(P(ERR.req));
     if(!/^[6-9]\d{9}$/.test(b.phone.replace(/\D/g,'').slice(-10)))return showErr(P(ERR.bad_phone));
     if(!/^\d{4,6}$/.test(b.pin))return showErr(P(ERR.bad_pin));
@@ -368,7 +370,7 @@ function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wai
       (ds.length?ds.map(function(d){var gap=d.cases>0&&d.advocates===0;return '<tr style="border-top:1px solid var(--line)'+(gap?';background:#FFF4EC':'')+'"><td style="padding:8px 4px"><b>'+esc(d.district)+'</b><br><small class="mut">'+esc(d.state)+'</small></td><td>'+d.families+'</td><td>'+d.cases+'</td><td>'+d.advocates+(d.advPending?' <small class="mut">(+'+d.advPending+')</small>':'')+'</td><td>'+d.volunteers+(d.volPending?' <small class="mut">(+'+d.volPending+')</small>':'')+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">—</td></tr>')+
       '</table></div><p class="mut" style="margin:8px 0 0;font-size:13px">'+esc(P(['(+n) = waiting for approval. Orange rows have matters but no advocate yet.','(+n) = मंज़ूरी बाकी। नारंगी लाइन = वहाँ मामले हैं पर अधिवक्ता नहीं।']))+'</p></div>'+
       '<div class="card"><h2>'+B(['Month by month','महीनेवार'])+'</h2>'+(mn.length?mn.map(function(m){return '<div style="margin:8px 0"><div style="font-size:14px;font-weight:700">'+esc(m.month)+'</div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Matters','मामले']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:var(--p);height:8px;border-radius:6px;width:'+Math.round(m.cases/mmx*100)+'%"></div></div><b>'+m.cases+'</b></div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Sign-ups','रजिस्ट्रेशन']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:#2563eb;height:8px;border-radius:6px;width:'+Math.round(m.users/mmx*100)+'%"></div></div><b>'+m.users+'</b></div></div>'}).join(''):'<p class="mut">—</p>')+'</div>'+
-      '<div class="card"><h2>'+B(['Matters by type','मामलों के प्रकार'])+'</h2>'+bar(r.byType,function(x){return typeTxt(x)})+'</div>'+
+      (function(){var tr=r.traffic||{},ks=Object.keys(tr).sort(function(a,b){return (tr[b].visit||0)-(tr[a].visit||0)});var th=function(a){return '<th>'+esc(P(a))+'</th>'};return '<div class="card"><h2>'+B(['Where people came from','लोग कहाँ से आए'])+'</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:460px"><tr style="text-align:left;color:var(--mut)">'+th(['Source','स्रोत'])+th(['Visits','विज़िट'])+th(['Installs','इंस्टॉल'])+th(['Families','परिवार'])+th(['Advocates','अधिवक्ता'])+th(['Volunteers','वॉलंटियर'])+'</tr>'+(ks.length?ks.map(function(k){var x=tr[k];return '<tr style="border-top:1px solid var(--line)"><td style="padding:8px 4px"><b>'+esc(k)+'</b></td><td>'+(x.visit||0)+'</td><td>'+(x.install||0)+'</td><td>'+(x.client||0)+'</td><td>'+(x.advocate||0)+'</td><td>'+(x.volunteer||0)+'</td></tr>'}).join(''):'<tr><td colspan="6" class="mut">—</td></tr>')+'</table></div><p class="mut" style="margin:8px 0 0;font-size:13px">'+esc(P(['Counted from today. "instagram_..." = came from the Instagram ad link; "direct" = opened the app directly.','आज से गिनती। "instagram_..." = इंस्टाग्राम विज्ञापन के लिंक से आए; "direct" = सीधे ऐप खोला।']))+'</p></div>'})()+'<div class="card"><h2>'+B(['Matters by type','मामलों के प्रकार'])+'</h2>'+bar(r.byType,function(x){return typeTxt(x)})+'</div>'+
       '<div class="card"><h2>'+B(['Matters by status','मामलों का स्टेटस'])+'</h2>'+bar(r.byStatus,function(x){var a=STAT[x]||[x,x];return a[0]+' · '+a[1]})+'</div>'+
       '<div class="card"><h2>'+B(['Where matters came from','मामले कहाँ से आए'])+'</h2>'+bar(r.bySource,function(x){return x})+'</div>'}).catch(function(){el.textContent=P(ERR.net)})}
 function teamLeads(reload){var el=document.getElementById('tb');
@@ -438,9 +440,10 @@ function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h==='#forgot')return forgot();
   home()}
 window.addEventListener('hashchange',route);
-try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install'}).catch(function(){})}}catch(e){}
-window.addEventListener('appinstalled',function(){try{if(!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install'}).catch(function(){})}}catch(e){}});
+try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}
+window.addEventListener('appinstalled',function(){try{if(!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
+try{if(!sessionStorage.getItem('rf_v')){sessionStorage.setItem('rf_v','1');call({action:'track',event:'visit',src:SRC}).catch(function(){})}}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
 route();
 })();
