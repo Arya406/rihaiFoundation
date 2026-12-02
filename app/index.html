@@ -228,11 +228,9 @@ function home(){setNav('home');
   tile('','#reg-advocate','⚖️','background:#FBEAE3','advocate','')+
   tile('','#reg-volunteer','🤝','background:#E8F5E9','volunteer','')+
   tile('','#login','🔐','background:#E8F1FB','login','')+'</div>'+
-  '<div class="card" id="statsCard" hidden><div class="lbl">Rihai Parivar · रिहाई परिवार</div><div class="stats"><div><b id="cF">0</b><span>'+B(k('sFam'))+'</span></div><div><b id="cC">0</b><span>'+B(k('sCase'))+'</span></div><div><b id="cA">0</b><span>'+B(k('sAdv'))+'</span></div></div></div>'+
   '<div class="card"><div class="lbl">'+esc(P(k('how')))+'</div><div class="steps"><div><i>1</i><span>'+B(k('h1'))+'</span></div><div><i>2</i><span>'+B(k('h2'))+'</span></div><div><i>3</i><span>'+B(k('h3'))+'</span></div></div></div>'+
   '<button class="btn sec" id="instBtn" hidden>📲 '+esc(k('install')[0])+'<span class="hi">'+esc(k('install')[1])+'</span></button>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main>';
-  fetch(API+'?action=counts').then(function(r){return r.json()}).then(function(d){if((d.families||0)+(d.cases||0)+(d.advocates||0)>0){document.getElementById('cF').textContent=d.families||0;document.getElementById('cC').textContent=d.cases||0;document.getElementById('cA').textContent=d.advocates||0;document.getElementById('statsCard').hidden=false}}).catch(function(){});
   app.querySelectorAll('[data-tk]').forEach(function(a){a.addEventListener('click',function(){try{call({action:'track',event:a.getAttribute('data-tk'),src:SRC}).catch(function(){})}catch(e){}})});
   var ib=document.getElementById('instBtn');if(deferredPrompt){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}
 }
