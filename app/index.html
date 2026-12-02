@@ -209,35 +209,28 @@ function regForm(role){setNav('');
   page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):k('regFam'))+'</h2>'+
   '<form id="f" novalidate><label>'+B(k('name'))+' *</label><input id="name" autocomplete="name">'+
   '<label>'+B(k('phone'))+' *</label><input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="98XXXXXXXX">'+distField()+
-  (adv?'<label>'+B(k('barState'))+' *</label><select id="barState">'+stateOpts()+'</select>'+
-    '<div class="row"><div><label>'+B(k('enroll'))+' *</label><input id="enroll" placeholder="e.g. UP/1234/2015"></div><div><label>'+B(k('batch'))+'</label><select id="batch">'+years+'</select></div></div>'+
-    '<label>'+B(k('idcard'))+' *<small>'+esc(P(k('idH')))+'</small></label><input id="idcard" type="file" accept="image/*">':'')+
-  (vol?'<label>'+B(k('occ'))+' *</label><select id="occ"><option value=""></option>'+OCC.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>'+
-    '<label>'+B(k('skills'))+' *<small>'+esc(P(k('skillsH')))+'</small></label>'+SKILLS.map(function(o){return '<label class="chk" style="margin:6px 0"><input type="checkbox" name="sk" value="'+esc(o[0])+'"> <span>'+esc(o[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(o[1])+'</span></span></label>'}).join('')+
-    '<label>'+B(k('hours'))+'</label><select id="hours"><option value=""></option>'+HOURS.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>':'')+
-  '<div class="row"><div><label>'+B(k('pin'))+' *</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div><div><label>'+B(k('pin2'))+' *</label><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div></div>'+
-  '<p class="mut" style="margin:6px 0 0">'+esc(P(k('pinH')))+'</p>'+
-  '<label class="chk"><input type="checkbox" id="consent"> <span>'+esc(k('consent')[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(k('consent')[1])+'</span> <a href="/privacy-policy" target="_blank" style="color:var(--p)">'+esc(P(k('privacy')))+'</a></span></label>'+
-  '<div id="otpBox" hidden style="background:#FFF4EC;border-radius:14px;padding:12px;margin-top:12px"><p style="margin:0 0 6px">💬 '+B(['We have sent an SMS to your number. Enter the code from the SMS.','आपके नंबर पर SMS भेजा गया है। SMS में आया कोड डालें।'])+'</p><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" style="letter-spacing:6px;font-size:22px;text-align:center"><button class="btn ghost" type="button" id="resend" disabled>'+esc(P(['Send SMS again','दोबारा SMS भेजें']))+'</button></div>'+
+  (adv?'<details class="opt" style="margin-top:12px;background:#F7F3EE;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['Bar Council details (optional — you can add later)','बार काउंसिल जानकारी (वैकल्पिक — बाद में भी दे सकते हैं)'])+'</summary><label>'+B(k('barState'))+'</label><select id="barState">'+stateOpts()+'</select>'+
+    '<div class="row"><div><label>'+B(k('enroll'))+'</label><input id="enroll" placeholder="e.g. UP/1234/2015"></div><div><label>'+B(k('batch'))+'</label><select id="batch">'+years+'</select></div></div>'+
+    '<label>'+B(k('idcard'))+'<small>'+esc(P(k('idH')))+'</small></label><input id="idcard" type="file" accept="image/*"></details>':'')+
+  (vol?'<details class="opt" style="margin-top:12px;background:#F7F3EE;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['About you (optional)','आपके बारे में (वैकल्पिक)'])+'</summary><label>'+B(k('occ'))+'</label><select id="occ"><option value=""></option>'+OCC.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>'+
+    '<label>'+B(k('skills'))+'<small>'+esc(P(k('skillsH')))+'</small></label>'+SKILLS.map(function(o){return '<label class="chk" style="margin:6px 0"><input type="checkbox" name="sk" value="'+esc(o[0])+'"> <span>'+esc(o[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(o[1])+'</span></span></label>'}).join('')+
+    '<label>'+B(k('hours'))+'</label><select id="hours"><option value=""></option>'+HOURS.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select></details>':'')+
+  '<p class="mut" style="margin:12px 0 0;font-size:13px">'+esc(k('consent')[0])+' <a href="/privacy-policy" target="_blank" style="color:var(--p)">'+esc(P(k('privacy')))+'</a><span class="hi" style="display:block;opacity:.8">'+esc(k('consent')[1])+'</span></p>'+'<div id="otpBox" hidden style="background:#FFF4EC;border-radius:14px;padding:12px;margin-top:12px"><p style="margin:0 0 6px">💬 '+B(['We have sent an SMS to your number. Enter the code from the SMS.','आपके नंबर पर SMS भेजा गया है। SMS में आया कोड डालें।'])+'</p><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" style="letter-spacing:6px;font-size:22px;text-align:center"><button class="btn ghost" type="button" id="resend" disabled>'+esc(P(['Send SMS again','दोबारा SMS भेजें']))+'</button></div>'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('register'))+'</button></form></div>');
+  var FO=0;document.getElementById('f').addEventListener('focusin',function(){if(FO)return;FO=1;try{call({action:'track',event:'formopen',src:SRC})}catch(e){}});
   var OTP={s:null};document.getElementById('phone').addEventListener('input',function(){OTP.s=null;document.getElementById('otpBox').hidden=true;document.getElementById('sb').innerHTML=B(k('register'))});
   wireDistricts('state','district','distOther');
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
-    var b={action:'register',role:role,name:val('name'),phone:val('phone'),state:val('state'),district:distVal('district','distOther'),pin:val('pin'),lang:'en-hi',src:SRC};
+    var b={action:'register',role:role,name:val('name'),phone:val('phone'),state:val('state'),district:distVal('district','distOther'),pin:(S.newPin=S.newPin||String(Math.floor(1000+Math.random()*9000))),lang:'en-hi',src:SRC};
     if(!b.name||!b.state||!b.district)return showErr(P(ERR.req));
     if(!/^[6-9]\d{9}$/.test(b.phone.replace(/\D/g,'').slice(-10)))return showErr(P(ERR.bad_phone));
-    if(!/^\d{4,6}$/.test(b.pin))return showErr(P(ERR.bad_pin));
-    if(b.pin!==val('pin2'))return showErr(P(ERR.pinmatch));
-    if(!document.getElementById('consent').checked)return showErr(P(ERR.consent));
     var btn=document.getElementById('sb'),p=Promise.resolve();
     if(adv){b.barState=val('barState');b.enrollment=val('enroll');b.batchYear=val('batch');
-      if(!b.barState||!b.enrollment)return showErr(P(ERR.req));
-      var f=document.getElementById('idcard').files[0];if(!f)return showErr(P(ERR.idcard));
-      p=prep(f).then(function(x){b.idCard=x})}
+      var f=document.getElementById('idcard').files[0];if(f)p=prep(f).then(function(x){b.idCard=x})}
     if(vol){b.occupation=val('occ');b.skills=[].map.call(document.querySelectorAll('[name=sk]:checked'),function(x){return x.value}).join('; ');b.hours=val('hours');
-      if(!b.occupation||!b.skills)return showErr(P(ERR.req))}
+}
     var sendOtp=function(){busy(btn,true);return call({action:'sendOtp',phone:b.phone}).then(function(r){busy(btn,false);if(!r.ok){showErr(errMsg(r.error));return false}if(r.otpOff){OTP.off=true;return true}
-      OTP.s=r.session;var bx=document.getElementById('otpBox');bx.hidden=false;bx.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('otp').focus();btn.innerHTML=B(['Verify code & register','कोड जाँचें और रजिस्टर करें']);
+      try{call({action:'track',event:'otpsent',src:SRC})}catch(e){}OTP.s=r.session;var bx=document.getElementById('otpBox');bx.hidden=false;bx.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('otp').focus();btn.innerHTML=B(['Verify code & register','कोड जाँचें और रजिस्टर करें']);
       var rs=document.getElementById('resend');rs.disabled=true;setTimeout(function(){rs.disabled=false},45000);rs.onclick=function(){OTP.s=null;document.getElementById('f').requestSubmit()};return false})};
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
@@ -278,7 +271,8 @@ function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' �
   '<p class="mut" style="margin:8px 0">'+esc(P(k('vCode')))+': <b style="font-size:20px;color:var(--p);letter-spacing:2px">'+esc(u.code)+'</b></p>'+
   '<a class="btn pri" style="background:#25D366;box-shadow:none" href="https://wa.me/917906996070?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">💬 '+B(k('vBtn'))+'</a>'+
   (next?'<button class="btn ghost" onclick="location.hash=\''+next+'\'">'+esc(P(k('vLater')))+' →</button>':'')+'</div>'}
-function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
+function pinCard(next){if(!S.newPin)return '';var pc='<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><div class="lbl">'+esc(P(['Registration done ✓','रजिस्ट्रेशन हो गया ✓']))+'</div><p style="margin:0 0 6px">'+B(['Your login PIN (please note it down):','आपका लॉगिन PIN (लिखकर रख लें):'])+'</p><p style="font-size:30px;letter-spacing:6px;color:var(--p);margin:6px 0"><b>'+esc(S.newPin)+'</b></p><p class="mut" style="margin:0">'+B(['Our team will call you between 9 am and 9 pm.','हमारी टीम सुबह 9 से रात 9 बजे के बीच आपको फ़ोन करेगी।'])+'</p>'+(next?'<button class="btn pri" onclick="S.newPin=null;location.hash=\''+next+'\'">'+B(['Continue','आगे बढ़ें'])+' →</button>':'')+'</div>';return pc}
+function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+verifyCard(S.user));if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
