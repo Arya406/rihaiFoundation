@@ -191,6 +191,9 @@ function hero(){return '<div class="hero"><span class="pill">⚖️ '+esc(k('tag
 
 function home(){setNav('home');
   app.innerHTML=hero()+'<main><div class="lift">'+
+  '<div class="card" style="margin:0 0 12px;border:2px solid #1FA64A;text-align:center"><b style="font-size:18px;display:block">Jail, bail or court case?<span class="hi" style="font-size:19px">जेल, ज़मानत या कोर्ट केस की बात है?</span></b><p class="mut" style="margin:4px 0 10px;font-size:14px">No form needed — talk to us directly<span class="hi" style="display:block">फ़ॉर्म भरने की ज़रूरत नहीं — सीधे हमसे बात कीजिए</span></p>'+
+  '<a class="btn" data-tk="callbtn" href="tel:+917906996070" style="background:#1FA64A;color:#fff;font-size:20px;font-weight:800;text-decoration:none;display:block">📞 Call now · अभी कॉल करें<span style="display:block;font-size:22px;letter-spacing:1px">79069 96070</span></a>'+
+  '<a class="btn" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'" style="background:#25D366;color:#fff;font-weight:700;text-decoration:none;display:block;margin-top:8px">💬 WhatsApp · “मुझे कॉल करें” भेजें</a></div>'+
   '<button class="tile main" onclick="location.hash=\'#reg-family\'"><span class="ic">📝</span><span><b>'+esc(k('family')[0])+'</b><span class="sub">'+esc(k('family')[1])+' · '+esc(k('familyS')[0])+'</span></span><span class="go">›</span></button>'+
   '<button class="tile" onclick="location.hash=\'#reg-advocate\'"><span class="ic a">⚖️</span><span><b>'+esc(k('advocate')[0])+'</b><span class="sub">'+esc(k('advocate')[1])+' · '+esc(k('advocateS')[0])+'</span></span><span class="go">›</span></button>'+
   '<button class="tile" onclick="location.hash=\'#reg-volunteer\'"><span class="ic" style="background:#E8F5E9">🤝</span><span><b>'+esc(k('volunteer')[0])+'</b><span class="sub">'+esc(k('volunteer')[1])+' · '+esc(k('volunteerS')[0])+'</span></span><span class="go">›</span></button>'+
@@ -200,6 +203,7 @@ function home(){setNav('home');
   '<button class="btn sec" id="instBtn" hidden>📲 '+esc(k('install')[0])+'<span class="hi">'+esc(k('install')[1])+'</span></button>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main>';
   fetch(API+'?action=counts').then(function(r){return r.json()}).then(function(d){if((d.families||0)+(d.cases||0)+(d.advocates||0)>0){document.getElementById('cF').textContent=d.families||0;document.getElementById('cC').textContent=d.cases||0;document.getElementById('cA').textContent=d.advocates||0;document.getElementById('statsCard').hidden=false}}).catch(function(){});
+  app.querySelectorAll('[data-tk]').forEach(function(a){a.addEventListener('click',function(){try{call({action:'track',event:a.getAttribute('data-tk'),src:SRC}).catch(function(){})}catch(e){}})});
   var ib=document.getElementById('instBtn');if(deferredPrompt){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}
 }
 function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</main>'}
