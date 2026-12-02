@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MSQM74H3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rihai Foundation</title>
@@ -231,7 +238,7 @@ function home(){setNav('home');
   '<div class="card"><div class="lbl">'+esc(P(k('how')))+'</div><div class="steps"><div><i>1</i><span>'+B(k('h1'))+'</span></div><div><i>2</i><span>'+B(k('h2'))+'</span></div><div><i>3</i><span>'+B(k('h3'))+'</span></div></div></div>'+
   '<button class="btn sec" id="instBtn" hidden>📲 '+esc(k('install')[0])+'<span class="hi">'+esc(k('install')[1])+'</span></button>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main>';
-  app.querySelectorAll('[data-tk]').forEach(function(a){a.addEventListener('click',function(){try{call({action:'track',event:a.getAttribute('data-tk'),src:SRC}).catch(function(){})}catch(e){}})});
+  app.querySelectorAll('[data-tk]').forEach(function(a){a.addEventListener('click',function(){try{if(window.gtag)gtag('event',a.getAttribute('data-tk'),{src:SRC})}catch(e){}try{call({action:'track',event:a.getAttribute('data-tk'),src:SRC}).catch(function(){})}catch(e){}})});
   var ib=document.getElementById('instBtn');if(deferredPrompt){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}
 }
 function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</main>'}
