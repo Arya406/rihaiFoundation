@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Rihai Foundation">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Rihai Foundation app: families register their legal matter for guidance; advocates join the network.">
-<meta name="theme-color" content="#3b1d16">
+<meta name="theme-color" content="#FFF8F0">
 <link rel="manifest" href="/app/manifest.json">
 <link rel="icon" href="/images/logo/favicon.ico">
 <link rel="apple-touch-icon" href="/app/icon-192.png">
@@ -21,11 +21,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Noto Sans Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.45}
 .hi{display:block;font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-weight:500;font-size:.82em;opacity:.75;margin-top:1px}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(42,21,16,.92);backdrop-filter:blur(10px);color:#fff}
-.top a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:1}
-.top img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(255,250,244,.94);backdrop-filter:blur(10px);color:var(--dk);border-bottom:1px solid var(--line)}
+.top a{display:flex;align-items:center;gap:10px;color:var(--dk);text-decoration:none;flex:1}
+.top img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #F0CDB6}
 .top b{font-weight:700;font-size:16px;line-height:1.15}.top b .hi{font-size:12px;opacity:.8}
-.top .homeBtn{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:19px}
+.top .homeBtn{flex:none;width:40px;height:40px;border-radius:12px;background:#F6E7DA;display:grid;place-items:center;font-size:19px}
 .hero{position:relative;color:#fff;padding:34px 20px 70px;background:linear-gradient(160deg,rgba(42,21,16,.92) 15%,rgba(163,73,47,.82) 70%,rgba(217,130,43,.75)),url('/images/hero-rihai.jpg') center/cover}
 .hero h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.3px}
 .hero h1 .hi{font-size:18px;font-weight:600;opacity:.85;margin-top:6px}
@@ -82,27 +82,28 @@ textarea{min-height:130px;resize:vertical}
 .nav a .e{font-size:21px;line-height:1.1}.nav a.on{color:var(--p);background:#FBEAE3}
 .steps{display:grid;gap:10px;margin-top:6px}.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.steps i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#FBEAE3;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:13px}
 
-.hero2{position:relative;color:#fff;text-align:center;padding:26px 20px 84px;background:linear-gradient(175deg,rgba(42,21,16,.94) 10%,rgba(120,52,32,.88) 62%,rgba(217,130,43,.80)),url('/images/hero-rihai.jpg') center/cover;border-radius:0 0 28px 28px}
-.hero2 .lg{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.4)}
+.hero2{position:relative;color:var(--dk);text-align:center;padding:26px 20px 84px;background:linear-gradient(180deg,#FFF8F0 0%,#FCEBDC 60%,#F8DCC6 100%);border-radius:0 0 28px 28px}
+.hero2 .lg{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #fff,0 10px 26px rgba(163,73,47,.22)}
 .hero2 .nm{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-weight:700;font-size:21px;margin:10px 0 0;letter-spacing:.3px}
 .hero2 .nm small{display:block;font-family:Poppins,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;opacity:.75}
 .hero2 h1{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:29px;line-height:1.3;font-weight:800;margin:16px 0 4px}
-.hero2 h1 em{font-style:normal;color:#FFD23F}
-.hero2 p{margin:0;font-size:13.5px;opacity:.85}
+.hero2 h1 em{font-style:normal;color:var(--p)}
+.hero2 p{margin:0;font-size:13.5px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:30px;padding:4px 11px;font-size:12.5px;font-weight:600;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
-.cta{background:#fff;border-radius:24px;padding:18px 16px 14px;margin:0 0 18px;text-align:center;box-shadow:0 18px 40px rgba(42,21,16,.18)}
+.chips span{background:rgba(255,255,255,.75);border:1px solid #EFD3BF;color:#7a4a38;border-radius:30px;padding:4px 11px;font-size:12.5px;font-weight:600;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.cta{background:#fff;border-radius:24px;padding:18px 16px 14px;margin:0 0 18px;text-align:center;box-shadow:0 14px 34px rgba(163,73,47,.14)}
 .cta h3{margin:0;font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:20px;font-weight:800;color:var(--dk)}
 .cta .s{margin:2px 0 12px;font-size:13.5px;color:var(--mut);font-family:"Noto Sans Devanagari",Poppins,sans-serif}
 .cta a{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;border-radius:18px;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
-.cta .c1{background:linear-gradient(135deg,#17924A,#22B55B);padding:13px 14px;box-shadow:0 12px 24px rgba(23,146,74,.35);animation:glow 2.2s infinite}
+.cta .c1{background:linear-gradient(135deg,#3FA873,#5BBF8A);padding:13px 14px;box-shadow:0 10px 22px rgba(63,168,115,.28)}
 .cta .c1 .ph{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:25px;flex:none}
 .cta .c1 b{display:block;font-size:17px;font-weight:700;text-align:left;line-height:1.2}
 .cta .c1 b span{display:block;font-family:Poppins,sans-serif;font-size:25px;font-weight:800;letter-spacing:1px}
-.cta .c2{background:#fff;color:#128C4B;border:2px solid #25D366;padding:11px;margin-top:10px;font-weight:700;font-size:15.5px}
+.cta .c2{background:#F1FAF5;color:#23794F;border:1.5px solid #9AD9B6;padding:11px;margin-top:10px;font-weight:700;font-size:15.5px}
 @keyframes glow{0%,100%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 0 rgba(34,181,91,.45)}60%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 12px rgba(34,181,91,0)}}
 .sec{display:flex;align-items:center;gap:10px;margin:4px 4px 12px;color:var(--mut);font-size:13px;font-weight:700;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
 .sec:before,.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.tile.h.main{background:linear-gradient(135deg,#FBE6D8,#FDF1E4);color:var(--dk);border:1.5px solid #F0CDB6}.tile.h.main .sub{color:var(--mut);opacity:1}.tile.h.main .go{color:var(--p);opacity:1}.tile.h.main .ic{background:#fff}
 .tile.h b{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:17.5px}
 .lift2{margin-top:-58px;position:relative}
 @media (min-width:700px){.hero{padding:46px 20px 80px;text-align:center}.hero h1{font-size:34px}}
