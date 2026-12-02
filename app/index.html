@@ -81,6 +81,30 @@ textarea{min-height:130px;resize:vertical}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;padding:5px 2px;border-radius:12px}
 .nav a .e{font-size:21px;line-height:1.1}.nav a.on{color:var(--p);background:#FBEAE3}
 .steps{display:grid;gap:10px;margin-top:6px}.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.steps i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#FBEAE3;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:13px}
+
+.hero2{position:relative;color:#fff;text-align:center;padding:26px 20px 84px;background:linear-gradient(175deg,rgba(42,21,16,.94) 10%,rgba(120,52,32,.88) 62%,rgba(217,130,43,.80)),url('/images/hero-rihai.jpg') center/cover;border-radius:0 0 28px 28px}
+.hero2 .lg{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.4)}
+.hero2 .nm{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-weight:700;font-size:21px;margin:10px 0 0;letter-spacing:.3px}
+.hero2 .nm small{display:block;font-family:Poppins,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;opacity:.75}
+.hero2 h1{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:29px;line-height:1.3;font-weight:800;margin:16px 0 4px}
+.hero2 h1 em{font-style:normal;color:#FFD23F}
+.hero2 p{margin:0;font-size:13.5px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:30px;padding:4px 11px;font-size:12.5px;font-weight:600;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.cta{background:#fff;border-radius:24px;padding:18px 16px 14px;margin:0 0 18px;text-align:center;box-shadow:0 18px 40px rgba(42,21,16,.18)}
+.cta h3{margin:0;font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:20px;font-weight:800;color:var(--dk)}
+.cta .s{margin:2px 0 12px;font-size:13.5px;color:var(--mut);font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.cta a{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;border-radius:18px;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.cta .c1{background:linear-gradient(135deg,#17924A,#22B55B);padding:13px 14px;box-shadow:0 12px 24px rgba(23,146,74,.35);animation:glow 2.2s infinite}
+.cta .c1 .ph{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:25px;flex:none}
+.cta .c1 b{display:block;font-size:17px;font-weight:700;text-align:left;line-height:1.2}
+.cta .c1 b span{display:block;font-family:Poppins,sans-serif;font-size:25px;font-weight:800;letter-spacing:1px}
+.cta .c2{background:#fff;color:#128C4B;border:2px solid #25D366;padding:11px;margin-top:10px;font-weight:700;font-size:15.5px}
+@keyframes glow{0%,100%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 0 rgba(34,181,91,.45)}60%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 12px rgba(34,181,91,0)}}
+.sec{display:flex;align-items:center;gap:10px;margin:4px 4px 12px;color:var(--mut);font-size:13px;font-weight:700;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.sec:before,.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.tile.h b{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:17.5px}
+.lift2{margin-top:-58px;position:relative}
 @media (min-width:700px){.hero{padding:46px 20px 80px;text-align:center}.hero h1{font-size:34px}}
 </style>
 </head>
@@ -190,14 +214,19 @@ function setNav(n){document.querySelectorAll('#nav a[data-n]').forEach(function(
 function hero(){return '<div class="hero"><span class="pill">⚖️ '+esc(k('tag')[0])+'</span><h1>'+esc(k('heroT')[0])+'<span class="hi">'+esc(k('heroT')[1])+'</span></h1><p>'+esc(k('heroP')[0])+'</p></div>'}
 
 function home(){setNav('home');
-  app.innerHTML=hero()+'<main><div class="lift">'+
-  '<div class="card" style="margin:0 0 12px;border:2px solid #1FA64A;text-align:center"><b style="font-size:18px;display:block">Jail, bail or court case?<span class="hi" style="font-size:19px">जेल, ज़मानत या कोर्ट केस की बात है?</span></b><p class="mut" style="margin:4px 0 10px;font-size:14px">No form needed — talk to us directly<span class="hi" style="display:block">फ़ॉर्म भरने की ज़रूरत नहीं — सीधे हमसे बात कीजिए</span></p>'+
-  '<a class="btn" data-tk="callbtn" href="tel:+917906996070" style="background:#1FA64A;color:#fff;font-size:20px;font-weight:800;text-decoration:none;display:block">📞 Call now · अभी कॉल करें<span style="display:block;font-size:22px;letter-spacing:1px">79069 96070</span></a>'+
-  '<a class="btn" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'" style="background:#25D366;color:#fff;font-weight:700;text-decoration:none;display:block;margin-top:8px">💬 WhatsApp · “मुझे कॉल करें” भेजें</a></div>'+
-  '<button class="tile main" onclick="location.hash=\'#reg-family\'"><span class="ic">📝</span><span><b>'+esc(k('family')[0])+'</b><span class="sub">'+esc(k('family')[1])+' · '+esc(k('familyS')[0])+'</span></span><span class="go">›</span></button>'+
-  '<button class="tile" onclick="location.hash=\'#reg-advocate\'"><span class="ic a">⚖️</span><span><b>'+esc(k('advocate')[0])+'</b><span class="sub">'+esc(k('advocate')[1])+' · '+esc(k('advocateS')[0])+'</span></span><span class="go">›</span></button>'+
-  '<button class="tile" onclick="location.hash=\'#reg-volunteer\'"><span class="ic" style="background:#E8F5E9">🤝</span><span><b>'+esc(k('volunteer')[0])+'</b><span class="sub">'+esc(k('volunteer')[1])+' · '+esc(k('volunteerS')[0])+'</span></span><span class="go">›</span></button>'+
-  '<button class="tile" onclick="location.hash=\'#login\'"><span class="ic b">🔐</span><span><b>'+esc(k('login')[0])+'</b><span class="sub">'+esc(k('login')[1])+'</span></span><span class="go">›</span></button></div>'+
+  function tile(cls,hash,ic,icStyle,key,sub){return '<button class="tile h'+cls+'" onclick="location.hash=\''+hash+'\'"><span class="ic"'+(icStyle?' style="'+icStyle+'"':'')+'>'+ic+'</span><span><b>'+esc(k(key)[1])+'</b><span class="sub">'+esc(k(key)[0])+(sub?' · '+esc(sub):'')+'</span></span><span class="go">›</span></button>'}
+  app.innerHTML='<div class="hero2"><img class="lg" src="/images/logo/logo-circle.png" alt="Rihai Foundation"><div class="nm">रिहाई फाउंडेशन<small>Rihai Foundation</small></div>'+
+  '<h1><em>जेल, ज़मानत या कोर्ट केस?</em><br>परिवार अकेला न भटके</h1><p>Legal awareness • Guidance • Support</p>'+
+  '<div class="chips"><span>आगरा</span><span>मथुरा</span><span>अलीगढ़</span><span>दिल्ली</span><span>नोएडा</span></div></div>'+
+  '<main><div class="lift2">'+
+  '<div class="cta"><h3>सीधे हमसे बात कीजिए</h3><div class="s">फ़ॉर्म भरने की ज़रूरत नहीं · No form needed</div>'+
+  '<a class="c1" data-tk="callbtn" href="tel:+917906996070"><span class="ph">📞</span><b>अभी कॉल करें · Call now<span>79069 96070</span></b></a>'+
+  '<a class="c2" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'">💬 WhatsApp पर “मुझे कॉल करें” भेजें</a></div>'+
+  '<div class="sec">या ऐप में दर्ज करें · Or use the app</div>'+
+  tile(' main','#reg-family','📝','','family','')+
+  tile('','#reg-advocate','⚖️','background:#FBEAE3','advocate','')+
+  tile('','#reg-volunteer','🤝','background:#E8F5E9','volunteer','')+
+  tile('','#login','🔐','background:#E8F1FB','login','')+'</div>'+
   '<div class="card" id="statsCard" hidden><div class="lbl">Rihai Parivar · रिहाई परिवार</div><div class="stats"><div><b id="cF">0</b><span>'+B(k('sFam'))+'</span></div><div><b id="cC">0</b><span>'+B(k('sCase'))+'</span></div><div><b id="cA">0</b><span>'+B(k('sAdv'))+'</span></div></div></div>'+
   '<div class="card"><div class="lbl">'+esc(P(k('how')))+'</div><div class="steps"><div><i>1</i><span>'+B(k('h1'))+'</span></div><div><i>2</i><span>'+B(k('h2'))+'</span></div><div><i>3</i><span>'+B(k('h3'))+'</span></div></div></div>'+
   '<button class="btn sec" id="instBtn" hidden>📲 '+esc(k('install')[0])+'<span class="hi">'+esc(k('install')[1])+'</span></button>'+
