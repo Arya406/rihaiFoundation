@@ -83,6 +83,7 @@ textarea{min-height:130px;resize:vertical}
 .micbtn.on{background:#c62828;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.1)}}
 .miclang{display:flex;gap:6px;margin-top:8px}.miclang button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;font-family:inherit}.miclang button.on{border-color:var(--p);color:var(--p);font-weight:700}
 .files{font-size:13.5px;color:var(--mut);margin-top:6px}
+.fchip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid #e6d6cc;border-radius:12px;padding:7px 8px 7px 12px;margin:0 0 6px;color:var(--ink)}.fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#FBE4DC;color:#B4432B;font-size:15px;cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.45}.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--p)}
 .tabs{display:flex;background:#F3ECE5;border-radius:14px;padding:4px;margin:6px 0 4px}.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:11px;font-size:13px;font-weight:700;color:var(--mut);font-family:inherit}
 .tabs button.on{background:#fff;color:var(--p);box-shadow:0 3px 10px rgba(0,0,0,.08)}
@@ -393,7 +394,12 @@ function newCase(){setNav('cases');needAuth(function(){
   wireDistricts('state','district','distOther');secsWire();
   var st=document.getElementById('state');if(S.user.state&&window.RF_DISTRICTS[S.user.state]){st.value=S.user.state;st.onchange();var dd=document.getElementById('district');dd.value=S.user.district||'';if(!dd.value&&S.user.district){dd.value='__other';dd.onchange();document.getElementById('distOther').value=S.user.district}}
   psFill(document.getElementById('state').value,document.getElementById('district').value);
-  document.getElementById('docs').onchange=function(){var fs=[].slice.call(this.files,0,5);document.getElementById('fl').textContent=fs.map(function(f){return '📄 '+f.name}).join('   ')};
+  /* Keep every file the person picks (one at a time or several together), up to 5, each with a ✕ to remove it. */
+  var DOCS=[],dIn=document.getElementById('docs'),fl=document.getElementById('fl');
+  function drawDocs(){fl.innerHTML=DOCS.map(function(f,i){return '<div class="fchip"><span>📄 '+esc(f.name)+'</span><button type="button" data-i="'+i+'" aria-label="Remove">✕</button></div>'}).join('')+(DOCS.length>=5?'<div class="mut" style="font-size:12.5px">'+esc(P(['5 files added (maximum)','5 फ़ाइलें जुड़ गईं (अधिकतम)']))+'</div>':'');
+    [].forEach.call(fl.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){DOCS.splice(+b.getAttribute('data-i'),1);drawDocs()}});
+    dIn.disabled=DOCS.length>=5}
+  dIn.onchange=function(){[].slice.call(this.files).forEach(function(f){if(DOCS.length<5&&!DOCS.some(function(d){return d.name===f.name&&d.size===f.size}))DOCS.push(f)});this.value='';drawDocs()};
   var mb=document.getElementById('micBtn'),micLang='hi-IN';
   document.querySelectorAll('.miclang button').forEach(function(b){b.onclick=function(){micLang=b.getAttribute('data-l');document.querySelectorAll('.miclang button').forEach(function(x){x.className=x===b?'on':''})}});
   if(mb){var rec=null;mb.onclick=function(){
@@ -403,7 +409,7 @@ function newCase(){setNav('cases');needAuth(function(){
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
     var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:distVal('district','distOther'),policeStation:val('ps'),firNumber:val('fir'),sections:val('secs'),description:val('desc'),clientName:S.user.name};
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
-    var fs=[].slice.call(document.getElementById('docs').files,0,5),btn=document.getElementById('sb');busy(btn,true);
+    var fs=DOCS.slice(0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
       page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>')})
     .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
