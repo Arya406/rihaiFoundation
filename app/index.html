@@ -41,6 +41,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"No
 main{max-width:560px;margin:0 auto;padding:0 14px 110px}
 .lift{margin-top:-46px;position:relative}
 .card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(42,21,16,.08);border:1px solid rgba(0,0,0,.03)}
+.secsug{margin:8px 0 4px}.secsug .sh{font-size:12.5px;color:#6b5a52;margin:0 0 6px}
+.secsug button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0 6px 6px 0;padding:7px 10px;border:1.5px solid #e6d6cc;border-radius:12px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.secsug button span{font-size:11.5px;color:#8a7468}.secsug button small{font-size:11.5px;color:#6b5a52}
+.secsug button.on{border-color:var(--p);background:#FFF4EC}.secsug button.on b::before{content:'✓ '}
 .tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px;margin:0 0 12px;cursor:pointer;font-family:inherit;color:var(--ink);background:#fff;box-shadow:0 10px 26px rgba(42,21,16,.08);transition:transform .15s}
 .tile:active{transform:scale(.98)}
 .tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
@@ -335,6 +339,41 @@ function cases(){setNav('cases');needAuth(function(){
       (c.note?'<p style="background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0"><small class="mut">'+esc(P(k('lastUpd')))+':</small><br>'+esc(c.note)+'</p>':'')+(c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>'}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
+
+/* Common sections for each matter type: [BNS, old IPC/Act, short meaning EN, HI]. Tapping one adds it to the sections box. */
+var SEC_SUG={
+"Murder":[["BNS 103","IPC 302","Murder","हत्या"],["BNS 105","IPC 304","Culpable homicide","गैर-इरादतन हत्या"],["BNS 106(1)","IPC 304A","Death by negligence","लापरवाही से मृत्यु"],["BNS 61(2)","IPC 120B","Criminal conspiracy","आपराधिक षड्यंत्र"],["BNS 3(5)","IPC 34","Common intention","सामान्य आशय"]],
+"Attempt to murder":[["BNS 109","IPC 307","Attempt to murder","हत्या का प्रयास"],["BNS 110","IPC 308","Attempt to culpable homicide","गैर-इरादतन हत्या का प्रयास"],["BNS 118(2)","IPC 326","Grievous hurt by weapon","हथियार से गंभीर चोट"],["BNS 3(5)","IPC 34","Common intention","सामान्य आशय"]],
+"Rape / Sexual offence":[["BNS 64","IPC 376","Rape","बलात्कार"],["BNS 70(1)","IPC 376D","Gang rape","सामूहिक बलात्कार"],["BNS 69","New","Sex on false promise","झूठे वादे पर संबंध"],["BNS 74","IPC 354","Outraging modesty","लज्जा भंग"],["BNS 75","IPC 354A","Sexual harassment","यौन उत्पीड़न"],["BNS 78","IPC 354D","Stalking","पीछा करना"]],
+"POCSO":[["POCSO 4","","Penetrative assault","यौन हमला"],["POCSO 6","","Aggravated assault","गंभीर यौन हमला"],["POCSO 8","","Sexual assault","यौन हमला (स्पर्श)"],["POCSO 12","","Sexual harassment","यौन उत्पीड़न"],["BNS 65","IPC 376(3)/376AB","Rape of minor","नाबालिग से बलात्कार"]],
+"NDPS / Drugs":[["NDPS 8/20","","Ganja / charas","गांजा / चरस"],["NDPS 8/21","","Smack / heroin","स्मैक / हेरोइन"],["NDPS 8/22","","Pills / psychotropic","नशीली गोलियाँ"],["NDPS 8/18","","Opium","अफ़ीम"],["NDPS 8/15","","Poppy straw (doda)","डोडा पोस्त"],["NDPS 29","","Conspiracy / abetment","षड्यंत्र / उकसावा"]],
+"Dowry death / Dowry":[["BNS 80(2)","IPC 304B","Dowry death","दहेज हत्या"],["BNS 85","IPC 498A","Cruelty by husband/relatives","पति/ससुराल द्वारा क्रूरता"],["BNS 108","IPC 306","Abetment of suicide","आत्महत्या के लिए उकसाना"],["DP Act 3/4","","Dowry Prohibition Act","दहेज प्रतिषेध अधिनियम"]],
+"Domestic violence":[["BNS 85","IPC 498A","Cruelty by husband/relatives","पति/ससुराल द्वारा क्रूरता"],["BNS 115(2)","IPC 323","Hurt","मारपीट"],["BNS 351(2)","IPC 506","Criminal intimidation","धमकी"],["BNS 352","IPC 504","Insult / abuse","गाली-गलौज"],["DV Act 12","","Domestic Violence Act","घरेलू हिंसा अधिनियम"]],
+"Kidnapping":[["BNS 137(2)","IPC 363","Kidnapping","अपहरण"],["BNS 87","IPC 366","Kidnapping a woman to force marriage","शादी के लिए महिला का अपहरण"],["BNS 140(1)","IPC 364","Kidnapping to murder","हत्या के लिए अपहरण"],["BNS 140(2)","IPC 364A","Kidnapping for ransom","फिरौती के लिए अपहरण"]],
+"Theft / Robbery":[["BNS 303(2)","IPC 379","Theft","चोरी"],["BNS 305","IPC 380","Theft in a house","घर में चोरी"],["BNS 304","New","Snatching","छीना-झपटी"],["BNS 309(4)","IPC 392","Robbery","लूट"],["BNS 310(2)","IPC 395","Dacoity","डकैती"],["BNS 317(2)","IPC 411","Keeping stolen property","चोरी का माल रखना"],["BNS 331","IPC 457","House-breaking","सेंधमारी"]],
+"Cheating / Fraud":[["BNS 318(4)","IPC 420","Cheating","धोखाधड़ी"],["BNS 316(2)","IPC 406","Criminal breach of trust","अमानत में ख़यानत"],["BNS 336","IPC 465/468","Forgery","जालसाज़ी"],["BNS 340(2)","IPC 471","Using a forged document","जाली दस्तावेज़ का इस्तेमाल"],["BNS 61(2)","IPC 120B","Criminal conspiracy","आपराधिक षड्यंत्र"]],
+"Cyber crime":[["IT Act 66","","Computer offence / hacking","कंप्यूटर अपराध / हैकिंग"],["IT Act 66C","","Identity theft","पहचान की चोरी"],["IT Act 66D","","Online impersonation fraud","ऑनलाइन धोखाधड़ी"],["IT Act 67","","Obscene content online","अश्लील सामग्री"],["BNS 318(4)","IPC 420","Cheating","धोखाधड़ी"],["BNS 308","IPC 384","Extortion","जबरन वसूली"]],
+"Assault / Hurt":[["BNS 115(2)","IPC 323","Hurt","मारपीट"],["BNS 117(2)","IPC 325","Grievous hurt","गंभीर चोट"],["BNS 118(1)","IPC 324","Hurt by weapon","हथियार से चोट"],["BNS 352","IPC 504","Insult / abuse","गाली-गलौज"],["BNS 351(2)","IPC 506","Criminal intimidation","धमकी"],["BNS 126(2)","IPC 341","Wrongful restraint","रास्ता रोकना"],["BNS 191(2)","IPC 147","Rioting","बलवा"],["BNS 333","IPC 452","House trespass to hurt","घर में घुसकर हमला"]],
+"Arms Act":[["Arms Act 25","","Illegal weapon","अवैध हथियार"],["Arms Act 27","","Using a weapon","हथियार का इस्तेमाल"],["Arms Act 3","","No licence","बिना लाइसेंस"]],
+"Excise / Liquor":[["Excise Act 60","","Illegal liquor","अवैध शराब"],["Excise Act 60A","","Poisonous liquor","ज़हरीली शराब"],["Excise Act 72","","Seizure of vehicle/goods","वाहन/सामान ज़ब्ती"]],
+"Gangster / Goonda Act":[["Gangsters Act 2/3","","UP Gangsters Act","यूपी गैंगस्टर एक्ट"],["Goonda Act 3/10","","UP Goonda Act","यूपी गुंडा एक्ट"]],
+"SC/ST Act":[["SC/ST Act 3(1)(r)","","Insult in public view","सार्वजनिक अपमान"],["SC/ST Act 3(1)(s)","","Abuse by caste name","जातिसूचक गाली"],["SC/ST Act 3(2)(v)","","Offence with 10+ yrs punishment","गंभीर अपराध के साथ"]],
+"Gambling":[["Gambling Act 13","","Gambling in public","सार्वजनिक जुआ"],["Gambling Act 3/4","","Running a gambling house","जुआघर चलाना"],["BNS 112","New","Petty organised crime","छोटा संगठित अपराध"]],
+"Cheque bounce":[["NI Act 138","","Cheque bounce","चेक बाउंस"]],
+"Family / Dowry":[["BNS 85","IPC 498A","Cruelty by husband/relatives","पति/ससुराल द्वारा क्रूरता"],["DP Act 3/4","","Dowry Prohibition Act","दहेज प्रतिषेध अधिनियम"],["BNSS 144","CrPC 125","Maintenance","भरण-पोषण"],["DV Act 12","","Domestic Violence Act","घरेलू हिंसा अधिनियम"]],
+"Property":[["BNS 329(3)","IPC 447","Criminal trespass","अनधिकृत प्रवेश"],["BNS 324","IPC 427","Damage to property","संपत्ति को नुकसान"],["BNS 318(4)","IPC 420","Cheating","धोखाधड़ी"],["BNS 336","IPC 465/468","Forgery","जालसाज़ी"]]
+};
+SEC_SUG["Bail"]=SEC_SUG["FIR / Police"]=SEC_SUG["Other crime"]=[["BNS 103","IPC 302","Murder","हत्या"],["BNS 109","IPC 307","Attempt to murder","हत्या का प्रयास"],["BNS 318(4)","IPC 420","Cheating","धोखाधड़ी"],["BNS 303(2)","IPC 379","Theft","चोरी"],["BNS 115(2)","IPC 323","Hurt","मारपीट"],["BNS 351(2)","IPC 506","Criminal intimidation","धमकी"],["BNS 85","IPC 498A","Cruelty by husband/relatives","पति/ससुराल द्वारा क्रूरता"],["NDPS 8/20","","Ganja / charas","गांजा / चरस"]];
+function secsWire(){var t=document.getElementById('type'),inp=document.getElementById('secs');if(!t||!inp)return;
+  var box=document.createElement('div');box.className='secsug';inp.parentNode.insertBefore(box,inp.nextSibling);
+  function draw(){var l=SEC_SUG[t.value]||[];if(!l.length){box.innerHTML='';return}
+    box.innerHTML='<div class="sh">'+esc(P(['Common sections for this matter — tap to add','इस मामले की आम धाराएँ — जोड़ने के लिए छुएँ']))+'</div>'+l.map(function(x,i){var code=x[0]+(x[1]&&x[1]!=='New'?' ('+x[1]+')':'');return '<button type="button" data-i="'+i+'"><b>'+esc(x[0])+'</b>'+(x[1]?' <span>'+esc(x[1]==='New'?P(['new','नई']):x[1])+'</span>':'')+'<small>'+esc(x[3])+' · '+esc(x[2])+'</small></button>'}).join('');
+    [].forEach.call(box.querySelectorAll('button'),function(b){var x=l[+b.getAttribute('data-i')],code=x[0]+(x[1]&&x[1]!=='New'?' ('+x[1]+')':'');
+      var on=function(){return inp.value.indexOf(x[0])>-1};b.classList.toggle('on',on());
+      b.onclick=function(){var parts=inp.value.split(',').map(function(s){return s.trim()}).filter(Boolean);
+        if(on()){parts=parts.filter(function(s){return s.indexOf(x[0])!==0})}else parts.push(code);
+        inp.value=parts.join(', ');b.classList.toggle('on',on())}})}
+  var ot=t.onchange;t.onchange=function(e){if(ot)ot.call(this,e);draw()};draw()}
 var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
 function newCase(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
@@ -351,7 +390,7 @@ function newCase(){setNav('cases');needAuth(function(){
   (SpeechRec?'<div class="miclang"><button type="button" class="on" data-l="hi-IN">हिंदी</button><button type="button" data-l="en-IN">English</button></div>':'')+
   '<label>'+B(k('docs'))+'<small>'+esc(P(k('docsH')))+'</small></label><input id="docs" type="file" accept="image/*,application/pdf" multiple><div class="files" id="fl"></div>'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('submit'))+'</button></form></div>');
-  wireDistricts('state','district','distOther');
+  wireDistricts('state','district','distOther');secsWire();
   var st=document.getElementById('state');if(S.user.state&&window.RF_DISTRICTS[S.user.state]){st.value=S.user.state;st.onchange();var dd=document.getElementById('district');dd.value=S.user.district||'';if(!dd.value&&S.user.district){dd.value='__other';dd.onchange();document.getElementById('distOther').value=S.user.district}}
   psFill(document.getElementById('state').value,document.getElementById('district').value);
   document.getElementById('docs').onchange=function(){var fs=[].slice.call(this.files,0,5);document.getElementById('fl').textContent=fs.map(function(f){return '📄 '+f.name}).join('   ')};
@@ -463,7 +502,7 @@ function teamReg(){var el=document.getElementById('tb');
   '<label>'+B(k('desc'))+' *</label><textarea id="desc"></textarea>'+
   '<label>'+B(['Came from','कहाँ से आया'])+'</label><select id="src"><option>WhatsApp</option><option>Call</option><option>Instagram</option><option>Facebook</option><option>Walk-in</option><option>Other</option></select>'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(['Register matter','मामला दर्ज करें'])+'</button></form></div>';
-  wireDistricts('state','district','distOther');
+  wireDistricts('state','district','distOther');secsWire();
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
     var b={action:'adminRegister',token:S.token,name:val('name'),phone:val('phone'),state:val('state'),district:distVal('district','distOther'),caseType:val('type'),personInCustody:val('person'),policeStation:val('ps'),firNumber:val('fir'),sections:val('secs'),description:val('desc'),source:val('src')};
     if(!b.name||!b.state||!b.district||!b.caseType||!b.description)return showErr(P(ERR.req));
