@@ -1,0 +1,2 @@
+/* Police stations by "State|District" (source: eCourts India FIR search). */
+window.RF_PS={"Uttar Pradesh|Mathura":["Anti Power Theft Thana Mathura","Baldeo","Barsana","Chhata","Cyber Crime Police Station","Farah","Govardhan","Govind Nagar","GRP","Jait","Kosi","Kotwali","Mahavan","Mahila Thana","Manth","Mogarrah","Narhauli Highway","Naujhil","Raya","Refinery","RPF","Sadabad","Sadar Bazar","Sahpau","Shergarh","Surir","Vrindavan","Yamunapar"]};

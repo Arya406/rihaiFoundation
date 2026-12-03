@@ -129,6 +129,7 @@ textarea{min-height:130px;resize:vertical}
   <a href="https://wa.me/917906996070" target="_blank" rel="noopener"><span class="e">💬</span>WhatsApp<br>व्हाट्सऐप</a>
 </nav>
 <script src="/app/districts.js"></script>
+<script src="/app/police.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -212,7 +213,18 @@ var STATE_HI={"Andhra Pradesh": "आंध्र प्रदेश", "Arunachal
 function stateOpts(){return '<option value="">'+esc(P(k('selState')))+'</option>'+Object.keys(window.RF_DISTRICTS||{}).sort().map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+(STATE_HI[s]?' / '+esc(STATE_HI[s]):'')+'</option>'}).join('')}
 function wireDistricts(sid,did,oid){var s=document.getElementById(sid),d=document.getElementById(did),o=document.getElementById(oid);
   s.onchange=function(){var l=((window.RF_DISTRICTS||{})[s.value]||[]).slice().sort();d.innerHTML='<option value="">'+esc(P(k('selDist')))+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'<option value="__other">'+esc(P(k('otherDist')))+'</option>';o.hidden=true};
-  d.onchange=function(){o.hidden=d.value!=='__other';if(!o.hidden)o.focus()}}
+  d.onchange=function(){o.hidden=d.value!=='__other';if(!o.hidden)o.focus();psFill(s.value,d.value)};
+  var so=s.onchange;s.onchange=function(){so();psFill('','')}}
+/* Police stations: searchable suggestions for the chosen district; people can still type any name. */
+function psNorm(x){return String(x||'').toLowerCase().replace(/[^a-z]/g,'')}
+var PS_IDX=null;
+function psList(st,di){var D=window.RF_PS;if(!D||!st||!di||di==='__other')return [];
+  if(!PS_IDX){PS_IDX={};Object.keys(D).forEach(function(key){var a=key.split('|');PS_IDX[psNorm(a[0])+'|'+psNorm(a[1])]=D[key]})}
+  return PS_IDX[psNorm(st)+'|'+psNorm(di)]||[]}
+function psFill(st,di){var inp=document.getElementById('ps');if(!inp)return;
+  var dl=document.getElementById('psList');if(!dl){dl=document.createElement('datalist');dl.id='psList';inp.parentNode.insertBefore(dl,inp.nextSibling);inp.setAttribute('list','psList');inp.setAttribute('autocomplete','off')}
+  var l=psList(st,di);dl.innerHTML=l.map(function(x){return '<option value="'+esc(x)+'">'}).join('');
+  inp.placeholder=l.length?P(['Type to search police station','थाने का नाम लिखें, सूची से चुनें']):P(['Type your police station','अपने थाने का नाम लिखें'])}
 function distVal(did,oid){var d=document.getElementById(did).value;return d==='__other'?document.getElementById(oid).value.trim():d}
 function distField(){return '<div class="row"><div><label>'+B(k('state'))+' *</label><select id="state">'+stateOpts()+'</select></div><div><label>'+B(k('district'))+' *</label><select id="district"><option value="">'+esc(P(k('selDist')))+'</option></select></div></div><input id="distOther" placeholder="'+esc(P(k('typeDist')))+'" hidden style="margin-top:8px">'}
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
@@ -341,6 +353,7 @@ function newCase(){setNav('cases');needAuth(function(){
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('submit'))+'</button></form></div>');
   wireDistricts('state','district','distOther');
   var st=document.getElementById('state');if(S.user.state&&window.RF_DISTRICTS[S.user.state]){st.value=S.user.state;st.onchange();var dd=document.getElementById('district');dd.value=S.user.district||'';if(!dd.value&&S.user.district){dd.value='__other';dd.onchange();document.getElementById('distOther').value=S.user.district}}
+  psFill(document.getElementById('state').value,document.getElementById('district').value);
   document.getElementById('docs').onchange=function(){var fs=[].slice.call(this.files,0,5);document.getElementById('fl').textContent=fs.map(function(f){return '📄 '+f.name}).join('   ')};
   var mb=document.getElementById('micBtn'),micLang='hi-IN';
   document.querySelectorAll('.miclang button').forEach(function(b){b.onclick=function(){micLang=b.getAttribute('data-l');document.querySelectorAll('.miclang button').forEach(function(x){x.className=x===b?'on':''})}});
