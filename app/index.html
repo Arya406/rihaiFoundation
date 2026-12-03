@@ -143,7 +143,8 @@ textarea{min-height:130px;resize:vertical}
 <script>
 (function(){
 'use strict';
-var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
+/* Live site uses the live backend; the Vercel test copy uses a separate DEV deployment of the same script (same sheet), so new backend features can be tried before going live. */
+var API=/(^|\.)rihaifoundation\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec':'https://script.google.com/macros/s/AKfycbzAaXClSecs9-eJ9seZRGpmtG1i2WNF2iUyFvX9dxie3FRakCA2vqoM1W6fY_EFIkVQ/exec';
 // Every text is shown in English with Hindi beside/below it.
 var X={
  tag:['Legal Awareness • Guidance • Support','कानूनी जागरूकता • मार्गदर्शन • सहयोग'],
@@ -348,6 +349,21 @@ function cases(){setNav('cases');needAuth(function(){
 })}
 
 
+/* ---- Case documents: list + open files the family uploaded (advocate, family and team can see them) ---- */
+function openB64(f){var bin=atob(f.data),arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+  var url=URL.createObjectURL(new Blob([arr],{type:f.type}));var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+  if(!/^image\/|pdf/.test(f.type))a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)}
+function docIcon(t){return /pdf/.test(t)?'📕':/^image\//.test(t)?'🖼️':'📄'}
+function loadDocs(box,id){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(k('wait')))+'</div>';
+  call({action:'caseDocs',token:S.token,caseId:id}).then(function(r){
+    if(!r.ok){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(r.error==='unknown_action'?P(['Documents will appear here soon.','दस्तावेज़ जल्द यहाँ दिखेंगे।']):errMsg(r.error))+'</div>';return}
+    if(!r.docs.length){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(['No documents uploaded yet.','अभी कोई दस्तावेज़ नहीं लगाया गया।']))+'</div>';return}
+    box.innerHTML=r.docs.map(function(d){return '<div class="fchip"><span>'+docIcon(d.type)+' '+esc(d.name.replace(/^Update - /,''))+' <small class="mut">· '+esc(d.fromAdvocate?P(['from advocate','अधिवक्ता से']):P(['from family','परिवार से']))+' · '+esc(fmtDate(d.time))+'</small></span><button type="button" class="dopen" data-f="'+esc(d.id)+'" style="width:auto;border-radius:10px;padding:0 12px;background:#FFF4EC;color:var(--p);font-weight:700">'+esc(P(['Open','खोलें']))+'</button></div>'}).join('');
+    [].forEach.call(box.querySelectorAll('.dopen'),function(b){b.onclick=function(){busy(b,true);
+      call({action:'caseDoc',token:S.token,caseId:id,fileId:b.getAttribute('data-f')}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));openB64(f)}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})
+  }).catch(function(){box.textContent=P(ERR.net)})}
+function docsBlock(id){return '<details class="dk" data-c="'+esc(id)+'" style="margin-top:8px"><summary style="font-weight:700;color:var(--p);cursor:pointer">📎 '+esc(P(['Documents from the family','परिवार के दस्तावेज़']))+'</summary><div class="dlist" style="margin-top:8px"></div></details>'}
+function wireDocs(root){[].forEach.call(root.querySelectorAll('details.dk'),function(d){var done=false;d.addEventListener('toggle',function(){if(d.open&&!done){done=true;loadDocs(d.querySelector('.dlist'),d.getAttribute('data-c'))}})})}
 /* ---- Case updates: timeline page for the family (and advocate/team), quick "send update" for advocates ---- */
 var UPD={hearing:['📅','Hearing date','सुनवाई की तारीख'],order:['⚖️','Order / Judgment','आदेश / फ़ैसला'],bail:['✅','Bail granted','ज़मानत मिली'],docs:['📄','Documents needed','दस्तावेज़ चाहिए'],general:['💬','Update','अपडेट'],closed:['🏁','Matter closed','मामला बंद']};
 function updT(t){return UPD[t]||UPD.general}
@@ -372,7 +388,8 @@ function caseView(id){setNav('cases');needAuth(function(){
         (x.hearingDate?'<div style="margin-top:4px">📅 '+esc(P(['Hearing on','सुनवाई']))+': <b>'+esc(dLong(x.hearingDate))+'</b></div>':'')+
         (x.note?'<p style="margin:6px 0 0;white-space:pre-wrap">'+esc(x.note)+'</p>':'')+
         (x.hasFile?'<button type="button" class="btn ghost ufile" data-i="'+i+'" style="margin-top:8px">📎 '+esc(P(['Open document','दस्तावेज़ खोलें']))+(x.fileName?' — '+esc(x.fileName):'')+'</button>':'')+'</div></div>'}).join('')+'</div>';
-    el.innerHTML=h;
+    h+='<h3 style="margin:16px 0 8px">'+B(['Documents','दस्तावेज़'])+'</h3><div id="cvdocs"></div>';
+    el.innerHTML=h;loadDocs(document.getElementById('cvdocs'),id);
     [].forEach.call(el.querySelectorAll('.ufile'),function(b){b.onclick=function(){busy(b,true);var w=null;
       call({action:'updateFile',token:S.token,caseId:id,index:+b.getAttribute('data-i')}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));
         var bin=atob(f.data),arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
@@ -479,7 +496,7 @@ function advocate(){setNav('cases');needAuth(function(){
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
     el.innerHTML='<h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • PS '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+(c.sections?' • '+esc(c.sections):'')+'</p>'+
-      '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+updForm(c)+'<button class="btn ghost" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['All updates','सभी अपडेट'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');wireUpdForms(el)}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
+      '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+docsBlock(c.caseId)+updForm(c)+'<button class="btn ghost" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['All updates','सभी अपडेट'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');wireUpdForms(el);wireDocs(el)}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
 function volunteer(){setNav('cases');needAuth(function(){
