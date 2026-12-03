@@ -32,6 +32,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"No
 .top a{display:flex;align-items:center;gap:10px;color:var(--dk);text-decoration:none;flex:1}
 .top img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #F0CDB6}
 .top b{font-weight:700;font-size:16px;line-height:1.15}.top b .hi{font-size:12px;opacity:.8}
+.top .top b{white-space:nowrap}.instTop{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1.1;border:0;border-radius:12px;padding:6px 10px;background:linear-gradient(135deg,#B4532F,#D9822B);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(180,83,47,.3)}.instTop small{font-size:10px;font-weight:500;opacity:.9}
+.instHelp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.instHelp .ib{background:#fff;border-radius:18px;padding:18px;max-width:360px;width:100%}.instHelp h3{margin:0 0 10px}.instHelp h3 small{display:block;font-size:12px;font-weight:500;color:#6b5a52}.instHelp p{line-height:1.7;margin:0 0 8px}
 .top .homeBtn{flex:none;width:40px;height:40px;border-radius:12px;background:#F6E7DA;display:grid;place-items:center;font-size:19px}
 .hero{position:relative;color:#fff;padding:34px 20px 70px;background:linear-gradient(160deg,rgba(42,21,16,.92) 15%,rgba(163,73,47,.82) 70%,rgba(217,130,43,.75)),url('/images/hero-rihai.jpg') center/cover}
 .hero h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.3px}
@@ -132,6 +134,7 @@ textarea{min-height:130px;resize:vertical}
 <body>
 <div class="top">
   <a href="#home" aria-label="Home"><img src="/app/logo-app.png" alt=""><b>Rihai Foundation<span class="hi">रिहाई फाउंडेशन</span></b></a>
+  <button class="instTop" id="instTop" type="button" hidden>📲 ऐप इंस्टॉल<small>Install app</small></button>
   <a class="homeBtn" href="#home" aria-label="Home / होम">🏠</a>
 </div>
 <div id="app"></div>
@@ -263,10 +266,8 @@ function home(){setNav('home');
   tile('','#reg-volunteer','🤝','background:#E8F5E9','volunteer','')+
   tile('','#login','🔐','background:#E8F1FB','login','')+'</div>'+
   '<div class="card"><div class="lbl">'+esc(P(k('how')))+'</div><div class="steps"><div><i>1</i><span>'+B(k('h1'))+'</span></div><div><i>2</i><span>'+B(k('h2'))+'</span></div><div><i>3</i><span>'+B(k('h3'))+'</span></div></div></div>'+
-  '<button class="btn sec" id="instBtn" hidden>📲 '+esc(k('install')[0])+'<span class="hi">'+esc(k('install')[1])+'</span></button>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main>';
   app.querySelectorAll('[data-tk]').forEach(function(a){a.addEventListener('click',function(){try{if(window.gtag)gtag('event',a.getAttribute('data-tk'),{src:SRC})}catch(e){}try{call({action:'track',event:a.getAttribute('data-tk'),src:SRC}).catch(function(){})}catch(e){}})});
-  var ib=document.getElementById('instBtn');if(deferredPrompt){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}
 }
 function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</main>'}
 
@@ -615,7 +616,21 @@ window.addEventListener('hashchange',route);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pinGo');if(!b)return;e.preventDefault();S.newPin=null;go(b.getAttribute('data-next')||'#home')});
 try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}
 window.addEventListener('appinstalled',function(){try{if(!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}});
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('instBtn');if(ib){ib.hidden=false;ib.onclick=function(){deferredPrompt.prompt();deferredPrompt=null;ib.hidden=true}}});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
+/* Small "Install app" button in the top bar: one-tap install where the browser allows it, otherwise simple steps. Hidden once the app is installed. */
+(function(){var b=document.getElementById('instTop');if(!b)return;
+  var standalone=function(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone}catch(e){return false}};
+  if(standalone())return;b.hidden=false;
+  window.addEventListener('appinstalled',function(){b.hidden=true});
+  b.onclick=function(){try{if(window.gtag)gtag('event','install_click',{src:SRC})}catch(e){}
+    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice&&deferredPrompt.userChoice.then(function(c){if(c&&c.outcome==='accepted')b.hidden=true});deferredPrompt=null;return}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    var box=document.createElement('div');box.className='instHelp';
+    box.innerHTML='<div class="ib"><h3>📲 ऐप इंस्टॉल करें <small>Install the app</small></h3>'+(ios?
+      '<p>1. नीचे <b>Share</b> बटन (⬆️) दबाएँ<br>2. <b>"Add to Home Screen"</b> चुनें<br>3. <b>Add</b> दबाएँ</p><p class="mut">Tap Share ⬆️ → Add to Home Screen → Add</p>':
+      '<p>1. ऊपर दाईं ओर <b>⋮</b> (तीन बिंदु) दबाएँ<br>2. <b>"ऐप इंस्टॉल करें / Install app"</b> या <b>"Add to Home screen"</b> चुनें<br>3. <b>Install</b> दबाएँ</p><p class="mut">Tap ⋮ → Install app / Add to Home screen</p>')+
+      '<button class="btn pri" type="button">ठीक है / OK</button></div>';
+    box.onclick=function(ev){if(ev.target===box||ev.target.tagName==='BUTTON')box.remove()};document.body.appendChild(box)}})();
 try{if(!sessionStorage.getItem('rf_v')){sessionStorage.setItem('rf_v','1');call({action:'track',event:'visit',src:SRC}).catch(function(){})}}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
 route();
