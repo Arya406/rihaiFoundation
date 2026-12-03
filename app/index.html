@@ -129,7 +129,7 @@ textarea{min-height:130px;resize:vertical}
 </head>
 <body>
 <div class="top">
-  <a href="#home" aria-label="Home"><img src="/images/logo/logo-circle.png" alt=""><b>Rihai Foundation<span class="hi">रिहाई फाउंडेशन</span></b></a>
+  <a href="#home" aria-label="Home"><img src="/app/logo-app.png" alt=""><b>Rihai Foundation<span class="hi">रिहाई फाउंडेशन</span></b></a>
   <a class="homeBtn" href="#home" aria-label="Home / होम">🏠</a>
 </div>
 <div id="app"></div>
@@ -248,7 +248,7 @@ function hero(){return '<div class="hero"><span class="pill">⚖️ '+esc(k('tag
 
 function home(){setNav('home');
   function tile(cls,hash,ic,icStyle,key,sub){return '<button class="tile h'+cls+'" onclick="location.hash=\''+hash+'\'"><span class="ic"'+(icStyle?' style="'+icStyle+'"':'')+'>'+ic+'</span><span><b>'+esc(k(key)[1])+'</b><span class="sub">'+esc(k(key)[0])+(sub?' · '+esc(sub):'')+'</span></span><span class="go">›</span></button>'}
-  app.innerHTML='<div class="hero2"><img class="lg" src="/images/logo/logo-circle.png" alt="Rihai Foundation"><div class="nm">रिहाई फाउंडेशन<small>Rihai Foundation</small></div>'+
+  app.innerHTML='<div class="hero2"><img class="lg" src="/app/logo-app.png" alt="Rihai Foundation"><div class="nm">रिहाई फाउंडेशन<small>Rihai Foundation</small></div>'+
   '<h1><em>जेल, ज़मानत या कोर्ट केस?</em><br>हम हैं आपके साथ — सही मार्गदर्शन के लिए</h1><p class="en">Jail, bail or court case? We are with you — for the right guidance.</p><p>Legal awareness • Guidance • Support</p>'+
   '</div>'+
   '<main><div class="lift2">'+
