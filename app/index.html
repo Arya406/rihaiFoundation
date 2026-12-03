@@ -22,21 +22,21 @@
 <meta property="og:title" content="Rihai Foundation App">
 <meta property="og:image" content="https://www.rihaifoundation.com/images/logo/share-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--p:#A3492F;--p2:#D9822B;--dk:#2a1510;--bg:#F7F3EE;--card:#fff;--ink:#1f1a17;--mut:#6e625a;--line:#ece3da;--ok:#1f7a4d;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Noto Sans Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.45}
-.hi{display:block;font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-weight:500;font-size:.82em;opacity:.75;margin-top:1px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.45}
+.hi{display:block;font-family:"Noto Sans Devanagari",Inter,sans-serif;font-weight:500;font-size:.82em;opacity:.75;margin-top:1px}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(255,250,244,.94);backdrop-filter:blur(10px);color:var(--dk);border-bottom:1px solid var(--line)}
 .top a{display:flex;align-items:center;gap:10px;color:var(--dk);text-decoration:none;flex:1}
 .top img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #F0CDB6}
-.top b{font-weight:700;font-size:16px;line-height:1.15}.top b .hi{font-size:12px;opacity:.8}
-.top .top b{white-space:nowrap}.instTop{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1.1;border:0;border-radius:12px;padding:6px 10px;background:linear-gradient(135deg,#B4532F,#D9822B);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(180,83,47,.3)}.instTop small{font-size:10px;font-weight:500;opacity:.9}
+.top b{font-weight:600;font-size:16px;line-height:1.15}.top b .hi{font-size:12px;opacity:.8}
+.top .top b{white-space:nowrap}.instTop{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1.1;border:0;border-radius:12px;padding:6px 10px;background:#fff;color:var(--p);border:1px solid #E3CBBB;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.instTop small{font-size:10px;font-weight:400;color:var(--mut)}
 .instHelp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.instHelp .ib{background:#fff;border-radius:18px;padding:18px;max-width:360px;width:100%}.instHelp h3{margin:0 0 10px}.instHelp h3 small{display:block;font-size:12px;font-weight:500;color:#6b5a52}.instHelp p{line-height:1.7;margin:0 0 8px}
 .top .homeBtn{flex:none;width:40px;height:40px;border-radius:12px;background:#F6E7DA;display:grid;place-items:center;font-size:19px}
 .hero{position:relative;color:#fff;padding:34px 20px 70px;background:linear-gradient(160deg,rgba(42,21,16,.92) 15%,rgba(163,73,47,.82) 70%,rgba(217,130,43,.75)),url('/images/hero-rihai.jpg') center/cover}
-.hero h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.3px}
+.hero h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:600;letter-spacing:-.3px}
 .hero h1 .hi{font-size:18px;font-weight:600;opacity:.85;margin-top:6px}
 .hero p{margin:10px 0 0;opacity:.92;font-size:15px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:30px;font-size:12.5px;font-weight:600}
@@ -53,18 +53,21 @@ main{max-width:560px;margin:0 auto;padding:0 14px 110px}
 .tag.newb{background:#E8F7EE;color:#1F8A4C}
 .utype{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.utype button{display:flex;flex-direction:column;align-items:flex-start;padding:8px 10px;border:1.5px solid #e6d6cc;border-radius:12px;background:#fff;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}.utype button small{font-weight:400;font-size:11.5px;color:#6b5a52}.utype button.on{border-color:var(--p);background:#FFF4EC}
 .hero2 p.en{font-weight:600;opacity:.95;margin-bottom:4px}
+b,strong{font-weight:600}
+.top b{font-size:15px}.top .tg{display:block;white-space:nowrap;font-size:9.5px;font-weight:400;color:var(--mut);letter-spacing:.2px;margin-top:2px}
+h1,h2,h3{letter-spacing:0}
 .tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px;margin:0 0 12px;cursor:pointer;font-family:inherit;color:var(--ink);background:#fff;box-shadow:0 10px 26px rgba(42,21,16,.08);transition:transform .15s}
 .tile:active{transform:scale(.98)}
 .tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
-.tile b{display:block;font-size:17px;font-weight:700}.tile .sub{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.tile b{display:block;font-size:17px;font-weight:600}.tile .sub{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .tile .go{margin-left:auto;font-size:22px;color:var(--p)}
 .tile.main{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}.tile.main .sub,.tile.main .go{color:#fff;opacity:.9}.tile.main .ic{background:rgba(255,255,255,.2)}
 .ic.a{background:#FBEAE3}.ic.b{background:#E8F1FB}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
 .stats div{background:linear-gradient(180deg,#fff,#FBF6F1);border:1px solid var(--line);border-radius:16px;padding:12px 4px}
-.stats b{display:block;font-size:26px;font-weight:800;color:var(--p)}.stats span{font-size:11.5px;color:var(--mut);display:block;line-height:1.25}
-h2{font-size:21px;margin:0 0 4px;font-weight:800}h2 .hi{font-size:15px}
-.lbl{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--p);margin:4px 0 10px}
+.stats b{display:block;font-size:26px;font-weight:600;color:var(--p)}.stats span{font-size:11.5px;color:var(--mut);display:block;line-height:1.25}
+h2{font-size:21px;margin:0 0 4px;font-weight:600}h2 .hi{font-size:15px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--p);margin:4px 0 10px}
 .mut{color:var(--mut);font-size:14px}
 label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
 label .hi{display:inline;margin-left:4px;font-size:13px}
@@ -73,67 +76,67 @@ input,select,textarea{width:100%;font-size:16px;padding:13px 14px;border:1.5px s
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px rgba(163,73,47,.12);background:#fff}
 textarea{min-height:130px;resize:vertical}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-size:16.5px;font-weight:700;cursor:pointer;text-decoration:none;margin:10px 0;font-family:inherit;line-height:1.2;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-size:16.5px;font-weight:600;cursor:pointer;text-decoration:none;margin:10px 0;font-family:inherit;line-height:1.2;text-align:center}
 .btn .hi{display:inline;font-size:13px;margin:0 0 0 6px;opacity:.85}
 .btn.pri{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 10px 22px rgba(163,73,47,.28)}
 .btn.sec{background:#fff;color:var(--p);border:2px solid var(--p)}
 .btn.ghost{background:transparent;color:var(--p);padding:10px}
 .btn[disabled]{opacity:.65}
-.back{display:inline-flex;align-items:center;gap:6px;border:0;background:#F3ECE5;color:var(--p);font-weight:700;border-radius:30px;padding:8px 14px;font-family:inherit;font-size:14px;margin-bottom:12px;cursor:pointer}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:#F3ECE5;color:var(--p);font-weight:600;border-radius:30px;padding:8px 14px;font-family:inherit;font-size:14px;margin-bottom:12px;cursor:pointer}
 .err{background:#FDECEC;color:#9b1c1c;border-radius:12px;padding:12px;margin:12px 0;font-size:14.5px;font-weight:600}
 .okbox{background:#E7F5EC;color:#14532d;border-radius:14px;padding:14px;margin:6px 0 12px}
 .case{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#FCFAF8}
-.case .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.tag{display:inline-block;background:#FBEAE3;color:var(--p);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.case .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.tag{display:inline-block;background:#FBEAE3;color:var(--p);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 .tag.g{background:#E7F5EC;color:var(--ok)}
 .mic{position:relative}.mic textarea{padding-right:64px}
 .micbtn{position:absolute;right:10px;bottom:12px;border:0;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:50%;width:48px;height:48px;font-size:21px;box-shadow:0 6px 14px rgba(163,73,47,.35)}
 .micbtn.on{background:#c62828;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.1)}}
-.miclang{display:flex;gap:6px;margin-top:8px}.miclang button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;font-family:inherit}.miclang button.on{border-color:var(--p);color:var(--p);font-weight:700}
+.miclang{display:flex;gap:6px;margin-top:8px}.miclang button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;font-family:inherit}.miclang button.on{border-color:var(--p);color:var(--p);font-weight:600}
 .files{font-size:13.5px;color:var(--mut);margin-top:6px}
 .fchip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid #e6d6cc;border-radius:12px;padding:7px 8px 7px 12px;margin:0 0 6px;color:var(--ink)}.fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#FBE4DC;color:#B4432B;font-size:15px;cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.45}.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--p)}
-.tabs{display:flex;background:#F3ECE5;border-radius:14px;padding:4px;margin:6px 0 4px}.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:11px;font-size:13px;font-weight:700;color:var(--mut);font-family:inherit}
+.tabs{display:flex;background:#F3ECE5;border-radius:14px;padding:4px;margin:6px 0 4px}.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:11px;font-size:13px;font-weight:600;color:var(--mut);font-family:inherit}
 .tabs button.on{background:#fff;color:var(--p);box-shadow:0 3px 10px rgba(0,0,0,.08)}
 .foot{text-align:center;font-size:12.5px;color:var(--mut);margin:20px 6px}.foot a{color:var(--p)}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px;padding-bottom:max(6px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.07)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;padding:5px 2px;border-radius:12px}
 .nav a .e{font-size:21px;line-height:1.1}.nav a.on{color:var(--p);background:#FBEAE3}
-.steps{display:grid;gap:10px;margin-top:6px}.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.steps i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#FBEAE3;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:13px}
+.steps{display:grid;gap:10px;margin-top:6px}.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.steps i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#FBEAE3;color:var(--p);font-weight:600;display:grid;place-items:center;font-size:13px}
 
 .hero2{position:relative;color:#fff;text-align:center;padding:26px 20px 84px;background:linear-gradient(180deg,rgba(42,21,16,.46) 0%,rgba(42,21,16,.56) 55%,rgba(42,21,16,.72) 100%),url(/app/hero-bg.jpg) center/cover no-repeat,#3a2219;border-radius:0 0 28px 28px}
 @media (min-width:700px){.hero2{background:linear-gradient(180deg,rgba(42,21,16,.46) 0%,rgba(42,21,16,.56) 55%,rgba(42,21,16,.72) 100%),url(/app/hero-bg-wide.jpg) center/cover no-repeat,#3a2219}}
-.hero2 .nm,.hero2 .nm small{color:#fff!important}.hero2 h1{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.35)}.hero2 h1 em{color:#FFC98A!important}.hero2 p{color:rgba(255,255,255,.88)!important}
+.hero2 .nm,.hero2 .nm small{color:#fff!important}.hero2 h1{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.35)}.hero2 h1 em{color:#F6DDB8!important}.hero2 p{color:rgba(255,255,255,.88)!important}
 .hero2 .lg{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #fff,0 10px 26px rgba(163,73,47,.22)}
-.hero2 .nm{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-weight:700;font-size:21px;margin:10px 0 0;letter-spacing:.3px}
-.hero2 .nm small{display:block;font-family:Poppins,sans-serif;font-weight:500;font-size:13px;letter-spacing:.5px;opacity:.85}
-.hero2 h1{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:24px;line-height:1.3;font-weight:800;margin:16px 0 4px}
+.hero2 .nm{font-family:"Noto Sans Devanagari",Inter,sans-serif;font-weight:600;font-size:21px;margin:10px 0 0;letter-spacing:.3px}
+.hero2 .nm small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:13px;letter-spacing:.5px;opacity:.85}
+.hero2 h1{font-family:"Noto Sans Devanagari",Inter,sans-serif;font-size:24px;line-height:1.3;font-weight:600;margin:16px 0 4px}
 .hero2 h1 em{font-style:normal;color:var(--p)}
 .hero2 p{margin:0;font-size:13.5px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.chips span{background:rgba(255,255,255,.75);border:1px solid #EFD3BF;color:#7a4a38;border-radius:30px;padding:4px 11px;font-size:12.5px;font-weight:600;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.chips span{background:rgba(255,255,255,.75);border:1px solid #EFD3BF;color:#7a4a38;border-radius:30px;padding:4px 11px;font-size:12.5px;font-weight:600;font-family:"Noto Sans Devanagari",Inter,sans-serif}
 .cta{background:#fff;border-radius:24px;padding:18px 16px 14px;margin:0 0 18px;text-align:center;box-shadow:0 14px 34px rgba(163,73,47,.14)}
-.cta h3{margin:0;font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:20px;font-weight:800;color:var(--dk)}
-.cta .s{margin:2px 0 12px;font-size:13.5px;color:var(--mut);font-family:"Noto Sans Devanagari",Poppins,sans-serif}
-.cta a{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;border-radius:18px;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.cta h3{margin:0;font-family:"Noto Sans Devanagari",Inter,sans-serif;font-size:20px;font-weight:600;color:var(--dk)}
+.cta .s{margin:2px 0 12px;font-size:13.5px;color:var(--mut);font-family:"Noto Sans Devanagari",Inter,sans-serif}
+.cta a{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;border-radius:18px;font-family:"Noto Sans Devanagari",Inter,sans-serif}
 .cta .c1{background:linear-gradient(135deg,#3FA873,#5BBF8A);padding:13px 14px;box-shadow:0 10px 22px rgba(63,168,115,.28)}
 .cta .c1 .ph{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:25px;flex:none}
-.cta .c1 b{display:block;font-size:17px;font-weight:700;text-align:left;line-height:1.2}
-.cta .c1 b span{display:block;font-family:Poppins,sans-serif;font-size:25px;font-weight:800;letter-spacing:1px}
-.cta .c2{background:#F1FAF5;color:#23794F;border:1.5px solid #9AD9B6;padding:11px;margin-top:10px;font-weight:700;font-size:15.5px}
+.cta .c1 b{display:block;font-size:17px;font-weight:600;text-align:left;line-height:1.2}
+.cta .c1 b span{display:block;font-family:Inter,sans-serif;font-size:25px;font-weight:600;letter-spacing:1px}
+.cta .c2{background:#F1FAF5;color:#23794F;border:1.5px solid #9AD9B6;padding:11px;margin-top:10px;font-weight:600;font-size:15.5px}
 @keyframes glow{0%,100%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 0 rgba(34,181,91,.45)}60%{box-shadow:0 12px 24px rgba(23,146,74,.35),0 0 0 12px rgba(34,181,91,0)}}
-.sec{display:flex;align-items:center;gap:10px;margin:4px 4px 12px;color:var(--mut);font-size:13px;font-weight:700;font-family:"Noto Sans Devanagari",Poppins,sans-serif}
+.sec{display:flex;align-items:center;gap:10px;margin:4px 4px 12px;color:var(--mut);font-size:13px;font-weight:600;font-family:"Noto Sans Devanagari",Inter,sans-serif}
 .sec:before,.sec:after{content:"";flex:1;height:1px;background:var(--line)}
 .tile.h.main{background:linear-gradient(135deg,#FBE6D8,#FDF1E4);color:var(--dk);border:1.5px solid #F0CDB6}.tile.h.main .sub{color:var(--mut);opacity:1}.tile.h.main .go{color:var(--p);opacity:1}.tile.h.main .ic{background:#fff}
-.tile.h b{font-family:"Noto Sans Devanagari",Poppins,sans-serif;font-size:17.5px}
+.tile.h b{font-family:"Noto Sans Devanagari",Inter,sans-serif;font-size:17.5px}
 .lift2{margin-top:-58px;position:relative}
 @media (min-width:700px){.hero{padding:46px 20px 80px;text-align:center}.hero h1{font-size:34px}}
 </style>
 </head>
 <body>
 <div class="top">
-  <a href="#home" aria-label="Home"><img src="/app/logo-app.png" alt=""><b>Rihai Foundation<span class="hi">रिहाई फाउंडेशन</span></b></a>
+  <a href="#home" aria-label="Home"><img src="/app/logo-app.png" alt=""><b>Rihai Foundation<span class="tg">Legal Awareness • Guidance • Support</span></b></a>
   <button class="instTop" id="instTop" type="button" hidden>📲 ऐप इंस्टॉल<small>Install app</small></button>
   <a class="homeBtn" href="#home" aria-label="Home / होम">🏠</a>
 </div>
@@ -254,7 +257,7 @@ function hero(){return '<div class="hero"><span class="pill">⚖️ '+esc(k('tag
 function home(){setNav('home');
   function tile(cls,hash,ic,icStyle,key,sub){return '<button class="tile h'+cls+'" onclick="location.hash=\''+hash+'\'"><span class="ic"'+(icStyle?' style="'+icStyle+'"':'')+'>'+ic+'</span><span><b>'+esc(k(key)[1])+'</b><span class="sub">'+esc(k(key)[0])+(sub?' · '+esc(sub):'')+'</span></span><span class="go">›</span></button>'}
   app.innerHTML='<div class="hero2"><img class="lg" src="/app/logo-app.png" alt="Rihai Foundation"><div class="nm">रिहाई फाउंडेशन<small>Rihai Foundation</small></div>'+
-  '<h1><em>जेल, ज़मानत या कोर्ट केस?</em><br>हम हैं आपके साथ — सही मार्गदर्शन के लिए</h1><p class="en">Jail, Bail Or Court Case? We Are With You — For The Right Guidance.</p><p>Legal Awareness • Guidance • Support</p>'+
+  '<h1><em>जेल, ज़मानत या कोर्ट केस?</em><br>हम हैं आपके साथ — सही मार्गदर्शन के लिए</h1><p class="en">Jail, Bail Or Court Case? We Are With You — For The Right Guidance.</p>'+
   '</div>'+
   '<main><div class="lift2">'+
   '<div class="cta">'+
@@ -362,11 +365,11 @@ function loadDocs(box,id){box.innerHTML='<div class="mut" style="font-size:13px"
   call({action:'caseDocs',token:S.token,caseId:id}).then(function(r){
     if(!r.ok){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(r.error==='unknown_action'?P(['Documents will appear here soon.','दस्तावेज़ जल्द यहाँ दिखेंगे।']):errMsg(r.error))+'</div>';return}
     var docs=r.docs.filter(function(d){return !d.fromAdvocate});r.docs=docs;if(!r.docs.length){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(['No documents uploaded yet.','अभी कोई दस्तावेज़ नहीं लगाया गया।']))+'</div>';return}
-    box.innerHTML=r.docs.map(function(d){return '<div class="fchip"><span>'+docIcon(d.type)+' '+esc(d.name.replace(/^Update - /,''))+' <small class="mut">· '+esc(d.fromAdvocate?P(['from advocate','अधिवक्ता से']):P(['from family','परिवार से']))+' · '+esc(fmtDate(d.time))+'</small></span><button type="button" class="dopen" data-f="'+esc(d.id)+'" style="width:auto;border-radius:10px;padding:0 12px;background:#FFF4EC;color:var(--p);font-weight:700">'+esc(P(['Open','खोलें']))+'</button></div>'}).join('');
+    box.innerHTML=r.docs.map(function(d){return '<div class="fchip"><span>'+docIcon(d.type)+' '+esc(d.name.replace(/^Update - /,''))+' <small class="mut">· '+esc(d.fromAdvocate?P(['from advocate','अधिवक्ता से']):P(['from family','परिवार से']))+' · '+esc(fmtDate(d.time))+'</small></span><button type="button" class="dopen" data-f="'+esc(d.id)+'" style="width:auto;border-radius:10px;padding:0 12px;background:#FFF4EC;color:var(--p);font-weight:600">'+esc(P(['Open','खोलें']))+'</button></div>'}).join('');
     [].forEach.call(box.querySelectorAll('.dopen'),function(b){b.onclick=function(){busy(b,true);
       call({action:'caseDoc',token:S.token,caseId:id,fileId:b.getAttribute('data-f')}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));openB64(f)}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})
   }).catch(function(){box.textContent=P(ERR.net)})}
-function docsBlock(id){return '<details class="dk" data-c="'+esc(id)+'" style="margin-top:8px"><summary style="font-weight:700;color:var(--p);cursor:pointer">📎 '+esc(P(['Documents from the family','परिवार के दस्तावेज़']))+'</summary><div class="dlist" style="margin-top:8px"></div></details>'}
+function docsBlock(id){return '<details class="dk" data-c="'+esc(id)+'" style="margin-top:8px"><summary style="font-weight:600;color:var(--p);cursor:pointer">📎 '+esc(P(['Documents from the family','परिवार के दस्तावेज़']))+'</summary><div class="dlist" style="margin-top:8px"></div></details>'}
 function wireDocs(root){[].forEach.call(root.querySelectorAll('details.dk'),function(d){var done=false;d.addEventListener('toggle',function(){if(d.open&&!done){done=true;loadDocs(d.querySelector('.dlist'),d.getAttribute('data-c'))}})})}
 /* ---- Case updates: timeline page for the family (and advocate/team), quick "send update" for advocates ---- */
 var UPD={hearing:['📅','Hearing date','सुनवाई की तारीख'],order:['⚖️','Order / Judgment','आदेश / फ़ैसला'],bail:['✅','Bail granted','ज़मानत मिली'],docs:['📄','Documents needed','दस्तावेज़ चाहिए'],general:['💬','Update','अपडेट'],closed:['🏁','Matter closed','मामला बंद']};
@@ -402,7 +405,7 @@ function caseView(id){setNav('cases');needAuth(function(){
       .catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})
   }).catch(function(){var el=document.getElementById('cv');if(el)el.textContent=P(ERR.net)})})}
 /* Advocate: send an update in a few taps — type, date (for hearings), note, optional order copy. */
-function updForm(c){return '<details class="uf" style="margin-top:8px"><summary style="font-weight:700;color:var(--p);cursor:pointer">✏️ '+esc(P(['Send an update to the family','परिवार को अपडेट भेजें']))+'</summary>'+
+function updForm(c){return '<details class="uf" style="margin-top:8px"><summary style="font-weight:600;color:var(--p);cursor:pointer">✏️ '+esc(P(['Send an update to the family','परिवार को अपडेट भेजें']))+'</summary>'+
   '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','order','bail','docs','general','closed'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
   '<div class="uhd"><label>'+B(['Next hearing date','अगली सुनवाई की तारीख'])+' *</label><input type="date" class="uhdate"></div>'+
   '<label>'+B(['Note for the family','परिवार के लिए संदेश'])+'</label><textarea class="unote" style="min-height:70px" placeholder="'+esc(P(['e.g. Bail application filed; bring Aadhaar copy','जैसे: ज़मानत अर्ज़ी लगा दी है; आधार की कॉपी लाएँ']))+'"></textarea>'+
@@ -541,7 +544,7 @@ function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wai
       '<div class="card"><h2>'+B(['District-wise','ज़िलेवार'])+'</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:420px"><tr style="text-align:left;color:var(--mut)"><th>'+esc(P(['District','ज़िला']))+'</th><th>'+esc(P(['Families','परिवार']))+'</th><th>'+esc(P(['Matters','मामले']))+'</th><th>'+esc(P(['Advocates','अधिवक्ता']))+'</th><th>'+esc(P(['Volunteers','वॉलंटियर']))+'</th></tr>'+
       (ds.length?ds.map(function(d){var gap=d.cases>0&&d.advocates===0;return '<tr style="border-top:1px solid var(--line)'+(gap?';background:#FFF4EC':'')+'"><td style="padding:8px 4px"><b>'+esc(d.district)+'</b><br><small class="mut">'+esc(d.state)+'</small></td><td>'+d.families+'</td><td>'+d.cases+'</td><td>'+d.advocates+(d.advPending?' <small class="mut">(+'+d.advPending+')</small>':'')+'</td><td>'+d.volunteers+(d.volPending?' <small class="mut">(+'+d.volPending+')</small>':'')+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">—</td></tr>')+
       '</table></div><p class="mut" style="margin:8px 0 0;font-size:13px">'+esc(P(['(+n) = waiting for approval. Orange rows have matters but no advocate yet.','(+n) = मंज़ूरी बाकी। नारंगी लाइन = वहाँ मामले हैं पर अधिवक्ता नहीं।']))+'</p></div>'+
-      '<div class="card"><h2>'+B(['Month by month','महीनेवार'])+'</h2>'+(mn.length?mn.map(function(m){return '<div style="margin:8px 0"><div style="font-size:14px;font-weight:700">'+esc(m.month)+'</div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Matters','मामले']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:var(--p);height:8px;border-radius:6px;width:'+Math.round(m.cases/mmx*100)+'%"></div></div><b>'+m.cases+'</b></div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Sign-ups','रजिस्ट्रेशन']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:#2563eb;height:8px;border-radius:6px;width:'+Math.round(m.users/mmx*100)+'%"></div></div><b>'+m.users+'</b></div></div>'}).join(''):'<p class="mut">—</p>')+'</div>'+
+      '<div class="card"><h2>'+B(['Month by month','महीनेवार'])+'</h2>'+(mn.length?mn.map(function(m){return '<div style="margin:8px 0"><div style="font-size:14px;font-weight:600">'+esc(m.month)+'</div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Matters','मामले']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:var(--p);height:8px;border-radius:6px;width:'+Math.round(m.cases/mmx*100)+'%"></div></div><b>'+m.cases+'</b></div><div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:90px">'+esc(P(['Sign-ups','रजिस्ट्रेशन']))+'</span><div style="flex:1;background:#F3ECE5;border-radius:6px;height:8px"><div style="background:#2563eb;height:8px;border-radius:6px;width:'+Math.round(m.users/mmx*100)+'%"></div></div><b>'+m.users+'</b></div></div>'}).join(''):'<p class="mut">—</p>')+'</div>'+
       (function(){var tr=r.traffic||{},ks=Object.keys(tr).sort(function(a,b){return (tr[b].visit||0)-(tr[a].visit||0)});var th=function(a){return '<th>'+esc(P(a))+'</th>'};return '<div class="card"><h2>'+B(['Where people came from','लोग कहाँ से आए'])+'</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:460px"><tr style="text-align:left;color:var(--mut)">'+th(['Source','स्रोत'])+th(['Visits','विज़िट'])+th(['Installs','इंस्टॉल'])+th(['Families','परिवार'])+th(['Advocates','अधिवक्ता'])+th(['Volunteers','वॉलंटियर'])+'</tr>'+(ks.length?ks.map(function(k){var x=tr[k];return '<tr style="border-top:1px solid var(--line)"><td style="padding:8px 4px"><b>'+esc(k)+'</b></td><td>'+(x.visit||0)+'</td><td>'+(x.install||0)+'</td><td>'+(x.client||0)+'</td><td>'+(x.advocate||0)+'</td><td>'+(x.volunteer||0)+'</td></tr>'}).join(''):'<tr><td colspan="6" class="mut">—</td></tr>')+'</table></div><p class="mut" style="margin:8px 0 0;font-size:13px">'+esc(P(['Counted from today. "instagram_..." = came from the Instagram ad link; "direct" = opened the app directly.','आज से गिनती। "instagram_..." = इंस्टाग्राम विज्ञापन के लिंक से आए; "direct" = सीधे ऐप खोला।']))+'</p></div>'})()+'<div class="card"><h2>'+B(['Matters by type','मामलों के प्रकार'])+'</h2>'+bar(r.byType,function(x){return typeTxt(x)})+'</div>'+
       '<div class="card"><h2>'+B(['Matters by status','मामलों का स्टेटस'])+'</h2>'+bar(r.byStatus,function(x){var a=STAT[x]||[x,x];return a[0]+' · '+a[1]})+'</div>'+
       '<div class="card"><h2>'+B(['Where matters came from','मामले कहाँ से आए'])+'</h2>'+bar(r.bySource,function(x){return x})+'</div>'}).catch(function(){el.textContent=P(ERR.net)})}

@@ -1,5 +1,5 @@
 // Rihai app service worker: caches the app shell so it opens fast; API calls always go to the network.
-const CACHE = 'rihai-app-v34';
+const CACHE = 'rihai-app-v35';
 const SHELL = ['/app/', '/app/districts.js', '/app/police.js', '/app/manifest.json', '/app/icon-192.png', '/app/logo-app.png', '/app/hero-bg.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
