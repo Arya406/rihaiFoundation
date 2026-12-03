@@ -357,7 +357,7 @@ function docIcon(t){return /pdf/.test(t)?'📕':/^image\//.test(t)?'🖼️':'�
 function loadDocs(box,id){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(k('wait')))+'</div>';
   call({action:'caseDocs',token:S.token,caseId:id}).then(function(r){
     if(!r.ok){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(r.error==='unknown_action'?P(['Documents will appear here soon.','दस्तावेज़ जल्द यहाँ दिखेंगे।']):errMsg(r.error))+'</div>';return}
-    if(!r.docs.length){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(['No documents uploaded yet.','अभी कोई दस्तावेज़ नहीं लगाया गया।']))+'</div>';return}
+    var docs=r.docs.filter(function(d){return !d.fromAdvocate});r.docs=docs;if(!r.docs.length){box.innerHTML='<div class="mut" style="font-size:13px">'+esc(P(['No documents uploaded yet.','अभी कोई दस्तावेज़ नहीं लगाया गया।']))+'</div>';return}
     box.innerHTML=r.docs.map(function(d){return '<div class="fchip"><span>'+docIcon(d.type)+' '+esc(d.name.replace(/^Update - /,''))+' <small class="mut">· '+esc(d.fromAdvocate?P(['from advocate','अधिवक्ता से']):P(['from family','परिवार से']))+' · '+esc(fmtDate(d.time))+'</small></span><button type="button" class="dopen" data-f="'+esc(d.id)+'" style="width:auto;border-radius:10px;padding:0 12px;background:#FFF4EC;color:var(--p);font-weight:700">'+esc(P(['Open','खोलें']))+'</button></div>'}).join('');
     [].forEach.call(box.querySelectorAll('.dopen'),function(b){b.onclick=function(){busy(b,true);
       call({action:'caseDoc',token:S.token,caseId:id,fileId:b.getAttribute('data-f')}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));openB64(f)}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})
@@ -387,11 +387,11 @@ function caseView(id){setNav('cases');needAuth(function(){
         '<b>'+esc(t[1])+' · '+esc(t[2])+'</b><div class="mut" style="font-size:12.5px">'+esc(fmtDate(x.time))+'</div>'+
         (x.hearingDate?'<div style="margin-top:4px">📅 '+esc(P(['Hearing on','सुनवाई']))+': <b>'+esc(dLong(x.hearingDate))+'</b></div>':'')+
         (x.note?'<p style="margin:6px 0 0;white-space:pre-wrap">'+esc(x.note)+'</p>':'')+
-        (x.hasFile?'<button type="button" class="btn ghost ufile" data-i="'+i+'" style="margin-top:8px">📎 '+esc(P(['Open document','दस्तावेज़ खोलें']))+(x.fileName?' — '+esc(x.fileName):'')+'</button>':'')+'</div></div>'}).join('')+'</div>';
+        (x.hasFile?(x.files&&x.files.length?x.files:[x.fileName||'']).map(function(fn,fi){return '<button type="button" class="btn ghost ufile" data-i="'+i+'" data-fi="'+fi+'" style="margin-top:8px">📎 '+esc(P(['Open','खोलें']))+(fn?' — '+esc(fn):'')+'</button>'}).join(''):'')+'</div></div>'}).join('')+'</div>';
     h+='<h3 style="margin:16px 0 8px">'+B(['Documents','दस्तावेज़'])+'</h3><div id="cvdocs"></div>';
     el.innerHTML=h;loadDocs(document.getElementById('cvdocs'),id);
     [].forEach.call(el.querySelectorAll('.ufile'),function(b){b.onclick=function(){busy(b,true);var w=null;
-      call({action:'updateFile',token:S.token,caseId:id,index:+b.getAttribute('data-i')}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));
+      call({action:'updateFile',token:S.token,caseId:id,index:+b.getAttribute('data-i'),fileIndex:+(b.getAttribute('data-fi')||0)}).then(function(f){busy(b,false);if(!f.ok)return alertErr(b,errMsg(f.error));
         var bin=atob(f.data),arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
         var url=URL.createObjectURL(new Blob([arr],{type:f.type}));var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
         if(!/^image\/|pdf/.test(f.type))a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)})
@@ -402,16 +402,20 @@ function updForm(c){return '<details class="uf" style="margin-top:8px"><summary 
   '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','order','bail','docs','general','closed'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
   '<div class="uhd"><label>'+B(['Next hearing date','अगली सुनवाई की तारीख'])+' *</label><input type="date" class="uhdate"></div>'+
   '<label>'+B(['Note for the family','परिवार के लिए संदेश'])+'</label><textarea class="unote" style="min-height:70px" placeholder="'+esc(P(['e.g. Bail application filed; bring Aadhaar copy','जैसे: ज़मानत अर्ज़ी लगा दी है; आधार की कॉपी लाएँ']))+'"></textarea>'+
-  '<label>'+B(['Attach order / document (optional)','आदेश / दस्तावेज़ लगाएँ (वैकल्पिक)'])+'</label><input type="file" class="ufilein" accept="image/*,application/pdf">'+
+  '<label>'+B(['Attach order / documents (optional, up to 5)','आदेश / दस्तावेज़ लगाएँ (वैकल्पिक, अधिकतम 5)'])+'</label><input type="file" class="ufilein" accept="image/*,application/pdf" multiple><div class="files ufl"></div>'+
   '<button class="btn pri usend" type="button">📤 '+B(['Send update','अपडेट भेजें'])+'</button><div class="okbox uok" hidden>'+B(['Update sent ✓ The family can see it in the app.','अपडेट भेज दिया ✓ परिवार इसे ऐप में देख सकता है।'])+'</div></details>'}
 function wireUpdForms(root){[].forEach.call(root.querySelectorAll('details.uf'),function(d){var tb=d.querySelector('.utype'),id=tb.getAttribute('data-c'),type='hearing',hd=d.querySelector('.uhd');
   [].forEach.call(tb.querySelectorAll('button'),function(b){b.onclick=function(){[].forEach.call(tb.querySelectorAll('button'),function(x){x.classList.remove('on')});b.classList.add('on');type=b.getAttribute('data-t');hd.hidden=type!=='hearing'}});
-  var send=d.querySelector('.usend');send.onclick=function(){var date=d.querySelector('.uhdate').value,note=d.querySelector('.unote').value.trim(),f=d.querySelector('.ufilein').files[0];
+  var FL=[],fin=d.querySelector('.ufilein'),ful=d.querySelector('.ufl');
+  function drawF(){ful.innerHTML=FL.map(function(f,i){return '<div class="fchip"><span>📄 '+esc(f.name)+'</span><button type="button" data-i="'+i+'" aria-label="Remove">✕</button></div>'}).join('')+(FL.length>=5?'<div class="mut" style="font-size:12.5px">'+esc(P(['5 files added (maximum)','5 फ़ाइलें जुड़ गईं (अधिकतम)']))+'</div>':'');
+    [].forEach.call(ful.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){FL.splice(+b.getAttribute('data-i'),1);drawF()}});fin.disabled=FL.length>=5}
+  fin.onchange=function(){[].slice.call(this.files).forEach(function(f){if(FL.length<5&&!FL.some(function(x){return x.name===f.name&&x.size===f.size}))FL.push(f)});this.value='';drawF()};
+  var send=d.querySelector('.usend');send.onclick=function(){var date=d.querySelector('.uhdate').value,note=d.querySelector('.unote').value.trim(),f=FL.length;
     if(type==='hearing'&&!date)return alertErr(send,P(['Please choose the hearing date','कृपया सुनवाई की तारीख चुनें']));
     if(type!=='hearing'&&!note&&!f)return alertErr(send,P(['Please write a short note or attach a document','कृपया छोटा संदेश लिखें या दस्तावेज़ लगाएँ']));
-    busy(send,true);(f?prep(f):Promise.resolve(null)).then(function(file){return call({action:'addUpdate',token:S.token,caseId:id,type:type,hearingDate:type==='hearing'?date:'',note:note,file:file})})
+    busy(send,true);Promise.all(FL.map(prep)).then(function(files){return call({action:'addUpdate',token:S.token,caseId:id,type:type,hearingDate:type==='hearing'?date:'',note:note,files:files})})
     .then(function(r){busy(send,false);if(!r.ok)return alertErr(send,r.error==='unknown_action'?P(['This will work once the new backend is live.','नया बैकएंड लाइव होने के बाद यह चलेगा।']):errMsg(r.error));
-      d.querySelector('.uok').hidden=false;d.querySelector('.unote').value='';d.querySelector('.ufilein').value='';setTimeout(function(){d.querySelector('.uok').hidden=true},5000)})
+      d.querySelector('.uok').hidden=false;d.querySelector('.unote').value='';FL=[];drawF();setTimeout(function(){d.querySelector('.uok').hidden=true},5000)})
     .catch(function(e){busy(send,false);alertErr(send,e&&e.message==='big'?P(ERR.big):P(ERR.net))})}})}
 /* Common sections for each matter type: [BNS, old IPC/Act, short meaning EN, HI]. Tapping one adds it to the sections box. */
 var SEC_SUG={
