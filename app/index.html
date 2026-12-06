@@ -102,7 +102,7 @@ textarea{min-height:130px;resize:vertical}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px;padding-bottom:max(6px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.07)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;padding:5px 2px;border-radius:12px}
-.nav a .e{font-size:21px;line-height:1.1}.nav a.on{color:var(--p);background:#FBEAE3}
+.nav a .e{font-size:21px;line-height:1.1}.nav a .e .wa{width:22px;height:22px}svg.wa{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}.nav a.on{color:var(--p);background:#FBEAE3}
 .steps{display:grid;gap:10px;margin-top:6px}.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14px}.steps i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#FBEAE3;color:var(--p);font-weight:600;display:grid;place-items:center;font-size:13px}
 
 .hero2{position:relative;color:#fff;text-align:center;padding:26px 20px 84px;background:linear-gradient(180deg,rgba(42,21,16,.46) 0%,rgba(42,21,16,.56) 55%,rgba(42,21,16,.72) 100%),url(/app/hero-bg.jpg) center/cover no-repeat,#3a2219;border-radius:0 0 28px 28px}
@@ -145,7 +145,7 @@ textarea{min-height:130px;resize:vertical}
   <a href="#home" data-n="home"><span class="e">🏠</span>Home<br>होम</a>
   <a href="#cases" data-n="cases"><span class="e">📂</span>My account<br>मेरा खाता</a>
   <a href="tel:+917906996070"><span class="e">📞</span>Call<br>कॉल</a>
-  <a href="https://wa.me/917906996070" target="_blank" rel="noopener"><span class="e">💬</span>WhatsApp<br>व्हाट्सऐप</a>
+  <a href="https://wa.me/917906996070" target="_blank" rel="noopener"><span class="e" style="color:#25D366"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.42 9.44c0 5.2-4.23 9.43-9.45 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.81.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.32 11.32 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg></span>WhatsApp<br>व्हाट्सऐप</a>
 </nav>
 <script src="/app/districts.js"></script>
 <script src="/app/police.js" defer></script>
@@ -251,6 +251,7 @@ function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function showErr(m){var e=document.getElementById('err');if(e){e.textContent=m;e.hidden=false;e.scrollIntoView({behavior:'smooth',block:'center'})}}
 function go(h){if(location.hash===h)route();else location.hash=h}
 function backBtn(h){return '<button class="back" type="button" onclick="'+(h?"location.hash='"+h+"'":'history.length>1?history.back():location.hash=\'#home\'')+'">← '+esc(P(k('back')))+'</button>'}
+var WA='<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.42 9.44c0 5.2-4.23 9.43-9.45 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.81.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.32 11.32 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg>';
 function setNav(n){document.querySelectorAll('#nav a[data-n]').forEach(function(a){a.className=a.getAttribute('data-n')===n?'on':''})}
 function hero(){return '<div class="hero"><span class="pill">⚖️ '+esc(k('tag')[0])+'</span><h1>'+esc(k('heroT')[0])+'<span class="hi">'+esc(k('heroT')[1])+'</span></h1><p>'+esc(k('heroP')[0])+'</p></div>'}
 
@@ -262,7 +263,7 @@ function home(){setNav('home');
   '<main><div class="lift2">'+
   '<div class="cta">'+
   '<a class="c1" data-tk="callbtn" href="tel:+917906996070"><span class="ph">📞</span><b>अभी कॉल करें · Call now<span>79069 96070</span></b></a>'+
-  '<a class="c2" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'">💬 WhatsApp पर “मुझे कॉल करें” भेजें</a></div>'+
+  '<a class="c2" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'">'+WA+' WhatsApp पर “मुझे कॉल करें” भेजें</a></div>'+
   '<div class="sec">या ऐप में दर्ज करें · Or use the app</div>'+
   tile(' main','#reg-family','📝','','family','')+
   tile('','#reg-advocate','⚖️','background:#FBEAE3','advocate','')+
@@ -324,7 +325,7 @@ function login(){setNav('cases');
 function forgot(){setNav('cases');var role='Family',rt=roleTabs(function(r){role=ROLES.filter(function(x){return x[0]===r})[0][1]});
   page('<div class="card">'+backBtn('#login')+'<h2>'+B(k('fT'))+'</h2><p>'+B(k('fP'))+'</p><label>'+B(k('phone'))+'</label><input id="phone" type="tel" inputmode="numeric" maxlength="13">'+
   '<div style="margin-top:12px">'+rt.html+'</div>'+
-  '<div class="err" id="err" hidden></div><button class="btn pri" style="background:#25D366;box-shadow:none" id="sb" type="button">💬 '+B(k('fBtn'))+'</button></div>');
+  '<div class="err" id="err" hidden></div><button class="btn pri" style="background:#25D366;box-shadow:none" id="sb" type="button">'+WA+' '+B(k('fBtn'))+'</button></div>');
   rt.wire();
   document.getElementById('sb').onclick=function(){var ph=val('phone').replace(/\D/g,'').slice(-10);if(!/^[6-9]\d{9}$/.test(ph))return showErr(P(ERR.bad_phone));
     window.open('https://wa.me/917906996070?text='+encodeURIComponent('RESET PIN — '+ph+' ('+role+')'),'_blank')}}
@@ -339,7 +340,7 @@ function typeTxt(t){var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
 function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':u.role==='volunteer'?'Volunteer':'Family')+')';
   return '<div class="card" style="border:2px solid #F3C9A8"><div class="lbl">'+esc(P(k('vT')))+'</div><p style="margin:0 0 6px">'+B(k('vP'))+'</p>'+
   '<p class="mut" style="margin:8px 0">'+esc(P(k('vCode')))+': <b style="font-size:20px;color:var(--p);letter-spacing:2px">'+esc(u.code)+'</b></p>'+
-  '<a class="btn pri" style="background:#25D366;box-shadow:none" href="https://wa.me/917906996070?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">💬 '+B(k('vBtn'))+'</a>'+
+  '<a class="btn pri" style="background:#25D366;box-shadow:none" href="https://wa.me/917906996070?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+WA+' '+B(k('vBtn'))+'</a>'+
   (next?'<button class="btn ghost" onclick="location.hash=\''+next+'\'">'+esc(P(k('vLater')))+' →</button>':'')+'</div>'}
 function pinCard(next){if(!S.newPin)return '';var pc='<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><div class="lbl">'+esc(P(['Registration done ✓','रजिस्ट्रेशन हो गया ✓']))+'</div><p style="margin:0 0 6px">'+B(['Your login PIN (please note it down):','आपका लॉगिन PIN (लिखकर रख लें):'])+'</p><p style="font-size:30px;letter-spacing:6px;color:var(--p);margin:6px 0"><b>'+esc(S.newPin)+'</b></p><p class="mut" style="margin:0">'+B(['Our team will call you between 9 am and 9 pm.','हमारी टीम सुबह 9 से रात 9 बजे के बीच आपको फ़ोन करेगी।'])+'</p>'+(next?'<button class="btn pri pinGo" type="button" data-next="'+esc(next)+'">'+B(['Continue','आगे बढ़ें'])+' →</button>':'')+'</div>';return pc}
 function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+verifyCard(S.user));if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
@@ -494,7 +495,7 @@ function newCase(){setNav('cases');needAuth(function(){
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
     var fs=DOCS.slice(0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
-      page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>')})
+      page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a></div>')})
     .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 })}
@@ -515,7 +516,7 @@ function volunteer(){setNav('cases');needAuth(function(){
   var ok=S.user.approved===true;
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
-  '<a class="btn pri" style="background:#25D366;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">💬 '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  '<a class="btn pri" style="background:#25D366;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;
   if(!ok)return;var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
@@ -576,7 +577,7 @@ function teamLeads(reload){var el=document.getElementById('tb');
       call({action:'adminAssign',token:S.token,caseId:id,volunteerId:vid,advocateId:aid,share:sh}).then(function(r){busy(b,false);if(!r.ok)return alertErr(b,errMsg(r.error));
         var c=d.cases.filter(function(x){return x.caseId===id})[0],v=d.volunteers.filter(function(x){return x.id===vid})[0],a=d.advocates.filter(function(x){return x.id===aid})[0];c.volunteerId=vid;c.advocateId=aid;c.share=sh;
         var info='Rihai Foundation — नया मामला '+id+'\n'+typeTxt(c.caseType)+'\nज़िला: '+c.district+(c.policeStation?', थाना: '+c.policeStation:'')+'\nपरिवार: '+c.clientName+' — '+c.phone+'\n'+String(c.description||'').slice(0,300)+'\n\nकृपया परिवार से संपर्क करें। ऐप: rihaifoundation.com/app\nC/o रिहाई फाउंडेशन';
-        el.querySelector('[data-res="'+id+'"]').innerHTML='<div class="okbox">✅ '+esc(P(['Allotted','अलॉट हो गया']))+'</div>'+(v?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(v.phone,info)+'">💬 '+esc(P(['Send to volunteer '+v.name,'वॉलंटियर '+v.name+' को भेजें']))+'</a>':'')+(a?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(a.phone,info)+'">💬 '+esc(P(['Send to advocate '+a.name,'अधिवक्ता '+a.name+' को भेजें']))+'</a>':'')}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})};
+        el.querySelector('[data-res="'+id+'"]').innerHTML='<div class="okbox">✅ '+esc(P(['Allotted','अलॉट हो गया']))+'</div>'+(v?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(v.phone,info)+'">'+WA+' '+esc(P(['Send to volunteer '+v.name,'वॉलंटियर '+v.name+' को भेजें']))+'</a>':'')+(a?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(a.phone,info)+'">'+WA+' '+esc(P(['Send to advocate '+a.name,'अधिवक्ता '+a.name+' को भेजें']))+'</a>':'')}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})};
   if(TD&&!reload)return draw();
   call({action:'adminData',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
 function teamReg(){var el=document.getElementById('tb');
