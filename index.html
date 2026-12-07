@@ -206,7 +206,12 @@
             .rf-families .rf-fam-head h2{font-size:34px;line-height:1.3;color:#3B2A22;margin:10px 0 14px}
             .rf-families .rf-fam-head p{font-size:18px;color:#5C4F47;margin:0}
             .rf-families .rf-fam-head .rf-fam-q{font-size:20px;color:#9F4D3B;font-weight:600;margin-bottom:10px}
-            .rf-fam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+            .rf-fam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+            .rf-fam-card .rf-fam-img{margin:-26px -22px 18px;border-radius:16px 16px 0 0;overflow:hidden;aspect-ratio:3/2;background:#3B2A22}
+            .rf-fam-card .rf-fam-img img{width:100%;height:100%;object-fit:cover;display:block}
+            .rf-fam-card .rf-fam-img.rf-fam-plain{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#F6E6DC;text-align:center;padding:20px}
+            .rf-fam-card .rf-fam-img.rf-fam-plain i{font-size:64px;color:#E8C9B8;margin:0}
+            .rf-fam-card .rf-fam-img.rf-fam-plain span{font-size:24px;font-weight:600}
             .rf-fam-card{background:#fff;border:1px solid #EADFD2;border-radius:16px;padding:26px 22px;box-shadow:0 4px 14px rgba(80,50,30,.06)}
             .rf-fam-card i{font-size:30px;color:#9F4D3B;margin-bottom:14px;display:block}
             .rf-fam-card h3{font-size:20px;color:#3B2A22;margin:0 0 10px}
@@ -217,7 +222,7 @@
             .rf-fam-cta p{font-size:17px;color:#3B2A22;margin-bottom:14px}
             .rf-fam-cta .btn-default{margin:6px}
             .rf-fam-note{font-size:13.5px;color:#8A7D74;margin-top:12px}
-            @media(max-width:991px){.rf-fam-grid{grid-template-columns:repeat(2,1fr)}}
+            @media(max-width:767px){.rf-fam-grid{grid-template-columns:1fr}}
             @media(max-width:575px){.rf-fam-grid{grid-template-columns:1fr}.rf-families .rf-fam-head h2{font-size:26px}}
         </style>
         <div class="container">
@@ -229,25 +234,25 @@
             </div>
             <div class="rf-fam-grid">
                 <div class="rf-fam-card">
-                    <i class="fa-solid fa-tablet-screen-button"></i>
+                    <div class="rf-fam-img"><img src="images/parivar/padhai.jpg" alt="घर पर टैब से पढ़ाई करते भाई-बहन" loading="lazy"></div>
                     <h3>टैब से ऑनलाइन पढ़ाई</h3>
                     <p>जिन बच्चों के माता या पिता जेल में हैं, उन्हें हम टैब और ऑनलाइन ट्यूशन दिलवाते हैं, ताकि जेल की वजह से उनकी पढ़ाई न रुके।</p>
                     <small>Tablets &amp; online tuition for prisoners' children</small>
                 </div>
                 <div class="rf-fam-card">
-                    <i class="fa-solid fa-book-open"></i>
+                    <div class="rf-fam-img"><img src="images/parivar/school.jpg" alt="स्कूल ड्रेस और बस्ते के साथ स्कूल जाते भाई-बहन" loading="lazy"></div>
                     <h3>किताबें और ड्रेस</h3>
                     <p>कैदियों के स्कूल जाने वाले बच्चों तक किताबें, कॉपियाँ और स्कूल ड्रेस पहुँचाना, ताकि कोई बच्चा इनके बिना स्कूल छोड़ने को मजबूर न हो।</p>
                     <small>Books, stationery &amp; school uniforms</small>
                 </div>
                 <div class="rf-fam-card">
-                    <i class="fa-solid fa-stethoscope"></i>
+                    <div class="rf-fam-img"><img src="images/parivar/swasthya.jpg" alt="गाँव के स्वास्थ्य शिविर में बच्चों की जाँच करते डॉक्टर" loading="lazy"></div>
                     <h3>बच्चों का स्वास्थ्य</h3>
                     <p>कैदियों के बच्चों के लिए हेल्थ कैंप, वॉलंटियर द्वारा घर-घर जाकर हालचाल, डॉक्टरी जाँच, दवा और ज़रूरत पड़ने पर इलाज।</p>
                     <small>Health camps, check-ups, medicines &amp; treatment</small>
                 </div>
                 <div class="rf-fam-card rf-fam-hl">
-                    <i class="fa-solid fa-scale-balanced"></i>
+                    <div class="rf-fam-img rf-fam-plain"><i class="fa-solid fa-scale-balanced"></i><span>न्याय पैसे का मोहताज न हो</span></div>
                     <h3>यौन हिंसा पीड़ितों का केस</h3>
                     <p>यौन हिंसा की शिकार महिलाओं और बच्चों का केस हम पूरी तरह <b>निःशुल्क</b> लड़ते हैं। कोई फीस नहीं, कोई खर्च नहीं, पूरी पैरवी हमारी। पीड़ित की पहचान पूरी तरह गोपनीय रखी जाती है।</p>
                     <small>Survivors of sexual violence: free legal representation, identity kept confidential</small>
