@@ -163,6 +163,7 @@ var X={
  advocate:['Join as an Advocate','अधिवक्ता जुड़ें'],advocateS:['Bar Council ID verification','बार काउंसिल ID सत्यापन'],
  volunteer:['Join as a Volunteer','स्वयंसेवक जुड़ें'],volunteerS:['Students, social workers, anyone who wants to help','छात्र, समाजसेवी, जो भी मदद करना चाहे'],
  regVol:['Volunteer registration','वॉलंटियर रजिस्ट्रेशन'],asVol:['Volunteer','वॉलंटियर'],
+ gig:['Become a Gig Saathi','गिग साथी बनें'],gigS:['Visit families in your free time · ₹30–60 per visit','खाली समय में परिवारों के घर जाएँ · हर विज़िट ₹30–60'],regGig:['Gig Saathi registration','गिग साथी रजिस्ट्रेशन'],asGig:['Gig Saathi','गिग साथी'],
  occ:['What do you do?','आप क्या करते हैं?'],skills:['How would you like to help?','आप किस तरह मदद करना चाहेंगे?'],skillsH:['Choose one or more','एक या ज़्यादा चुनें'],
  hours:['Time you can give each week','हर हफ़्ते कितना समय दे सकते हैं'],
  volPending:['Thank you for joining! Our team will check your details and contact you on WhatsApp.','जुड़ने के लिए धन्यवाद! टीम आपकी जानकारी देखकर WhatsApp पर संपर्क करेगी।'],
@@ -207,8 +208,8 @@ var TYPES={"Bail": ["Bail", "ज़मानत"], "FIR / Police": ["FIR / Polic
 var OCC=[['Law student','कानून का छात्र'],['Student','छात्र'],['Social worker','समाजसेवी'],['Working professional','नौकरीपेशा'],['Business','व्यवसाय'],['Homemaker','गृहिणी'],['Retired','सेवानिवृत्त'],['Other','अन्य']];
 var SKILLS=[['Visiting families, police station, court or jail','परिवार, थाना, कोर्ट या जेल तक मदद'],['Legal awareness camps','कानूनी जागरूकता कैंप'],['Social media, videos and design','सोशल मीडिया, वीडियो और डिज़ाइन'],['Calling and follow-up with families','परिवारों को कॉल और फ़ॉलो-अप'],['Documents, typing and translation','दस्तावेज़, टाइपिंग और अनुवाद'],['Spreading the word in my area','अपने इलाके में जानकारी फैलाना']];
 var HOURS=[['1–2 hours','1–2 घंटे'],['3–5 hours','3–5 घंटे'],['6–10 hours','6–10 घंटे'],['More than 10 hours','10 घंटे से ज़्यादा']];
-var ROLES=[['client','Family','asFam'],['advocate','Advocate','asAdv'],['volunteer','Volunteer','asVol']];
-function homeOf(r){return r==='advocate'?'#advocate':r==='volunteer'?'#volunteer':'#cases'}
+var ROLES=[['client','Family','asFam'],['advocate','Advocate','asAdv'],['volunteer','Volunteer','asVol'],['gig','Gig Saathi','asGig']];
+function homeOf(r){return r==='advocate'?'#advocate':r==='volunteer'?'#volunteer':r==='gig'?'#gig':'#cases'}
 function roleTabs(cb){return {html:'<div class="tabs">'+ROLES.map(function(r,i){return '<button type="button" data-role="'+r[0]+'"'+(i?'':' class="on"')+'>'+esc(P(k(r[2])))+'</button>'}).join('')+'</div>',
   wire:function(){var bs=document.querySelectorAll('[data-role]');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.className=''});b.className='on';cb(b.getAttribute('data-role'))}})}}}
 var TYPE_GROUPS=[["Criminal case", "आपराधिक मामला", ["Bail", "FIR / Police", "Murder", "Attempt to murder", "Rape / Sexual offence", "POCSO", "NDPS / Drugs", "Dowry death / Dowry", "Domestic violence", "Kidnapping", "Theft / Robbery", "Cheating / Fraud", "Cyber crime", "Assault / Hurt", "Arms Act", "Excise / Liquor", "Gangster / Goonda Act", "SC/ST Act", "Gambling", "Cheque bounce", "Other crime"]], ["Civil / Family", "दीवानी / पारिवारिक", ["Family / Dowry", "Property", "Other"]]];
@@ -268,6 +269,7 @@ function home(){setNav('home');
   tile(' main','#reg-family','📝','','family','')+
   tile('','#reg-advocate','⚖️','background:#FBEAE3','advocate','')+
   tile('','#reg-volunteer','🤝','background:#E8F5E9','volunteer','')+
+  tile('','#reg-gig','🛵','background:#EEF3F8','gig','')+
   tile('','#login','🔐','background:#E8F1FB','login','')+'</div>'+
   '<div class="card"><div class="lbl">'+esc(P(k('how')))+'</div><div class="steps"><div><i>1</i><span>'+B(k('h1'))+'</span></div><div><i>2</i><span>'+B(k('h2'))+'</span></div><div><i>3</i><span>'+B(k('h3'))+'</span></div></div></div>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main>';
@@ -276,8 +278,8 @@ function home(){setNav('home');
 function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</main>'}
 
 function regForm(role){setNav('');
-  var adv=role==='advocate',vol=role==='volunteer',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
-  page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):k('regFam'))+'</h2>'+
+  var adv=role==='advocate',vol=role==='volunteer',gig=role==='gig',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
+  page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):gig?k('regGig'):k('regFam'))+'</h2>'+(gig?'<p class="mut" style="margin:0 0 8px">'+B(k('gigS'))+'</p>':'')+
   '<form id="f" novalidate><label>'+B(k('name'))+' *</label><input id="name" autocomplete="name">'+
   '<label>'+B(k('phone'))+' *</label><input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="98XXXXXXXX">'+distField()+
   (adv?'<details class="opt" style="margin-top:12px;background:#F7F3EE;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['Bar Council details (optional — you can add later)','बार काउंसिल जानकारी (वैकल्पिक — बाद में भी दे सकते हैं)'])+'</summary><label>'+B(k('barState'))+'</label><select id="barState">'+stateOpts()+'</select>'+
@@ -286,6 +288,10 @@ function regForm(role){setNav('');
   (vol?'<details class="opt" style="margin-top:12px;background:#F7F3EE;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['About you (optional)','आपके बारे में (वैकल्पिक)'])+'</summary><label>'+B(k('occ'))+'</label><select id="occ"><option value=""></option>'+OCC.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>'+
     '<label>'+B(k('skills'))+'<small>'+esc(P(k('skillsH')))+'</small></label>'+SKILLS.map(function(o){return '<label class="chk" style="margin:6px 0"><input type="checkbox" name="sk" value="'+esc(o[0])+'"> <span>'+esc(o[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(o[1])+'</span></span></label>'}).join('')+
     '<label>'+B(k('hours'))+'</label><select id="hours"><option value=""></option>'+HOURS.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select></details>':'')+
+  (gig?'<label>'+B(['UPI ID (for payment)','UPI ID (भुगतान के लिए)'])+' *</label><input id="upi" placeholder="name@upi" autocomplete="off">'+
+    '<label>'+B(['Aadhaar card photo','आधार कार्ड की फ़ोटो'])+' *</label><input id="aadhaar" type="file" accept="image/*">'+
+    '<label>'+B(['Your photo','आपकी फ़ोटो'])+' *</label><input id="gphoto" type="file" accept="image/*" capture="user">'+
+    '<label class="chk" style="margin:12px 0 0;background:#EEF3F8;border-radius:12px;padding:10px"><input type="checkbox" id="oath"> <span>'+esc(GIG_OATH[0])+'<span class="hi" style="display:block;opacity:.85">'+esc(GIG_OATH[1])+'</span></span></label>':'')+
   '<p class="mut" style="margin:12px 0 0;font-size:13px">'+esc(k('consent')[0])+' <a href="/privacy-policy" target="_blank" style="color:var(--p)">'+esc(P(k('privacy')))+'</a><span class="hi" style="display:block;opacity:.8">'+esc(k('consent')[1])+'</span></p>'+'<div id="otpBox" hidden style="background:#FFF4EC;border-radius:14px;padding:12px;margin-top:12px"><p style="margin:0 0 6px">💬 '+B(['Your code will come by a phone call or SMS in a few seconds. Please pick up the call even if it shows as unknown or spam, and enter the code it speaks.','कुछ ही सेकंड में आपके नंबर पर कॉल या SMS से कोड आएगा। कॉल अनजान या स्पैम दिखे तब भी उठाएँ और बताया गया कोड यहाँ डालें।'])+'</p><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" style="letter-spacing:6px;font-size:22px;text-align:center"><button class="btn ghost" type="button" id="resend" disabled>'+esc(P(['Send the code again','कोड दोबारा भेजें']))+'</button></div>'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('register'))+'</button></form></div>');
   var FO=0;document.getElementById('f').addEventListener('focusin',function(){if(FO)return;FO=1;try{call({action:'track',event:'formopen',src:SRC})}catch(e){}});
@@ -298,6 +304,10 @@ function regForm(role){setNav('');
     var btn=document.getElementById('sb'),p=Promise.resolve();
     if(adv){b.barState=val('barState');b.enrollment=val('enroll');b.batchYear=val('batch');
       var f=document.getElementById('idcard').files[0];if(f)p=prep(f).then(function(x){b.idCard=x})}
+    if(gig){b.upi=val('upi');if(!/^[\w.\-]{2,}@[\w]{2,}$/.test(b.upi))return showErr(P(['Please enter a valid UPI ID','सही UPI ID लिखें']));
+      if(!document.getElementById('oath').checked)return showErr(P(['Please accept the pledge to continue','आगे बढ़ने के लिए शपथ पर ✓ लगाएँ']));
+      var fa=document.getElementById('aadhaar').files[0],fp=document.getElementById('gphoto').files[0];if(!fa||!fp)return showErr(P(['Please add Aadhaar and your photo','आधार और अपनी फ़ोटो लगाएँ']));
+      b.oath=true;p=p.then(function(){return prep(fa)}).then(function(x){b.aadhaarPhoto=x;return prep(fp)}).then(function(x){b.photo=x})}
     if(vol){b.occupation=val('occ');b.skills=[].map.call(document.querySelectorAll('[name=sk]:checked'),function(x){return x.value}).join('; ');b.hours=val('hours');
 }
     var sendOtp=function(){busy(btn,true);return call({action:'sendOtp',phone:b.phone}).then(function(r){busy(btn,false);if(!r.ok){showErr(errMsg(r.error));return false}if(r.otpOff){OTP.off=true;return true}
@@ -522,16 +532,91 @@ function volunteer(){setNav('cases');needAuth(function(){
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p><p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b> — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a></p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){document.getElementById('vl').textContent=P(ERR.net)})})}
 
+// ---- Gig Saathi: anyone can join, visits families, uploads documents, paid per visit by distance (₹30–60) ----
+var GIG_OATH=['I will not take any money from families, will not give legal advice, and will keep their documents only in this app. I am independent — this is not a job.','मैं परिवार से कोई पैसा नहीं लूँगा, कोई कानूनी सलाह नहीं दूँगा, और उनके काग़ज़ सिर्फ़ इसी ऐप में रखूँगा। मैं स्वतंत्र हूँ — यह नौकरी नहीं है।'];
+var GTASK={};
+function rupee(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function gigHome(){setNav('cases');needAuth(function(){
+  if(S.user.role!=='gig')return go(homeOf(S.user.role));
+  var ok=S.user.approved===true;
+  page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🛵 '+esc(P(k('asGig')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
+  (ok?'':'<div class="okbox">'+B(['Thank you for joining! The team will check your Aadhaar and photo, then visits near you will appear here.','जुड़ने के लिए धन्यवाद! टीम आपका आधार और फ़ोटो जाँचेगी, फिर आपके पास के काम यहाँ दिखेंगे।'])+'</div>')+
+  (ok?'<div class="tabs"><button type="button" class="on" id="gT">'+esc(P(['Visits','काम']))+'</button><button type="button" id="gE">'+esc(P(['My earnings','मेरी कमाई']))+'</button></div>':'')+
+  '</div>'+(ok?'<div id="gb">'+esc(P(k('wait')))+'</div>':'')+
+  '<p class="mut" style="font-size:12.5px;margin:4px 6px">'+esc(GIG_OATH[1])+'</p><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  document.getElementById('lo').onclick=logout;
+  if(!ok)return;
+  var t1=document.getElementById('gT'),t2=document.getElementById('gE');
+  t1.onclick=function(){t1.className='on';t2.className='';gigTasks()};t2.onclick=function(){t2.className='on';t1.className='';gigEarn()};
+  gigTasks()})}
+function gigTaskCard(t,mine){GTASK[t.taskId]=t;
+  return '<div class="case"><div class="t"><span>'+esc(t.area||t.district)+'</span><b style="color:var(--ok)">'+rupee(t.pay)+'</b></div>'+
+  '<p class="mut">'+esc(typeTxt(t.caseType))+(t.policeStation?' • PS '+esc(t.policeStation):'')+(t.km?' • '+esc(t.km)+' km':'')+'</p>'+
+  (mine?'<p>'+esc(P(['Family','परिवार']))+': <b>'+esc(t.clientName||'')+'</b>'+(t.clientPhone?' — <a href="tel:'+esc(t.clientPhone)+'">'+esc(t.clientPhone)+'</a>':'')+'</p>'+
+    (t.status==='Done'?'<span class="tag g">✓ '+esc(P(['Visit done','विज़िट पूरी']))+'</span>':t.status==='Held'?'<span class="tag">'+esc(P(['On hold','रुकी हुई']))+': '+esc(t.holdReason||'')+'</span>':
+     '<a class="btn pri" href="#gig-visit/'+encodeURIComponent(t.taskId)+'">'+B(['Complete the visit','विज़िट पूरी करें'])+'</a>'):
+    '<div class="row"><button class="btn pri gAcc" type="button" data-t="'+esc(t.taskId)+'">'+B(['Accept','स्वीकार करें'])+'</button></div>')+'</div>'}
+function gigTasks(){var el=document.getElementById('gb');el.textContent=P(k('wait'));
+  call({action:'gigTasks',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
+    el.innerHTML='<div class="card"><h2>'+B(['My visits','मेरे काम'])+'</h2>'+((r.mine||[]).length?r.mine.map(function(t){return gigTaskCard(t,true)}).join(''):'<p class="mut">'+esc(P(['No visit taken yet.','अभी कोई काम नहीं लिया।']))+'</p>')+'</div>'+
+    '<div class="card"><h2>'+B(['Visits near you','आपके पास के काम'])+'</h2><p class="mut" style="margin-top:0">'+esc(P(['Take the ones you want, leave the rest.','जो चाहें लें, जो न चाहें छोड़ दें।']))+'</p>'+((r.open||[]).length?r.open.map(function(t){return gigTaskCard(t,false)}).join(''):'<p class="mut">'+esc(P(['No new visit right now.','अभी कोई नया काम नहीं है।']))+'</p>')+'</div>';
+    [].forEach.call(el.querySelectorAll('.gAcc'),function(b){b.onclick=function(){busy(b,true);call({action:'gigAccept',token:S.token,taskId:b.getAttribute('data-t')}).then(function(x){busy(b,false);if(!x.ok)return alertErr(b,errMsg(x.error));gigTasks()}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})
+  }).catch(function(){el.textContent=P(ERR.net)})}
+function gigEarn(){var el=document.getElementById('gb');el.textContent=P(k('wait'));
+  call({action:'gigEarnings',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
+    el.innerHTML='<div class="card" style="background:#1F3A5F;color:#fff"><div style="opacity:.8;font-size:13px">'+esc(P(['This week','इस हफ़्ते']))+'</div><div style="font-size:34px;font-weight:700">'+rupee(r.week)+'</div><div style="opacity:.8;font-size:13px">'+esc(r.weekVisits||0)+' '+esc(P(['visits • paid by UPI on Monday','विज़िट • सोमवार को UPI में']))+'</div></div>'+
+    '<div class="card"><h2>'+B(['Visit history','विज़िट का हिसाब'])+'</h2>'+((r.rows||[]).length?r.rows.map(function(x){return '<div class="case"><div class="t"><span>'+esc(x.area||'')+'</span><b style="color:'+(x.status==='Held'?'var(--p)':'var(--ok)')+'">'+rupee(x.status==='Held'?0:x.pay)+'</b></div><p class="mut">'+fmtDate(x.date)+(x.status==='Held'?' • '+esc(P(['On hold','रुकी']))+': '+esc(x.holdReason||''):x.paid?' • '+esc(P(['Paid','भुगतान हो गया'])):'')+'</p></div>'}).join(''):'<p class="mut">'+esc(P(['No visit yet.','अभी कोई विज़िट नहीं।']))+'</p>')+
+    '<p class="mut" style="font-size:12.5px">'+B(['You are paid when the visit is complete — not on whether the family hires an advocate. Blurry or missing documents keep a visit on hold.','पैसा विज़िट पूरी होने पर मिलता है — इस पर नहीं कि परिवार ने वकील किया या नहीं। काग़ज़ धुंधले या अधूरे हों तो विज़िट रुकी रहती है।'])+'</p></div>'
+  }).catch(function(){el.textContent=P(ERR.net)})}
+function gigVisit(id){setNav('cases');needAuth(function(){
+  if(S.user.role!=='gig')return go(homeOf(S.user.role));
+  var t=GTASK[id]||{taskId:id},V={lat:null,lng:null,selfie:null,docs:[]};
+  page('<div class="card">'+backBtn('#gig')+'<h2>'+B(['Complete the visit','विज़िट पूरी करें'])+'</h2><p class="mut">'+esc(t.area||'')+(t.clientName?' • '+esc(t.clientName):'')+'</p>'+
+  '<div class="steps">'+
+  '<div><i>1</i><span>'+B(['Selfie at the family\'s home (location is added)','परिवार के घर पर सेल्फ़ी (लोकेशन अपने आप जुड़ेगी)'])+'<input id="gs" type="file" accept="image/*" capture="user" style="margin-top:6px"><small id="gloc" class="mut"></small></span></div>'+
+  '<div><i>2</i><span>'+B(['Photos of documents (FIR, order, chargesheet…), up to 5','काग़ज़ों की फ़ोटो (FIR, आदेश, चार्जशीट…), अधिकतम 5'])+'<input id="gd" type="file" accept="image/*,application/pdf" capture="environment" multiple style="margin-top:6px"><div id="gdl"></div></span></div>'+
+  '<div><i>3</i><span>'+B(['Code from the family\'s phone','परिवार के फ़ोन पर आया कोड'])+'<input id="gc" inputmode="numeric" maxlength="6" placeholder="••••" style="margin-top:6px"></span></div>'+
+  '<div><i>4</i><span>'+B(['Short note (optional)','छोटा नोट (वैकल्पिक)'])+'<textarea id="gn" rows="2" style="margin-top:6px"></textarea></span></div></div>'+
+  '<p class="mut" style="font-size:12.5px">'+B(['Take photos only from this app. Nothing stays in your phone gallery.','फ़ोटो सिर्फ़ इसी ऐप से लें। आपके फ़ोन की गैलरी में कुछ नहीं बचेगा।'])+'</p>'+
+  '<div class="err" id="err" hidden></div><button class="btn pri" id="gsb" type="button" style="background:var(--ok)">'+B(['Submit visit','विज़िट जमा करें'])+'</button></div>');
+  var loc=document.getElementById('gloc');
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){V.lat=p.coords.latitude;V.lng=p.coords.longitude;loc.textContent='📍 '+P(['Location added','लोकेशन जुड़ गई'])},function(){loc.textContent='⚠️ '+P(['Please allow location','कृपया लोकेशन की अनुमति दें'])},{enableHighAccuracy:true,timeout:15000});
+  document.getElementById('gs').onchange=function(e){var f=e.target.files[0];if(f)prep(f).then(function(x){V.selfie=x}).catch(function(){showErr(P(ERR.big))})};
+  document.getElementById('gd').onchange=function(e){[].slice.call(e.target.files).slice(0,5-V.docs.length).forEach(function(f){prep(f).then(function(x){V.docs.push(x);document.getElementById('gdl').innerHTML=V.docs.map(function(d){return '<div class="fchip"><span>📄 '+esc(d.name)+'</span></div>'}).join('')}).catch(function(){showErr(P(ERR.big))})});e.target.value=''};
+  document.getElementById('gsb').onclick=function(){var b=this;
+    if(!V.selfie)return showErr(P(['Please take the selfie','सेल्फ़ी लें']));
+    if(V.lat==null)return showErr(P(['Please allow location','कृपया लोकेशन की अनुमति दें']));
+    if(!V.docs.length)return showErr(P(['Please add at least one document photo','कम से कम एक काग़ज़ की फ़ोटो लगाएँ']));
+    if(!/^\d{4,6}$/.test(val('gc')))return showErr(P(['Please enter the family\'s code','परिवार का कोड डालें']));
+    busy(b,true);
+    call({action:'gigVisit',token:S.token,taskId:id,selfie:V.selfie,lat:V.lat,lng:V.lng,docs:V.docs,code:val('gc'),note:val('gn')}).then(function(r){busy(b,false);if(!r.ok)return showErr(errMsg(r.error));
+      page('<div class="card"><div class="okbox">'+B(['Visit submitted ✓ The amount will be added to this week\'s payment after the team checks it.','विज़िट जमा हो गई ✓ टीम जाँच के बाद रक़म इस हफ़्ते के भुगतान में जोड़ देगी।'])+'</div><a class="btn pri" href="#gig">'+B(['Back to visits','काम पर वापस'])+'</a></div>')}).catch(function(){busy(b,false);showErr(P(ERR.net))})};
+})}
+
 // ---- Team panel (admins only): leads by district, assign volunteer/advocate, register a matter for a family ----
 var TD=null,TF='';
 function waLink(ph,msg){return 'https://wa.me/91'+String(ph).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(msg)}
 function team(){setNav('cases');needAuth(function(){
   if(!S.user.admin)return go(homeOf(S.user.role));
   page('<div class="card">'+backBtn('#cases')+'<h2>🛡️ Team panel <span class="hi">टीम पैनल</span></h2>'+
-  '<div class="tabs"><button type="button" class="on" id="tD">'+esc(P(['Dashboard','डैशबोर्ड']))+'</button><button type="button" id="tL">'+esc(P(['Leads','लीड']))+'</button><button type="button" id="tR">'+esc(P(['Register','दर्ज करें']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
-  var tabs={tD:teamDash,tL:function(){teamLeads(true)},tR:teamReg};
+  '<div class="tabs"><button type="button" class="on" id="tD">'+esc(P(['Dashboard','डैशबोर्ड']))+'</button><button type="button" id="tL">'+esc(P(['Leads','लीड']))+'</button><button type="button" id="tR">'+esc(P(['Register','दर्ज करें']))+'</button><button type="button" id="tG">🛵 '+esc(P(['Gig','गिग']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
+  var tabs={tD:teamDash,tL:function(){teamLeads(true)},tR:teamReg,tG:teamGig};
   Object.keys(tabs).forEach(function(id){document.getElementById(id).onclick=function(){Object.keys(tabs).forEach(function(x){document.getElementById(x).className=x===id?'on':''});tabs[id]()}});
   teamDash()})}
+function teamGig(){var el=document.getElementById('tb');el.textContent=P(k('wait'));
+  call({action:'adminGig',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
+    var pend=r.pending||[],pay=r.payouts||[],held=r.held||[];
+    el.innerHTML='<div class="card"><h2>'+B(['New Gig Saathi to approve','मंज़ूरी के लिए नए गिग साथी'])+'</h2>'+(pend.length?pend.map(function(g){return '<div class="case"><div class="t"><span>'+esc(g.name)+'</span><span class="tag">'+esc(g.district)+'</span></div><p class="mut">'+esc(g.phone)+' • UPI '+esc(g.upi||'')+(g.aadhaarUrl?' • <a target="_blank" rel="noopener" href="'+esc(g.aadhaarUrl)+'">Aadhaar</a>':'')+(g.photoUrl?' • <a target="_blank" rel="noopener" href="'+esc(g.photoUrl)+'">Photo</a>':'')+'</p><div class="row"><button class="btn pri gAp" data-id="'+esc(g.id)+'" data-ok="1" type="button">'+B(['Approve','मंज़ूर करें'])+'</button><button class="btn ghost gAp" data-id="'+esc(g.id)+'" data-ok="0" type="button">'+B(['Reject','मना करें'])+'</button></div></div>'}).join(''):'<p class="mut">'+esc(P(['None pending.','कोई बाक़ी नहीं।']))+'</p>')+'</div>'+
+    '<div class="card"><h2>'+B(['Send a matter for a home visit','मामले को घर-विज़िट के लिए भेजें'])+'</h2><div class="row"><div><label>'+B(['Case number','केस नंबर'])+'</label><input id="gtc" placeholder="RF-…"></div><div><label>'+B(['Area / mohalla','इलाक़ा / मोहल्ला'])+'</label><input id="gta"></div></div>'+
+    '<div class="row"><div><label>'+B(['Distance (km, approx.)','दूरी (km, लगभग)'])+'</label><input id="gtk" inputmode="decimal"></div><div><label>'+B(['Pay','भुगतान'])+'</label><select id="gtp"><option value="30">₹30 (0–3 km)</option><option value="40">₹40 (3–7 km)</option><option value="50">₹50 (7–12 km)</option><option value="60">₹60 (12+ km)</option></select></div></div>'+
+    '<div class="err" id="err" hidden></div><button class="btn pri" id="gtb" type="button">'+B(['Send to Gig Saathi of that district','उस ज़िले के गिग साथियों को भेजें'])+'</button></div>'+
+    '<div class="card"><h2>'+B(['Visits on hold','रुकी हुई विज़िट'])+'</h2>'+(held.length?held.map(function(v){return '<div class="case"><div class="t"><span>'+esc(v.gigName)+' • '+esc(v.caseId)+'</span><span class="tag">'+esc(v.holdReason||'')+'</span></div></div>'}).join(''):'<p class="mut">'+esc(P(['None.','कोई नहीं।']))+'</p>')+'</div>'+
+    '<div class="card"><h2>'+B(['Monday payment (UPI)','सोमवार का भुगतान (UPI)'])+'</h2>'+(pay.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th align="left">'+esc(P(['Name','नाम']))+'</th><th align="left">UPI</th><th>'+esc(P(['Visits','विज़िट']))+'</th><th align="right">'+esc(P(['Amount','रक़म']))+'</th></tr>'+pay.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.upi)+'</td><td align="center">'+esc(x.visits)+'</td><td align="right"><b>'+rupee(x.amount)+'</b></td></tr>'}).join('')+'</table></div><button class="btn ghost" id="gpd" type="button">'+B(['Mark all as paid','सबको भुगतान हुआ मार्क करें'])+'</button>':'<p class="mut">'+esc(P(['Nothing due.','कुछ बाक़ी नहीं।']))+'</p>')+'</div>';
+    [].forEach.call(el.querySelectorAll('.gAp'),function(b){b.onclick=function(){busy(b,true);call({action:'adminGigApprove',token:S.token,id:b.getAttribute('data-id'),ok:b.getAttribute('data-ok')==='1'}).then(function(x){busy(b,false);if(!x.ok)return alertErr(b,errMsg(x.error));teamGig()}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}});
+    document.getElementById('gtb').onclick=function(){var b=this,c=val('gtc');if(!c||!val('gta'))return showErr(P(ERR.req));busy(b,true);
+      call({action:'adminGigTask',token:S.token,caseId:c,area:val('gta'),km:val('gtk'),pay:Number(val('gtp'))}).then(function(x){busy(b,false);if(!x.ok)return showErr(errMsg(x.error));teamGig()}).catch(function(){busy(b,false);showErr(P(ERR.net))})};
+    var pd=document.getElementById('gpd');if(pd)pd.onclick=function(){if(!confirm('सबको भुगतान हो गया? / Mark all as paid?'))return;busy(pd,true);call({action:'adminGigPaid',token:S.token}).then(function(x){busy(pd,false);if(!x.ok)return alertErr(pd,errMsg(x.error));teamGig()}).catch(function(){busy(pd,false);alertErr(pd,P(ERR.net))})};
+  }).catch(function(){el.textContent=P(ERR.net)})}
 function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wait'));
   call({action:'adminStats',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
     var t=r.totals,box=function(n,a,sub){return '<div><b>'+n+'</b><span>'+B(a)+(sub?'<small class="mut" style="display:block">'+esc(sub)+'</small>':'')+'</span></div>'};
@@ -612,7 +697,7 @@ function prep(file){return new Promise(function(res,rej){
   img.onerror=function(){rej(new Error('big'))};img.src=u})}
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
-  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
+  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-gig')return regForm('gig');if(h==='#gig'){S.user=null;return gigHome()}if(h.indexOf('#gig-visit/')===0)return gigVisit(decodeURIComponent(h.slice(11)));if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();
   home()}
 window.addEventListener('hashchange',route);
