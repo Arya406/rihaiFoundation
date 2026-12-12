@@ -580,7 +580,16 @@ function gigTaskCard(t,mine){GTASK[t.taskId]=t;
       '<p class="mut" style="font-size:12.5px;margin:8px 0 4px">🛡️ '+esc(P(SAFE[0]))+'</p><button class="btn gSos" type="button" data-t="'+esc(t.taskId)+'" style="background:#C62828;color:#fff">🆘 '+B(['SOS — I need help','SOS — मुझे मदद चाहिए'])+'</button>')):
     '<div class="row"><button class="btn pri gAcc" type="button" data-t="'+esc(t.taskId)+'">'+B(['Accept','स्वीकार करें'])+'</button></div>')+'</div>'}
 var GPOS=null;
-function gigTasks(){var el=document.getElementById('gb');el.textContent=P(k('wait'));
+// Every time the app is opened, the Saathi must turn on location before seeing visits; distance is measured from this live location to the family's fixed location.
+function locGate(next){var old=document.getElementById('locPop');if(old)old.remove();
+  var d=document.createElement('div');d.id='locPop';d.style.cssText='position:fixed;inset:0;background:rgba(20,10,5,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px';
+  d.innerHTML='<div class="card" style="max-width:380px;width:100%;text-align:center;margin:0"><div style="font-size:44px">📍</div><h2 style="margin:6px 0">'+B(['Turn on your location','अपनी लोकेशन चालू करें'])+'</h2>'+
+    '<p class="mut">'+esc(P(['To show families near you, we need your location right now. It is used only to measure your distance from the family\'s home.','आपके पास के परिवार दिखाने के लिए अभी की लोकेशन चाहिए। इसका इस्तेमाल सिर्फ़ परिवार के घर से आपकी दूरी नापने में होता है।']))+'</p>'+
+    '<button class="btn pri" type="button" id="locOn">📍 '+B(['Turn on location','लोकेशन चालू करें'])+'</button><div class="err" id="locErr" style="display:none;text-align:left"></div></div>';
+  document.body.appendChild(d);
+  document.getElementById('locOn').onclick=function(){var b=this;busy(b,true);
+    geoNow().then(function(p){GPOS=p;d.remove();next()},function(){busy(b,false);var e=document.getElementById('locErr');e.style.display='block';e.textContent=P(ERR.loc)})}}
+function gigTasks(){if(!GPOS)return locGate(gigTasks);var el=document.getElementById('gb');el.textContent=P(k('wait'));
   geoNow().then(function(p){GPOS=p},function(){}).then(function(){return call({action:'gigTasks',token:S.token,lat:GPOS?GPOS.lat:'',lng:GPOS?GPOS.lng:''})}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
     el.innerHTML=(r.me?idCard(r.me):'')+(r.hours===false?'<div class="okbox" style="margin-bottom:10px">🕘 '+esc(P(ERR.hours))+'</div>':'')+'<div class="card"><h2>'+B(['My visits','मेरे काम'])+'</h2>'+((r.mine||[]).length?r.mine.map(function(t){return gigTaskCard(t,true)}).join(''):'<p class="mut">'+esc(P(['No visit taken yet.','अभी कोई काम नहीं लिया।']))+'</p>')+'</div>'+
     '<div class="card"><h2>'+B(['Families near you (within 4 km)','आपके पास के परिवार (4 km के अंदर)'])+'</h2><p class="mut" style="margin-top:0">'+esc(P(['Take the ones you want, leave the rest. Whoever takes it first gets it.','जो चाहें लें, जो न चाहें छोड़ दें। जो पहले लेगा, काम उसी का।']))+'</p>'+(r.needLoc?'<div class="err">📍 '+esc(P(ERR.loc))+'</div>':'')+((r.open||[]).length?r.open.map(function(t){return gigTaskCard(t,false)}).join(''):'<p class="mut">'+esc(P(['No new visit right now.','अभी कोई नया काम नहीं है।']))+'</p>')+'</div>';
