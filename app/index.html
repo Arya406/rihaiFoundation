@@ -551,7 +551,7 @@ function gigHome(){setNav('cases');needAuth(function(){
   '</div>'+(ok?'<div id="gb">'+esc(P(k('wait')))+'</div>':'')+
   '<div class="okbox" style="margin:4px 0 10px">💛 '+B(GIG_MOT)+'</div><p class="mut" style="font-size:12.5px;margin:4px 6px">'+esc(GIG_OATH[1])+'</p><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;
-  if(!ok)return;
+  if(!ok){if(!GPOS)locGate(function(){});return}
   var t1=document.getElementById('gT'),t2=document.getElementById('gE');
   t1.onclick=function(){t1.className='on';t2.className='';gigTasks()};t2.onclick=function(){t2.className='on';t1.className='';gigEarn()};
   gigTasks()})}
