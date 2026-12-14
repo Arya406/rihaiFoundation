@@ -370,7 +370,8 @@ function start(){
   var cm=null;try{cm=JSON.parse(localStorage.getItem('jholo_me')||'null')}catch(e){}
   if(!location.hash||location.hash==='#'){var lh=null;try{lh=localStorage.getItem('jholo_last')}catch(e){}if(cm&&lh&&/^#(chat\/|g\/|chats|updates|communities|calls)/.test(lh))history.replaceState(null,'',location.pathname+location.search+lh)}
   if(cm&&cm.id){ME=cm;PEOPLE[ME.id]=ME;applyKids();route()}
-  sb.auth.getSession().then(function(r){var s=r.data.session;if(!s){if(ME){ME=null;try{localStorage.removeItem('jholo_me')}catch(e){}}route();return}var had=!!ME;loadMe(s.user.id).then(function(){if(!had||needTerms())route()})});
+  try{sb.auth.onAuthStateChange(function(ev,ss){SB_TOKEN=ss&&ss.access_token||null})}catch(e){}
+  sb.auth.getSession().then(function(r){var s=r.data.session;SB_TOKEN=s&&s.access_token||null;if(!s){if(ME){ME=null;try{localStorage.removeItem('jholo_me')}catch(e){}}route();return}var had=!!ME;loadMe(s.user.id).then(function(){if(!had||needTerms())route()})});
 }
 function loadMe(uid){return sb.from('profiles').select('*').eq('id',uid).maybeSingle().then(function(r){if(r.error&&ME)return ME;ME=r.data;try{ME?localStorage.setItem('jholo_me',JSON.stringify(ME)):localStorage.removeItem('jholo_me')}catch(e){}if(ME)sb.from('blocks').select('blocked').eq('blocker',ME.id).then(function(b){BLOCKED={};(b.data||[]).forEach(function(x){BLOCKED[x.blocked]=1})});if(ME){PEOPLE[ME.id]=ME;applyKids();listenLive()}return ME})}
 function needMe(){if(!ME){go('#login');return false}return true}
@@ -1209,7 +1210,13 @@ function drawCall(){var c=CALL,r=RING,ov=$('callov');
   if($('cspk'))$('cspk').onclick=function(){c.spk=!c.spk;applySpeaker();drawCall();say(c.spk?'🔊 Speaker चालू':'Speaker बंद')};if($('cadd'))$('cadd').onclick=addPersonSheet;
   $('cend').onclick=function(){hangup()};tickTimer()}
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator){var hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(r){try{r.update()}catch(e){}}).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadCtl){hadCtl=true;return}if(window.CALL||window.__reloaded)return;window.__reloaded=1;location.reload()})}
+/* a call in progress: warn before refresh, and log it if the page closes */
+var SB_TOKEN=null;
+window.addEventListener('beforeunload',function(e){if(CALL){e.preventDefault();e.returnValue='कॉल चल रही है';return 'कॉल चल रही है'}});
+window.addEventListener('pagehide',function(){var c=CALL;if(!c||!c.caller||!c.to||c.logged||!SB_TOKEN||!ME)return;c.logged=1;
+  try{fetch(SB_URL+'/rest/v1/messages',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_TOKEN,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)})})}catch(e){}});
 start();
 </script>
 </body>
