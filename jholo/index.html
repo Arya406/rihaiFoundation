@@ -194,6 +194,7 @@ function route(){var h=location.hash||'#home';
   if(h==='#privacy')return privacy();
   if(h==='#install')return installPage();
   if(!ME){if(h==='#signup')return signup();return login()}
+  if(needNotifGate())return notifGate();
   if(h.indexOf('#chat/')===0)return chat(h.slice(6));
   if(h==='#chats')return chats();
   if(h==='#people')return people();
@@ -594,6 +595,18 @@ function sysNotify(m){try{if(!('Notification' in window)||Notification.permissio
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(r){r.showNotification(title,opt)});else new Notification(title,opt)}catch(e){}}
 function sysNotifyRing(r){try{if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;var p=PEOPLE[r.from]||{name:'Jholo'};var opt={body:'Incoming '+(r.video?'video':'voice')+' call',icon:'icon-192.png',tag:'ring-'+r.from,requireInteraction:true,vibrate:[400,200,400,200,400],data:{url:appBase()}};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(x){x.showNotification(p.name,opt)});else new Notification(p.name,opt)}catch(e){}}
 function badge(){try{var n=Object.keys(UNREAD).reduce(function(a,k){return a+UNREAD[k]},0);document.title=(n?'('+n+') ':'')+'Jholo';if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+
+
+/* ---------- notifications: compulsory step after login ---------- */
+function needNotifGate(){if(!('Notification' in window))return false;if(Notification.permission==='granted')return false;
+  if(Notification.permission==='denied'){try{return !sessionStorage.getItem('jholo_nskip')}catch(e){return true}}return true}
+function notifGate(){var denied=Notification.permission==='denied';
+  page('Notifications','<div class="hero" style="padding-top:30px"><div style="width:110px;height:110px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff">'+lu('bell',56,'#fff',2.2)+'</div><h2 style="font-size:28px">Notifications ज़रूरी हैं</h2><p class="mut">ताकि नया Message और Call आते ही आपके फ़ोन पर पता चले।</p></div>'+
+   (denied?'<div class="card"><b>Notifications बंद हैं। ऐसे चालू करें:</b><div style="line-height:1.9;margin-top:6px">1. ऊपर address bar में 🔒 या ⓘ पर दबाएँ<br>2. <b>Notifications</b> → <b>Allow</b> चुनें<br>3. नीचे "चालू कर दिया" दबाएँ</div><button class="btn" id="nre">चालू कर दिया ✓</button><button class="btn ghost" id="nsk" style="font-size:14px">बाद में (Message पता नहीं चलेंगे)</button></div>'
+   :'<div class="card"><button class="btn" id="nok" style="font-size:19px">Notifications चालू करें</button><p class="mut" style="text-align:center">अगले box में <b>Allow</b> दबाएँ</p></div>'),{nonav:true});
+  if($('nok'))$('nok').onclick=function(){Notification.requestPermission().then(function(r){if(r==='granted'){enablePush();go('#home');route()}else notifGate()})};
+  if($('nre'))$('nre').onclick=function(){if(Notification.permission==='granted'){enablePush();route()}else alert('अभी भी बंद है। ऊपर बताए तरीके से Allow करें।')};
+  if($('nsk'))$('nsk').onclick=function(){try{sessionStorage.setItem('jholo_nskip','1')}catch(e){}route()}}
 
 /* ---------- me ---------- */
 function me(){
