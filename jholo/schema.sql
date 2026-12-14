@@ -88,6 +88,8 @@ alter publication supabase_realtime add table public.messages;
 insert into storage.buckets (id, name, public) values ('media', 'media', true) on conflict (id) do nothing;
 create policy "upload own media" on storage.objects for insert to authenticated
   with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "list own media" on storage.objects for select to authenticated
+  using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "delete own media" on storage.objects for delete to authenticated
   using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
 
@@ -98,3 +100,7 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.delete_me() from public;
 grant execute on function public.delete_me() to authenticated;
+
+-- Data API access for signed-in users (row level security above still decides which rows).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.messages, public.posts, public.likes, public.comments, public.stories to authenticated;
