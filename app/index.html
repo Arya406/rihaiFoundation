@@ -133,6 +133,7 @@ textarea{min-height:130px;resize:vertical}
 .lift2{margin-top:-58px;position:relative}
 @media (min-width:700px){.hero{padding:46px 20px 80px;text-align:center}.hero h1{font-size:34px}}
 </style>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
 <body>
 <div class="top">
@@ -306,7 +307,7 @@ function regForm(role){setNav('');
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -320,7 +321,7 @@ function login(){setNav('cases');
   '<button class="btn ghost" onclick="location.hash=\'#forgot\'">'+esc(P(k('forgot')))+'</button><button class="btn ghost" onclick="location.hash=\'#home\'">'+esc(P(k('noAcc')))+'</button></div>');
   rt.wire();
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var btn=document.getElementById('sb');busy(btn,true);
-    call({action:'login',role:role,phone:val('phone'),pin:val('pin')}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(homeOf(r.user.role))}).catch(function(){busy(btn,false);showErr(P(ERR.net))})};
+    call({action:'login',role:role,phone:val('phone'),pin:val('pin')}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);go(homeOf(r.user.role))}).catch(function(){busy(btn,false);showErr(P(ERR.net))})};
 }
 function forgot(){setNav('cases');var role='Family',rt=roleTabs(function(r){role=ROLES.filter(function(x){return x[0]===r})[0][1]});
   page('<div class="card">'+backBtn('#login')+'<h2>'+B(k('fT'))+'</h2><p>'+B(k('fP'))+'</p><label>'+B(k('phone'))+'</label><input id="phone" type="tel" inputmode="numeric" maxlength="13">'+
@@ -330,9 +331,15 @@ function forgot(){setNav('cases');var role='Family',rt=roleTabs(function(r){role
   document.getElementById('sb').onclick=function(){var ph=val('phone').replace(/\D/g,'').slice(-10);if(!/^[6-9]\d{9}$/.test(ph))return showErr(P(ERR.bad_phone));
     window.open('https://wa.me/917906996070?text='+encodeURIComponent('RESET PIN — '+ph+' ('+role+')'),'_blank')}}
 function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
-function logout(){S.token=null;S.user=null;store.set('rf_token',null);go('#home')}
-function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
-  call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}S.user=r.user;next()}).catch(function(){page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
+function logout(){S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);go('#home')}
+/* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
+function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
+  var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
+  var same=function(a,b){return a&&b&&a.role===b.role&&!!a.admin===!!b.admin&&a.approved===b.approved&&!!a.verified===!!b.verified&&a.name===b.name};
+  if(cached){S.user=cached;next()}else page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
+  call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}
+    var old=S.user;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));
+    if(!cached)next();else if(!same(old,r.user))route()}).catch(function(){if(!cached)page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
 function typeTxt(t){if(!t)return P(['Not given','नहीं बताया']);var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
