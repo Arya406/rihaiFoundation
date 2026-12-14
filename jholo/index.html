@@ -175,10 +175,10 @@ var LUI={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v
  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
  chevron:'<path d="m9 18 6-6-6-6"/>'};
 function lu(n,s,c,w){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LUI[n]+'</svg>'}
-function navHtml(){var h=location.hash||'#home';var on=function(x){return h.indexOf(x)===0?' class="on"':''};
+function navHtml(){var h=location.hash||'#chats';var on=function(x){return h.indexOf(x)===0?' class="on"':''};
   var b=function(h2,icn,lbl){return '<button'+on(h2)+' onclick="go(\''+h2+'\')"><b>'+lu(icn,isKids()?30:24,null,h.indexOf(h2)===0?2.4:1.8)+'</b>'+lbl+'</button>'};
-  if(isKids())return '<div class="nav">'+b('#chats','chat','Chats')+b('#me','user','Profile')+'</div>';
-  return '<div class="nav">'+b('#home','home','Home')+b('#chats','chat','Chats')+'<button class="plus" onclick="go(\'#new\')"><b>'+lu('plus',26,'#fff',2.6)+'</b>Post</button>'+b('#people','search','Search')+b('#me','user','Profile')+'</div>'}
+  if(isKids())return '';
+  return '<div class="nav">'+b('#chats','chat','Chats')+b('#home','home','Feed')+'<button class="plus" onclick="go(\'#new\')"><b>'+lu('plus',26,'#fff',2.6)+'</b>Post</button>'+b('#people','search','Search')+'</div>'}
 function go(h){if(location.hash===h)route();else location.hash=h}
 
 /* ---------- start ---------- */
@@ -191,7 +191,7 @@ function start(){
 function loadMe(uid){return sb.from('profiles').select('*').eq('id',uid).maybeSingle().then(function(r){ME=r.data;if(ME){PEOPLE[ME.id]=ME;applyKids();listenLive()}return ME})}
 function needMe(){if(!ME){go('#login');return false}return true}
 window.addEventListener('hashchange',route);
-function route(){var h=location.hash||'#home';
+function route(){var h=location.hash||'#chats';
   if(chatSub){sb.removeChannel(chatSub);chatSub=null}CUR=null;document.body.style.background='';var ep=document.querySelector('[data-x]');if(ep)ep.closest('div[style]').parentNode&&ep.closest('div[style]').parentNode.remove();
   if(h==='#privacy')return privacy();
   if(h==='#install')return installPage();
@@ -205,15 +205,15 @@ function route(){var h=location.hash||'#home';
   if(h==='#points')return points();
   if(h==='#wall')return wallPage();
   if(h==='#settings')return settingsPage();
-  if(isKids())return chats();
-  return home()}
+  if(h==='#home'&&!isKids())return home();
+  return chats()}
 
 /* ---------- login / signup ---------- */
 function login(){
   page('Jholo','<div class="hero">'+LOGO.replace('width="44" height="44"','width="96" height="96"')+'<h2>Jholo</h2><p class="mut">बात भी, बचत भी</p>'+(isStandalone()?'':'<button class="btn ghost" style="max-width:260px;margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:8px" onclick="go(\'#install\')">'+lu('download',20)+' App Download</button>')+'</div><div class="card"><label>Mobile Number</label><input id="ph" name="tel" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="13"><label>PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4"><button class="btn" id="go">Login</button><button class="btn ghost" onclick="go(\'#signup\')">New Account</button></div><div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF4C2,#FFE0EC);border:0"><span style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));flex:none">'+ic('gift',24,'#fff')+'</span><div><b style="font-size:17px">Refer &amp; Earn 🎁</b><div class="mut" style="font-size:13px;color:#5a4a50">3 दोस्त जोड़ें, Recharge benefit पाएँ</div></div></div>',{nonav:true});
   $('go').onclick=function(){var b=this,ph=cleanPhone($('ph').value),pin=$('pin').value.trim();
     if(ph.length!==10)return showErr(b,'10 अंकों का मोबाइल नंबर लिखें।');if(!/^\d{4}$/.test(pin))return showErr(b,'4 अंकों का PIN लिखें।');
-    busy(b,true);sb.auth.signInWithPassword({email:emailOf(ph),password:passOf(ph,pin)}).then(function(r){if(r.error)throw r.error;return loadMe(r.data.user.id)}).then(function(){busy(b,false);go('#home')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
+    busy(b,true);sb.auth.signInWithPassword({email:emailOf(ph),password:passOf(ph,pin)}).then(function(r){if(r.error)throw r.error;return loadMe(r.data.user.id)}).then(function(){busy(b,false);go('#chats')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
 function signup(){
   page('New Account','<div class="card"><label>आपका नाम</label><input id="nm" maxlength="40"><label>Mobile Number</label><input id="ph" name="tel" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="13"><label>ज़िला</label><input id="ds" maxlength="40" placeholder="जैसे मथुरा"><label>PIN बनाएँ</label><input id="pin" type="password" inputmode="numeric" maxlength="4"><label>PIN दोबारा</label><input id="pin2" type="password" inputmode="numeric" maxlength="4">'+
     '<label class="chk"><input type="checkbox" id="ok"><span>मैं सहमत हूँ कि Jholo मेरा नाम, नंबर और ज़िला ऐप चलाने के लिए रखे। मैं कभी भी अपना खाता और सारा डेटा मिटा सकता/सकती हूँ। <a href="#privacy">पूरी जानकारी</a></span></label>'+
@@ -225,7 +225,7 @@ function signup(){
     busy(b,true);sb.auth.signUp({email:emailOf(ph),password:passOf(ph,pin),options:{data:{name:nm}}}).then(function(r){if(r.error)throw r.error;if(!r.data.session)throw new Error('Email not confirmed');
       var rc=null;try{rc=localStorage.getItem('jholo_ref')}catch(e){}
       return (rc?sb.from('profiles').select('id').eq('ref_code',rc).maybeSingle():Promise.resolve({data:null})).then(function(q){return sb.from('profiles').insert({id:r.data.user.id,name:nm,phone:ph,district:ds,referred_by:q.data?q.data.id:null})}).then(function(x){if(x.error)throw x.error;return loadMe(r.data.user.id)})})
-    .then(function(){busy(b,false);go('#home')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
+    .then(function(){busy(b,false);go('#chats')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
 function privacy(){
   page('Privacy','<div class="card"><b>Jholo आपकी कौन-सी जानकारी रखता है?</b><p>सिर्फ़ नाम, मोबाइल नंबर, ज़िला, और जो फ़ोटो, पोस्ट, स्टोरी व मैसेज आप ख़ुद डालते हैं।</p><b>क्यों?</b><p>ताकि आप लोगों से बात कर सकें, पोस्ट और स्टोरी दिखा सकें, और आगे चलकर ऑफ़र दे सकें।</p><b>कौन देख सकता है?</b><p>आपके मैसेज सिर्फ़ आप और जिससे बात हो रही है। पोस्ट और स्टोरी Jholo के सब सदस्य देख सकते हैं। स्टोरी 24 घंटे बाद दिखना बंद हो जाती है।</p><b>आपका PIN</b><p>खुले रूप में सेव नहीं होता।</p><b>मिटाना</b><p>"मैं" पेज पर "खाता मिटाएँ" दबाते ही आपका खाता, पोस्ट, स्टोरी, फ़ोटो और भेजे मैसेज हमेशा के लिए मिट जाते हैं।</p><p class="mut">यह एक सैंपल (टेस्ट) ऐप है। कोई दिक्कत हो तो हमें बताएँ।</p></div>',{back:true,nonav:!ME})}
 
@@ -458,7 +458,8 @@ function chats(){
   Promise.all([loadPeople(),sb.from('messages').select('*').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).order('created_at',{ascending:false}).limit(800)]).then(function(x){var ms=x[1].data||[],last={},order=[],un={};
     ms.forEach(function(m){var o=m.sender===ME.id?m.receiver:m.sender;if(!last[o]){last[o]=m;order.push(o)}if(m.receiver===ME.id&&!m.read_at)un[o]=(un[o]||0)+1});UNREAD=un;badge();
     var el=$('cl');if(!el)return;
-    el.innerHTML=order.length?order.map(function(o){var p=PEOPLE[o]||{},m=last[o];return '<div class="person" onclick="go(\'#chat/'+o+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(m.sender===ME.id?(m.read_at?'<span style="color:#1e88e5">✓✓</span> ':'✓ '):'')+esc(preview(m))+'</span></div><div style="text-align:right"><div class="mut" style="font-size:12px">'+hhmm(m.created_at)+'</div>'+(un[o]?'<span style="display:inline-block;min-width:22px;padding:2px 6px;border-radius:11px;background:#25b45b;color:#fff;font-size:12px;font-weight:700;text-align:center">'+un[o]+'</span>':'')+'</div></div>'}).join(''):(isKids()?'<div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:8px">'+stk('panda',110)+'<b style="font-size:18px;color:#3b2b32">Chat</b></div>':'<div class="empty"><button class="btn" style="max-width:240px" onclick="go(\'#people\')">Chat</button></div>')})}
+    var others=Object.keys(PEOPLE).filter(function(id){return id!==ME.id&&order.indexOf(id)<0}).map(function(id){return PEOPLE[id]});
+    el.innerHTML=(order.length?order.map(function(o){var p=PEOPLE[o]||{},m=last[o];return '<div class="person" onclick="go(\'#chat/'+o+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(m.sender===ME.id?(m.read_at?'<span style="color:#1e88e5">✓✓</span> ':'✓ '):'')+esc(preview(m))+'</span></div><div style="text-align:right"><div class="mut" style="font-size:12px">'+hhmm(m.created_at)+'</div>'+(un[o]?'<span style="display:inline-block;min-width:22px;padding:2px 6px;border-radius:11px;background:#25b45b;color:#fff;font-size:12px;font-weight:700;text-align:center">'+un[o]+'</span>':'')+'</div></div>'}).join(''):(isKids()?'<div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:8px">'+stk('panda',110)+'<b style="font-size:18px;color:#3b2b32">Chat</b></div>':(others.length?'':'<div class="empty">Chat</div>')))+(!isKids()&&others.length?'<div class="mut" style="padding:12px 16px 4px;font-weight:700">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#FF2E7E">'+lu('chat',22)+'</span></div>'}).join(''):'')})}
 
 function msgHtml(m,byId){var mine=m.sender===ME.id,h='';
   if(m.reply_to){var q=byId[m.reply_to];h+='<div style="border-left:3px solid #FF5A4E;background:rgba(0,0,0,.05);border-radius:8px;padding:4px 8px;margin-bottom:4px;font-size:13px">'+(q?'<b>'+esc(q.sender===ME.id?'आप':(PEOPLE[q.sender]||{}).name||'')+'</b><br>'+esc(preview(q)).slice(0,80):'<i>मैसेज</i>')+'</div>'}
@@ -607,14 +608,14 @@ function notifGate(){var denied=Notification.permission==='denied';
   page('Notifications','<div class="hero" style="padding-top:30px"><div style="width:110px;height:110px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff">'+lu('bell',56,'#fff',2.2)+'</div><h2 style="font-size:28px">Notifications ज़रूरी हैं</h2><p class="mut">ताकि नया Message और Call आते ही आपके फ़ोन पर पता चले।</p></div>'+
    (denied?'<div class="card"><b>Notifications बंद हैं। ऐसे चालू करें:</b><div style="line-height:1.9;margin-top:6px">1. ऊपर address bar में 🔒 या ⓘ पर दबाएँ<br>2. <b>Notifications</b> → <b>Allow</b> चुनें<br>3. नीचे "चालू कर दिया" दबाएँ</div><button class="btn" id="nre">चालू कर दिया ✓</button><button class="btn ghost" id="nsk" style="font-size:14px">बाद में (Message पता नहीं चलेंगे)</button></div>'
    :'<div class="card"><button class="btn" id="nok" style="font-size:19px">Notifications चालू करें</button><p class="mut" style="text-align:center">अगले box में <b>Allow</b> दबाएँ</p></div>'),{nonav:true});
-  if($('nok'))$('nok').onclick=function(){Notification.requestPermission().then(function(r){if(r==='granted'){enablePush();go('#home');route()}else notifGate()})};
+  if($('nok'))$('nok').onclick=function(){Notification.requestPermission().then(function(r){if(r==='granted'){enablePush();go('#chats');route()}else notifGate()})};
   if($('nre'))$('nre').onclick=function(){if(Notification.permission==='granted'){enablePush();route()}else alert('अभी भी बंद है। ऊपर बताए तरीके से Allow करें।')};
   if($('nsk'))$('nsk').onclick=function(){try{sessionStorage.setItem('jholo_nskip','1')}catch(e){}route()}}
 
 
 /* ---------- swipe left/right between main tabs ---------- */
 (function(){var sx=0,sy=0,t0=0,ok=false;
-  function tabs(){return isKids()?['#chats','#me']:['#home','#chats','#people','#me']}
+  function tabs(){return isKids()?['#chats']:['#chats','#home','#people']}
   document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();
     ok=!!ME&&!document.querySelector('.overlay,.camx,.sv')&&!e.target.closest('input,textarea,video,audio,.stories,[contenteditable]')},{passive:true});
   document.addEventListener('touchend',function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
@@ -625,7 +626,13 @@ function notifGate(){var denied=Notification.permission==='denied';
 })();
 
 /* ---------- me ---------- */
-function hdrRight(){return '<button class="ic" onclick="shareRef()" aria-label="Refer" style="width:auto;padding:0 12px;border-radius:20px;gap:6px;display:flex;align-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));font-weight:700;font-size:14px">'+ic('gift',18,'#fff')+' Refer</button><button class="ic" onclick="go(\'#settings\')" aria-label="Settings" style="font-size:22px;font-weight:900;line-height:1">⋮</button>'}
+function hdrRight(){return '<button class="ic" onclick="dotMenu()" aria-label="Menu" style="font-size:24px;font-weight:900;line-height:1">⋮</button>'}
+function dotMenu(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:60';
+  var item=function(a,icn,t){return '<button data-a="'+a+'" style="display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:13px 16px;font-size:16px;text-align:left;cursor:pointer;color:#2b1f25">'+icn+t+'</button>'};
+  o.innerHTML='<div style="position:absolute;top:58px;right:12px;min-width:220px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;padding:6px 0">'+
+    item('me',lu('user',22),'Profile')+item('ref',ic('gift',22,'#FF2E7E'),'Refer &amp; Earn')+item('pts','<span style="font-size:20px">🪙</span>','Jholo Points')+item('set','<span style="font-size:20px">⚙️</span>','Settings')+'</div>';
+  o.onclick=function(e){var b=e.target.closest('[data-a]');o.remove();if(!b)return;var a=b.dataset.a;if(a==='me')go('#me');else if(a==='ref')shareRef();else if(a==='pts')go('#points');else go('#settings')};
+  document.body.appendChild(o)}
 function shareRef(){var code=ME&&ME.ref_code;var link=appBase()+(code?'?ref='+code:'');
   var msg='Jholo पर जुड़िए 🎉 — chat, video call, post, story सब एक app में।\n👇 Download करें और New Account बनाएँ:\n'+link+(code?'\nमेरा Refer code: '+code:'')+'\n🎁 Refer & Earn: 3 दोस्त जोड़ें, Recharge benefit पाएँ';
   if(navigator.share){navigator.share({title:'Jholo',text:msg}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(msg)}}
