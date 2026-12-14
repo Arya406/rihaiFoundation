@@ -335,7 +335,7 @@ function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next()
   call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}S.user=r.user;next()}).catch(function(){page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
-function typeTxt(t){var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
+function typeTxt(t){if(!t)return P(['Not given','नहीं बताया']);var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
 
 function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':u.role==='volunteer'?'Volunteer':'Family')+')';
   return '<div class="card" style="border:2px solid #F3C9A8"><div class="lbl">'+esc(P(k('vT')))+'</div><p style="margin:0 0 6px">'+B(k('vP'))+'</p>'+
@@ -592,7 +592,7 @@ function teamAdv(reload){var el=document.getElementById('tb');
     var html='<div class="card"><div class="stats"><div><b>'+d.advocates.length+'</b><span>'+B(['Advocates','अधिवक्ता'])+'</span></div><div><b>'+cs.filter(function(c){return c.advocateId&&c.status!=='Closed'}).length+'</b><span>'+B(['Matters with advocates','वकीलों के पास चल रहे मामले'])+'</span></div><div><b>'+free.length+'</b><span>'+B(['Waiting for an advocate','वकील मिलना बाकी'])+'</span></div></div>'+
       '<label>'+B(['Search by name or district','नाम या ज़िले से खोजें'])+'</label><input id="advq" value="'+esc(TAF)+'" placeholder="Noida / Prayagraj / ..."></div>';
     html+=list.map(function(a){var m=mine(a.id),act=m.filter(function(c){return c.status!=='Closed'}),done=m.length-act.length,ty={};
-      m.forEach(function(c){ty[c.caseType]=(ty[c.caseType]||0)+1});
+      m.forEach(function(c){var t=c.caseType||'Other';ty[t]=(ty[t]||0)+1});
       var e=exp(a),open=TAO===a.id,note=a.teamNote||a.note||'';
       var head='<div class="t" data-adv="'+esc(a.id)+'" style="cursor:pointer"><span>⚖️ '+esc(a.name)+'</span><span class="tag'+(act.length?'':' g')+'">'+esc(P(['Active','चल रहे']))+': '+act.length+'</span></div>'+
         '<p class="mut">'+esc(a.district)+(a.state?', '+esc(a.state):'')+(e!==null?' • '+esc(P([e+' yrs experience',e+' साल का अनुभव'])):'')+(a.enrollment?' • '+esc(a.enrollment):'')+' • <a href="tel:'+esc(a.phone)+'">'+esc(a.phone)+'</a></p>'+
