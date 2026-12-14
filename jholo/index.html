@@ -203,6 +203,7 @@ function route(){var h=location.hash||'#home';
   if(h==='#me')return me();
   if(h==='#points')return points();
   if(h==='#wall')return wallPage();
+  if(h==='#settings')return settingsPage();
   if(isKids())return chats();
   return home()}
 
@@ -240,7 +241,7 @@ function loadPeople(){return sb.from('profiles').select('*').order('name').then(
 
 /* ---------- home: stories + feed ---------- */
 function home(){
-  page('Jholo',(isStandalone()?'':'<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;cursor:pointer" onclick="go(\'#install\')">'+lu('download',26,'#fff',2.2)+'<div style="flex:1"><b>Jholo App Download</b><div style="font-size:13px;opacity:.9">Home screen पर, notification के साथ</div></div>'+lu('chevron',22,'#fff')+'</div>')+notifCard()+'<div class="card" onclick="go(\'#points\')" style="cursor:pointer;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF4C2,#FFE0EC);border:0"><span style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));flex:none">'+ic('gift',22,'#fff')+'</span><div style="flex:1"><b>Refer &amp; Earn</b><div class="mut" style="font-size:13px;color:#5a4a50">दोस्तों को invite करें, Points कमाएँ</div></div>'+lu('chevron',22)+'</div><div class="stories" id="st"></div><div id="feed"><div class="empty">Loading…</div></div>',{right:'<button class="ic" onclick="go(\'#points\')" aria-label="Jholo Points" style="color:#FF2E7E">'+ic('gift',22)+'</button>'});
+  page('Jholo',(isStandalone()?'':'<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;cursor:pointer" onclick="go(\'#install\')">'+lu('download',26,'#fff',2.2)+'<div style="flex:1"><b>Jholo App Download</b><div style="font-size:13px;opacity:.9">Home screen पर, notification के साथ</div></div>'+lu('chevron',22,'#fff')+'</div>')+notifCard()+'<div class="stories" id="st"></div><div id="feed"><div class="empty">Loading…</div></div>',{right:hdrRight()});
   loadPeople().then(function(){
     sb.from('stories').select('*').order('created_at',{ascending:true}).then(function(r){var by={},order=[];(r.data||[]).forEach(function(s){if(!by[s.user_id]){by[s.user_id]=[];order.push(s.user_id)}by[s.user_id].push(s)});
       var mine=by[ME.id];var h='<button class="story" id="addStory"><div class="ring'+(mine?'':' seen')+'">'+avatar(ME)+'</div>'+(mine?'आपकी स्टोरी':'Your story')+'</button>';
@@ -452,7 +453,7 @@ function people(){
       $('pl').innerHTML=list.length?list.map(function(p){return '<div class="person" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#FF2E7E">'+lu('chat',24)+'</span></div>'}).join(''):'<div class="empty">अभी और कोई नहीं जुड़ा। अपने घरवालों को लिंक भेजिए!</div>'};
     $('q').oninput=draw;draw()})}
 function chats(){
-  page('Chats','<div id="cl"><div class="empty">Loading…</div></div>');
+  page('Chats','<div id="cl"><div class="empty">Loading…</div></div>',{right:hdrRight()});
   Promise.all([loadPeople(),sb.from('messages').select('*').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).order('created_at',{ascending:false}).limit(800)]).then(function(x){var ms=x[1].data||[],last={},order=[],un={};
     ms.forEach(function(m){var o=m.sender===ME.id?m.receiver:m.sender;if(!last[o]){last[o]=m;order.push(o)}if(m.receiver===ME.id&&!m.read_at)un[o]=(un[o]||0)+1});UNREAD=un;badge();
     var el=$('cl');if(!el)return;
@@ -610,15 +611,23 @@ function notifGate(){var denied=Notification.permission==='denied';
   if($('nsk'))$('nsk').onclick=function(){try{sessionStorage.setItem('jholo_nskip','1')}catch(e){}route()}}
 
 /* ---------- me ---------- */
+function hdrRight(){return '<button class="ic" onclick="shareRef()" aria-label="Refer" style="width:auto;padding:0 12px;border-radius:20px;gap:6px;display:flex;align-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));font-weight:700;font-size:14px">'+ic('gift',18,'#fff')+' Refer</button><button class="ic" onclick="go(\'#settings\')" aria-label="Settings" style="font-size:22px;font-weight:900;line-height:1">⋮</button>'}
+function shareRef(){var code=ME&&ME.ref_code;var link=appBase()+(code?'?ref='+code:'');
+  var msg='Jholo पर जुड़िए 🎉 — chat, video call, post, story सब एक app में।\n👇 Download करें और New Account बनाएँ:\n'+link+(code?'\nमेरा Refer code: '+code:'')+'\n🎁 Refer & Earn: 3 दोस्त जोड़ें, Recharge benefit पाएँ';
+  if(navigator.share){navigator.share({title:'Jholo',text:msg}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(msg)}}
 function me(){
   page('Profile','<div class="card" style="text-align:center">'+avatar(ME,96).replace('class="av"','class="av" style="width:96px;height:96px;margin:0 auto;font-size:40px"')+'<h2 style="margin:10px 0 2px">'+esc(ME.name)+'</h2><div class="mut">'+esc(ME.phone)+' · '+esc(ME.district||'')+'</div>'+
     '<label class="btn ghost" style="display:block;text-align:center">📷 Photo<input type="file" id="af" accept="image/*" hidden></label></div>'+
-    '<div class="card" onclick="go(\'#points\')" style="cursor:pointer;display:flex;align-items:center;gap:12px"><i style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2))">'+ic('gift',24,'#fff')+'</i><div style="flex:1"><b>Jholo Points</b><div class="mut" style="font-size:13px">Refer 3 Friends &amp; Get Benefits</div></div><span style="font-size:22px;color:#c9b8be">›</span></div>'+
+    '<button class="btn" onclick="shareRef()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:12px">'+ic('gift',22,'#fff')+' Refer Friends'+(ME.ref_code?' · Code '+esc(ME.ref_code):'')+'</button>'+
+    '<p class="mut" style="text-align:center">Jholo · बात भी, बचत भी</p>',{right:hdrRight()});
+  $('af').onchange=function(){var f=this.files[0];if(!f)return;upload(f).then(function(u){return sb.from('profiles').update({avatar_url:u}).eq('id',ME.id).then(function(){ME.avatar_url=u;me()})}).catch(function(e){alert(errHi(e))})};
+}
+function settingsPage(){
+  page('Settings','<div class="card" onclick="go(\'#points\')" style="cursor:pointer;display:flex;align-items:center;gap:12px"><i style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2))">'+ic('gift',24,'#fff')+'</i><div style="flex:1"><b>Jholo Points</b><div class="mut" style="font-size:13px">Refer 3 Friends &amp; Get Benefits</div></div><span style="font-size:22px;color:#c9b8be">›</span></div>'+
     notifCard()+'<div class="card" onclick="go(\'#wall\')" style="cursor:pointer;display:flex;align-items:center;gap:12px"><i style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#BF59CF">'+ic('img',24,'#fff')+'</i><div style="flex:1"><b>Chat Wallpaper</b></div><span style="font-size:22px;color:#c9b8be">›</span></div>'+'<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#E9F8FF,#FFF0F7);border:0"><span style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#38BDF8,#A855F7);flex:none">'+stk('panda',40)+'</span><div style="flex:1"><b style="font-size:17px">Kids Mode</b><div class="mut" style="font-size:13px">बड़े बटन, stickers, सिर्फ़ अपनों से chat</div></div><label class="sw"><input type="checkbox" id="kd"'+(isKids()?' checked':'')+'><i></i></label></div>'+
     '<div class="card"><button class="btn ghost" onclick="go(\'#privacy\')">🔒 Privacy Policy</button><button class="btn ghost" id="lo">Logout</button><button class="btn ghost" id="del" style="color:#c62828;border-color:#ffcdd2">Delete Account</button></div>'+
-    '<p class="mut" style="text-align:center">Jholo · बात भी, बचत भी</p>');
-  $('af').onchange=function(){var f=this.files[0];if(!f)return;upload(f).then(function(u){return sb.from('profiles').update({avatar_url:u}).eq('id',ME.id).then(function(){ME.avatar_url=u;me()})}).catch(function(e){alert(errHi(e))})};
-  $('kd').onchange=function(){var cb=this,on=cb.checked;var save=function(){sb.from('profiles').update({kids:on}).eq('id',ME.id).then(function(r){if(r.error){cb.checked=!on;alert(errHi(r.error));return}ME.kids=on;applyKids();me()})};
+    '<p class="mut" style="text-align:center">Jholo · बात भी, बचत भी</p>',{back:true});
+  $('kd').onchange=function(){var cb=this,on=cb.checked;var save=function(){sb.from('profiles').update({kids:on}).eq('id',ME.id).then(function(r){if(r.error){cb.checked=!on;alert(errHi(r.error));return}ME.kids=on;applyKids();settingsPage()})};
     if(on)return save();var pin=prompt('बच्चों वाला मोड बंद करने के लिए अपना 4 अंकों का PIN डालें');if(!pin){cb.checked=true;return}
     sb.auth.signInWithPassword({email:emailOf(ME.phone),password:passOf(ME.phone,pin.trim())}).then(function(r){if(r.error){cb.checked=true;alert('PIN ग़लत है।');return}save()})};
   $('lo').onclick=function(){sb.auth.signOut().then(function(){ME=null;stopLive();applyKids();go('#login')})};
