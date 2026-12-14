@@ -389,7 +389,7 @@ function listenLive(){if(LIVE)return;
   pres.on('presence',{event:'sync'},function(){ONLINE={};var st=pres.presenceState();Object.keys(st).forEach(function(k){ONLINE[k]=1});if(CUR)CUR.status()})
     .subscribe(function(s){if(s==='SUBSCRIBED')pres.track({at:Date.now()})});
   LIVE.pres=pres;
-  seen();setInterval(seen,120000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')seen()});
+  seen();setInterval(seen,120000);enablePush();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')seen()});
   listenCalls()}
 function seen(){if(ME)sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',ME.id).then(function(){})}
 function stopLive(){if(LIVE){sb.removeChannel(LIVE.pres);sb.removeChannel(LIVE);LIVE=null}stopCalls()}
@@ -397,7 +397,9 @@ function toast(m){var p=PEOPLE[m.sender]||{name:'नया मैसेज'};if(
   var d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:10px;right:10px;max-width:540px;margin:0 auto;z-index:60;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer';
   d.innerHTML=avatar(p,40)+'<div style="min-width:0"><b>'+esc(p.name)+'</b><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(preview(m))+'</div></div>';
   d.onclick=function(){d.remove();go('#chat/'+m.sender)};document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
-function preview(m){return {image:'📷 फ़ोटो',video:'🎥 वीडियो',audio:'🎤 वॉइस मैसेज',doc:'📄 '+(m.file_name||'दस्तावेज़'),location:'📍 लोकेशन'}[m.kind]||m.body||''}
+function callInfo(m){var a=(m.body||'').split(':');return {missed:a[0]==='missed',video:a[1]==='v',dur:+(a[2]||0)}}
+function durTxt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function preview(m){if(m.kind==='call'){var ci=callInfo(m);return (ci.missed?'Missed ':'')+(ci.video?'video call':'voice call')+(ci.missed?'':' · '+durTxt(ci.dur))}return {image:'📷 फ़ोटो',video:'🎥 वीडियो',audio:'🎤 वॉइस मैसेज',doc:'📄 '+(m.file_name||'दस्तावेज़'),location:'📍 लोकेशन'}[m.kind]||m.body||''}
 function lastSeen(p){if(ONLINE[p.id])return '<span style="color:#2e7d32">● ऑनलाइन</span>';if(!p.last_seen)return '';var d=new Date(p.last_seen),t=new Date();
   return 'लास्ट सीन '+(d.toDateString()===t.toDateString()?'आज ':d.toLocaleDateString('hi-IN',{day:'numeric',month:'short'})+' ')+hhmm(d)}
 
@@ -417,6 +419,7 @@ function chats(){
 
 function msgHtml(m,byId){var mine=m.sender===ME.id,h='';
   if(m.reply_to){var q=byId[m.reply_to];h+='<div style="border-left:3px solid #FF5A4E;background:rgba(0,0,0,.05);border-radius:8px;padding:4px 8px;margin-bottom:4px;font-size:13px">'+(q?'<b>'+esc(q.sender===ME.id?'आप':(PEOPLE[q.sender]||{}).name||'')+'</b><br>'+esc(preview(q)).slice(0,80):'<i>मैसेज</i>')+'</div>'}
+  if(m.kind==='call'){var ci=callInfo(m),miss=ci.missed&&!mine;return '<div style="display:flex;align-items:center;gap:10px;min-width:180px"><span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:'+(miss?'#fdecea':'#eef7f0')+';color:'+(miss?'#e53935':'#1FA855')+'">'+ic(ci.video?'video':'call',20)+'</span><div><b style="color:'+(miss?'#e53935':'inherit')+'">'+(ci.missed?(mine?'No answer':'Missed '):'')+(ci.video?'Video call':'Voice call')+'</b><div class="mut" style="font-size:12px">'+(ci.missed?'Tap to call back':durTxt(ci.dur))+'</div></div></div><small>'+hhmm(m.created_at)+'</small>'}
   if(m.kind==='image'||(!m.kind&&m.media_url&&!isVideo(m.media_url)))h+='<img src="'+esc(m.media_url)+'" alt="" onclick="window.open(this.src)">';
   else if(m.kind==='video'||(!m.kind&&isVideo(m.media_url)))h+='<video src="'+esc(m.media_url)+'" controls playsinline preload="metadata" style="max-width:100%;border-radius:10px"></video>';
   else if(m.kind==='audio')h+='<audio src="'+esc(m.media_url)+'" controls preload="metadata" style="max-width:240px"></audio>';
@@ -443,7 +446,7 @@ function chat(uid){
     var add=function(m){if(box.querySelector('.empty'))box.innerHTML='';byId[m.id]=m;var ex=box.querySelector('[data-id="'+m.id+'"]');
       var d=ex||document.createElement('div');d.className='m'+(m.sender===ME.id?' me':'');d.setAttribute('data-id',m.id);d.innerHTML=msgHtml(m,byId);
       if(!ex){box.appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
-      d.oncontextmenu=function(e){e.preventDefault();menu(m)};var pt=null;d.ontouchstart=function(){pt=setTimeout(function(){menu(m)},550)};d.ontouchend=d.ontouchmove=function(){clearTimeout(pt)}};
+      if(m.kind==='call'){d.style.cursor='pointer';d.onclick=function(){startCall(uid,callInfo(m).video)}}d.oncontextmenu=function(e){e.preventDefault();menu(m)};var pt=null;d.ontouchstart=function(){pt=setTimeout(function(){menu(m)},550)};d.ontouchend=d.ontouchmove=function(){clearTimeout(pt)}};
     var menu=function(m){var mine=m.sender===ME.id;var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.35);display:flex;align-items:flex-end';
       o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:10px 16px 24px"><button class="btn ghost" data-a="r">↩️ जवाब दें</button>'+(m.body?'<button class="btn ghost" data-a="c">📋 कॉपी करें</button>':'')+(mine?'<button class="btn ghost" data-a="d" style="color:#c62828">🗑️ सबके लिए मिटाएँ</button>':'')+'<button class="btn ghost" data-a="x">रद्द करें</button></div>';
       o.onclick=function(e){var a=e.target.getAttribute('data-a');o.remove();
@@ -538,10 +541,17 @@ function installPage(){
       '<div style="text-align:left;line-height:1.8;margin-top:10px"><b>यह link Chrome में खोलें</b>, फिर:<br>1. ऊपर ⋮ (तीन बिंदु) दबाएँ<br>2. "Install app" / "Add to Home screen" चुनें</div>'}}
 function notifCard(){if(!('Notification' in window)||Notification.permission!=='default')return '';
   return '<div class="card" id="ncard" style="display:flex;align-items:center;gap:12px"><span style="color:#FF2E7E">'+lu('bell',28)+'</span><div style="flex:1"><b>Notifications चालू करें</b><div class="mut" style="font-size:13px">नया message आते ही पता चलेगा</div></div><button class="btn" style="width:auto;margin:0;padding:10px 16px" onclick="askNotif()">चालू करें</button></div>'}
-function askNotif(){if(!('Notification' in window))return;Notification.requestPermission().then(function(){var c=$('ncard');if(c)c.remove()})}
+function askNotif(){if(!('Notification' in window))return;Notification.requestPermission().then(function(r){var c=$('ncard');if(c)c.remove();if(r==='granted')enablePush()})}
+var VAPID='BBquOKReAgjUXX6MwvAxdXW1o6pSdzpVmoJFFFjtRHF8u1nsfJ7a4hFkbDSRuMRA7lG3JVqwFyEzBtrPlv_O4js';
+function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function enablePush(){try{if(!ME||!('serviceWorker' in navigator)||!('PushManager' in window)||Notification.permission!=='granted')return;
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)})})})
+  .then(function(sub){var j=sub.toJSON();return sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth})}).catch(function(){})}catch(e){}}
 function sysNotify(m){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var p=PEOPLE[m.sender]||{name:'Jholo'};
-  var opt={body:preview(m),icon:'icon-192.png',badge:'icon-192.png',tag:'chat-'+m.sender,renotify:true,data:{url:appBase()+'#chat/'+m.sender}};
-  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(r){r.showNotification(p.name,opt)});else new Notification(p.name,opt)}catch(e){}}
+  var isCall=m.kind==='call',title=isCall&&callInfo(m).missed?'Missed call · '+p.name:p.name;
+  var opt={body:isCall?(callInfo(m).missed?('Missed '+(callInfo(m).video?'video':'voice')+' call — tap to call back'):preview(m)):preview(m),icon:'icon-192.png',badge:'icon-192.png',tag:(isCall?'call-':'chat-')+m.sender,renotify:true,requireInteraction:isCall,vibrate:[200,100,200],data:{url:appBase()+'#chat/'+m.sender}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(r){r.showNotification(title,opt)});else new Notification(title,opt)}catch(e){}}
+function sysNotifyRing(r){try{if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;var p=PEOPLE[r.from]||{name:'Jholo'};var opt={body:'Incoming '+(r.video?'video':'voice')+' call',icon:'icon-192.png',tag:'ring-'+r.from,requireInteraction:true,vibrate:[400,200,400,200,400],data:{url:appBase()}};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(x){x.showNotification(p.name,opt)});else new Notification(p.name,opt)}catch(e){}}
 function badge(){try{var n=Object.keys(UNREAD).reduce(function(a,k){return a+UNREAD[k]},0);document.title=(n?'('+n+') ':'')+'Jholo';if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
 
 /* ---------- me ---------- */
@@ -585,11 +595,11 @@ function addPeer(uid,initiator,offerSdp){var c=CALL;if(!c||c.peers[uid])return c
   return pr}
 function flushIce(pr){pr.ice.forEach(function(x){pr.pc.addIceCandidate(x).catch(function(){})});pr.ice=[]}
 function dropPeer(uid,notify){var c=CALL;if(!c||!c.peers[uid])return;var pr=c.peers[uid];try{pr.pc.close()}catch(e){}delete c.peers[uid];if(notify)signal(uid,{t:'end',id:c.id});
-  if(!Object.keys(c.peers).length&&!c.inviting)return hangup('कॉल ख़त्म हुई');drawCall()}
+  delete c.inviting[uid];if(!Object.keys(c.peers).length&&!Object.keys(c.inviting).length)return hangup(c.t0?'Call ended':'Call declined');drawCall()}
 function tickTimer(){var c=CALL;if(!c||!c.t0)return;var s=Math.floor((Date.now()-c.t0)/1000),el=$('ctm');if(el)el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 
 function startCall(uid,video){if(CALL||RING)return;if(!navigator.mediaDevices||!window.RTCPeerConnection)return alert('इस फ़ोन/ब्राउज़र में कॉल नहीं चलती। Chrome में खोलकर देखें।');
-  CALL={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),video:video,peers:{},inviting:{},facing:'user'};CALL.inviting[uid]=1;drawCall();
+  CALL={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),video:video,peers:{},inviting:{},facing:'user',caller:true,to:uid};CALL.inviting[uid]=1;drawCall();
   getMedia(video).then(function(st){if(!CALL)return st.getTracks().forEach(function(t){t.stop()});CALL.local=st;addPeer(uid,true);drawCall()}).catch(function(){alert('माइक/कैमरा की इजाज़त नहीं मिली।');hangup()});
   noAnswer(uid)}
 function noAnswer(uid){setTimeout(function(){var c=CALL;if(c&&c.inviting[uid]){delete c.inviting[uid];var pr=c.peers[uid];if(pr&&pr.state!=='live'){try{pr.pc.close()}catch(e){}delete c.peers[uid];signal(uid,{t:'end',id:c.id})}
@@ -600,7 +610,7 @@ function onSignal(m){var c=CALL;
   if(m.t==='offer'){ensurePerson(m.from,m.name);
     if(c&&c.id===m.id){if(c.local){delete c.inviting[m.from];addPeer(m.from,false,m.sdp);drawCall()}return}   // someone in our call joining
     if(c||RING){signal(m.from,{t:'busy',id:m.id});return}
-    RING={from:m.from,id:m.id,video:!!m.video,sdp:m.sdp,members:m.members||[]};ringTone(true);drawCall();
+    RING={from:m.from,id:m.id,video:!!m.video,sdp:m.sdp,members:m.members||[]};ringTone(true);drawCall();sysNotifyRing(RING);
     RING.to=setTimeout(function(){if(RING&&RING.id===m.id){ringTone(false);RING=null;drawCall()}},45000);return}
   if(m.t==='end'&&RING&&RING.id===m.id&&RING.from===m.from){ringTone(false);clearTimeout(RING.to);RING=null;drawCall();return}
   if(!c||m.id!==c.id)return;var pr=c.peers[m.from];
@@ -614,7 +624,7 @@ function acceptCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTim
     r.members.filter(function(x){return x!==ME.id&&x!==r.from}).forEach(function(x){addPeer(x,true)});drawCall()})
   .catch(function(){alert('माइक/कैमरा की इजाज़त नहीं मिली।');signal(r.from,{t:'end',id:r.id});hangup()})}
 function declineCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTimeout(r.to);signal(r.from,{t:'end',id:r.id});drawCall()}
-function hangup(msg){var c=CALL;CALL=null;if(c){Object.keys(c.peers).forEach(function(u){signal(u,{t:'end',id:c.id});try{c.peers[u].pc.close()}catch(e){}});
+function hangup(msg){var c=CALL;CALL=null;if(c&&c.caller&&c.to&&!c.logged){c.logged=1;sb.from('messages').insert({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)}).select().single().then(function(r){if(r.data&&CUR&&CUR.uid===c.to)CUR.add(r.data)})}if(c){Object.keys(c.peers).forEach(function(u){signal(u,{t:'end',id:c.id});try{c.peers[u].pc.close()}catch(e){}});
     clearInterval(c.timer);if(c.local)c.local.getTracks().forEach(function(t){t.stop()})}
   var ov=$('callov');if(ov){if(msg){ov.innerHTML='<div class="who"><h2>'+esc(msg)+'</h2></div>';setTimeout(function(){if(!CALL&&!RING&&$('callov'))$('callov').remove()},1500)}else ov.remove()}}
 function flipCam(){var c=CALL;if(!c||!c.local||!c.video)return;c.facing=c.facing==='environment'?'user':'environment';
