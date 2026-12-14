@@ -4,7 +4,12 @@ import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const VAPID_PUBLIC = "BPikOts5rA1IZWvhTG5DixZUpnv_RSH_Lh9ZxRR1E3oUxqPrMQF5zOb6HyOYZNleiLY0BSiUh__wkkuECC4bu5s";
-webpush.setVapidDetails("mailto:support@jholo.co.in", VAPID_PUBLIC, Deno.env.get("VAPID_PRIVATE_KEY") ?? "");
+// tolerate extra spaces / quotes / new lines around the pasted secret
+const RAW_KEY = Deno.env.get("VAPID_PRIVATE_KEY") ?? "";
+const PRIV = (RAW_KEY.match(/[A-Za-z0-9_-]{43}/) || [""])[0];
+let VAPID_OK = false;
+try { webpush.setVapidDetails("mailto:support@jholo.co.in", VAPID_PUBLIC, PRIV); VAPID_OK = true; }
+catch (e) { console.error("VAPID key problem: length", RAW_KEY.length, String(e)); }
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 function previewOf(m: any): string {
@@ -17,6 +22,7 @@ function previewOf(m: any): string {
 
 Deno.serve(async (req) => {
   try {
+    if (!VAPID_OK) return new Response("vapid-missing");
     const { message_id } = await req.json();
     const { data: m } = await db.from("messages").select("*").eq("id", message_id).maybeSingle();
     if (!m || Date.now() - new Date(m.created_at).getTime() > 120000) return new Response("skip");
