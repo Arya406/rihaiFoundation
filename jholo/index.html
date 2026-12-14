@@ -498,7 +498,8 @@ function kidsPeople(){page('मेरे अपने','<div class="card mut">�
     $('pl').innerHTML=list.length?list.map(function(p){return '<div class="person" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p,60)+'<div class="t"><b style="font-size:20px">'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'● ऑनलाइन':'')+'</span></div><span style="color:#FF2E7E">'+lu('chat',30)+'</span></div>'}).join(''):'<div class="empty">अभी कोई नहीं। मम्मी-पापा से कहें कि वे आपको Jholo पर मैसेज करें 🙂</div>'})}
 
 /* ---------- Jholo Points (referral program) ---------- */
-function refLink(code){return location.origin+'/jholo/?ref='+code}
+function appBase(){return location.origin+location.pathname.replace(/[^\/]*$/,'')}
+function refLink(code){return appBase()+'?ref='+code}
 function points(){
   page('Jholo Points','<div id="pt"><div class="empty">लोड हो रहा है…</div></div>',{back:true});
   sb.rpc('my_points').then(function(r){var el=$('pt');if(!el)return;if(r.error){el.innerHTML='<div class="card err">'+esc(errHi(r.error))+'</div>';return}var d=r.data,link=refLink(d.code),fr=Math.min(3,d.qualified),canR=d.qualified>=3&&d.balance>=50;
@@ -538,7 +539,7 @@ function notifCard(){if(!('Notification' in window)||Notification.permission!=='
   return '<div class="card" id="ncard" style="display:flex;align-items:center;gap:12px"><span style="color:#FF2E7E">'+lu('bell',28)+'</span><div style="flex:1"><b>Notifications चालू करें</b><div class="mut" style="font-size:13px">नया message आते ही पता चलेगा</div></div><button class="btn" style="width:auto;margin:0;padding:10px 16px" onclick="askNotif()">चालू करें</button></div>'}
 function askNotif(){if(!('Notification' in window))return;Notification.requestPermission().then(function(){var c=$('ncard');if(c)c.remove()})}
 function sysNotify(m){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var p=PEOPLE[m.sender]||{name:'Jholo'};
-  var opt={body:preview(m),icon:'icon-192.png',badge:'icon-192.png',tag:'chat-'+m.sender,renotify:true,data:{url:'/jholo/#chat/'+m.sender}};
+  var opt={body:preview(m),icon:'icon-192.png',badge:'icon-192.png',tag:'chat-'+m.sender,renotify:true,data:{url:appBase()+'#chat/'+m.sender}};
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(r){r.showNotification(p.name,opt)});else new Notification(p.name,opt)}catch(e){}}
 function badge(){try{var n=Object.keys(UNREAD).reduce(function(a,k){return a+UNREAD[k]},0);document.title=(n?'('+n+') ':'')+'Jholo';if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
 
