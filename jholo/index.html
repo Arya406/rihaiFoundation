@@ -927,9 +927,16 @@ function declineCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTi
 function hangup(msg){var c=CALL;CALL=null;if(c&&c.caller&&c.to&&!c.logged){c.logged=1;sb.from('messages').insert({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)}).select().single().then(function(r){if(r.data&&CUR&&CUR.uid===c.to)CUR.add(r.data)})}if(c){Object.keys(c.peers).forEach(function(u){signal(u,{t:'end',id:c.id});try{c.peers[u].pc.close()}catch(e){}});
     clearInterval(c.timer);if(c.local)c.local.getTracks().forEach(function(t){t.stop()})}
   var ov=$('callov');if(ov){if(msg){ov.innerHTML='<div class="who"><h2>'+esc(msg)+'</h2></div>';setTimeout(function(){if(!CALL&&!RING&&$('callov'))$('callov').remove()},1500)}else ov.remove()}}
-function flipCam(){var c=CALL;if(!c||!c.local||!c.video)return;c.facing=c.facing==='environment'?'user':'environment';
-  navigator.mediaDevices.getUserMedia({video:{facingMode:c.facing}}).then(function(st){var nt=st.getVideoTracks()[0];Object.keys(c.peers).forEach(function(u){var s=c.peers[u].pc.getSenders().find(function(x){return x.track&&x.track.kind==='video'});if(s)s.replaceTrack(nt)});
-    var old=c.local.getVideoTracks()[0];c.local.removeTrack(old);old.stop();c.local.addTrack(nt);drawCall()}).catch(function(){})}
+function flipCam(){var c=CALL;if(!c||!c.local||!c.video||c.flipping)return;c.flipping=true;var want=c.facing==='environment'?'user':'environment';
+  var old=c.local.getVideoTracks()[0];if(old){c.local.removeTrack(old);old.stop()}
+  var get=function(fm){return navigator.mediaDevices.getUserMedia({video:{facingMode:fm,width:{ideal:640},height:{ideal:480}}})};
+  var byId=function(){return navigator.mediaDevices.enumerateDevices().then(function(ds){var cams=ds.filter(function(d){return d.kind==='videoinput'});if(cams.length<2)throw new Error('one cam');
+    var back=cams.filter(function(d){return /back|rear|environment|पीछे/i.test(d.label)})[0],front=cams.filter(function(d){return /front|user|face/i.test(d.label)})[0];
+    var pick=want==='environment'?(back||cams[cams.length-1]):(front||cams[0]);return navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:pick.deviceId}}})})};
+  get({exact:want}).catch(byId).catch(function(){return get(want)}).then(function(st){var nt=st.getVideoTracks()[0];c.facing=want;
+    Object.keys(c.peers).forEach(function(u){var s=c.peers[u].pc.getSenders().find(function(x){return (x.track&&x.track.kind==='video')||(!x.track&&x.__v)});if(s){s.__v=1;s.replaceTrack(nt)}});
+    c.local.addTrack(nt);c.flipping=false;drawCall()}).catch(function(){c.flipping=false;say('दूसरा camera नहीं खुल पाया');
+      get(c.facing||'user').then(function(st){var nt=st.getVideoTracks()[0];Object.keys(c.peers).forEach(function(u){var s=c.peers[u].pc.getSenders().find(function(x){return x.__v||(x.track&&x.track.kind==='video')});if(s)s.replaceTrack(nt)});c.local.addTrack(nt);drawCall()}).catch(function(){})})}
 function addPersonSheet(){var c=CALL;if(!c)return;loadPeople().then(function(ps){var list=ps.filter(function(p){return p.id!==ME.id&&!c.peers[p.id]});
   var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);display:flex;align-items:flex-end';
   o.innerHTML='<div style="background:#fff;color:#222;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;max-height:70vh;overflow:auto"><div style="padding:14px 16px;font-weight:800">कॉल में किसे जोड़ें? <span class="mut">(4 लोग तक)</span></div>'+
@@ -950,8 +957,8 @@ function drawCall(){var c=CALL,r=RING,ov=$('callov');
   ov.innerHTML=grid+'<div class="who"'+(c.video&&live.length?' style="position:absolute;top:12px;left:12px;text-align:left"':'')+'>'+(c.video&&live.length?'':(ids.length===1?avatar(PEOPLE[ids[0]]||{},96):'<div style="font-size:60px">👥</div>'))+
     '<h2 style="margin:0;font-size:'+(c.video&&live.length?'16px':'24px')+'">'+esc(names)+'</h2><p id="cst" style="margin:4px 0">'+stateTxt+'</p><p id="ctm" style="font-size:18px;margin:0"></p></div>'+
     (!c.video?'<div id="aud"></div>':'')+
-    '<div class="bar"><button class="grey" id="cmute" aria-label="Mute">'+ic('mic',28,'#fff')+'</button>'+(c.video?'<button class="grey" id="cflip" aria-label="Flip camera">'+ic('flip',28,'#fff')+'</button>':'')+(ids.length<3?'<button class="grey" id="cadd" aria-label="Add person">'+ic('adduser',28,'#fff')+'</button>':'')+'<button class="red" id="cend" aria-label="End call">'+ic('end',30,'#fff')+'</button></div>';
-  if(c.local&&$('lv'))$('lv').srcObject=c.local;
+    '<div class="bar"><button class="grey" id="cmute" aria-label="Mute">'+ic('mic',28,'#fff')+'</button>'+(c.video?'<button class="grey" id="cflip" aria-label="Flip camera" style="position:relative">'+ic('flip',28,'#fff')+'<span style="position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#fff">कैमरा बदलें</span></button>':'')+(ids.length<3?'<button class="grey" id="cadd" aria-label="Add person">'+ic('adduser',28,'#fff')+'</button>':'')+'<button class="red" id="cend" aria-label="End call">'+ic('end',30,'#fff')+'</button></div>';
+  if(c.local&&$('lv')){$('lv').srcObject=c.local;$('lv').style.transform=c.facing==='environment'?'none':'scaleX(-1)'}
   ids.forEach(function(u){var pr=c.peers[u];if(!pr.remote)return;if(c.video){var v=ov.querySelector('[data-v="'+u+'"]');if(v)v.srcObject=pr.remote}else{var a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');a.srcObject=pr.remote;$('aud').appendChild(a)}});
   var mt=c.local&&c.local.getAudioTracks()[0];if(mt&&!mt.enabled)$('cmute').innerHTML=ic('micoff',28,'#fff');
   $('cmute').onclick=function(){var tr=c.local&&c.local.getAudioTracks()[0];if(!tr)return;tr.enabled=!tr.enabled;this.innerHTML=ic(tr.enabled?'mic':'micoff',28,'#fff')};
