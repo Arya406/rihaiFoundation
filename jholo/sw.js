@@ -1,4 +1,6 @@
-// Jholo sample: keeps the app installable; always loads fresh from the network.
+// Jholo: installable app + notification clicks. Always loads fresh from the network.
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',function(){});
+self.addEventListener('notificationclick',function(e){e.notification.close();var url=(e.notification.data&&e.notification.data.url)||'/jholo/';
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if(cs[i].url.indexOf('/jholo')>=0){cs[i].focus();return cs[i].navigate(url)}}return self.clients.openWindow(url)}))});
