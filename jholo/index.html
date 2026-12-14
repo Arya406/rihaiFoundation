@@ -97,6 +97,22 @@ input:focus,textarea:focus{border-color:#9B87FF}
 .hero h2{margin:10px 0 0;font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;color:transparent}
 .empty{text-align:center;color:var(--mut);padding:40px 20px}
 body.kids{font-size:19px}
+.reels{height:calc(100vh - 128px);overflow-y:auto;scroll-snap-type:y mandatory;background:#000;margin:0}
+body.reelmode #app{padding-bottom:64px}
+.rs{height:calc(100vh - 128px);scroll-snap-align:start;position:relative;overflow:hidden;background:#000}
+.rs video{width:100%;height:100%;object-fit:contain;background:#000}
+.rsnd{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);color:#fff;font-size:13px;padding:4px 12px;border-radius:14px;pointer-events:none}
+.rside{position:absolute;right:8px;bottom:110px;display:flex;flex-direction:column;gap:14px}
+.rside button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px;cursor:pointer;text-shadow:0 1px 3px #000;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.rbot{position:absolute;left:12px;right:70px;bottom:16px;color:#fff;text-shadow:0 1px 3px #000}
+.rbot .av{border:2px solid #fff}
+.rfol{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:10px;padding:4px 10px;font-size:13px;cursor:pointer}
+.rtag{display:inline-block;background:#FFC531;color:#16132A;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-top:6px;text-shadow:none}
+.rcap{margin-top:6px;font-size:15px;max-height:66px;overflow:hidden}.rmeta{font-size:12px;opacity:.85;margin-top:4px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}
+.pg{position:relative;aspect-ratio:1;overflow:hidden;background:var(--pl);display:block;color:inherit;text-decoration:none}
+.pg img,.pg video{width:100%;height:100%;object-fit:cover}.pgv{position:absolute;left:6px;bottom:4px;color:#fff;font-size:12px;text-shadow:0 1px 2px #000}
+.pgt{padding:8px;font-size:12px;color:var(--ink)}
 body.kids .person .av{width:60px;height:60px}
 body.kids .m{font-size:20px}
 body.kids .ic{width:50px;height:50px;font-size:24px}
@@ -178,6 +194,8 @@ var LUI={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v
  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.6 4-5.5 8-5.5s7.2 1.9 8 5.5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
+ bookmark:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/>',
+ reel:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11.5 5 3-5 3Z"/>',
  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
  comment:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
@@ -209,7 +227,7 @@ function navHtml(){var h=location.hash||'#chats';if(h==='#home')h='#updates';var
   var b=function(h2,icn,lbl){return '<button'+on(h2)+' onclick="go(\''+h2+'\')"><b>'+lu(icn,isKids()?30:24,null,h.indexOf(h2)===0?2.4:1.8)+'</b>'+lbl+'</button>'};
   if(isKids())return '';
   var n=Object.keys(UNREAD||{}).reduce(function(a,k){return a+UNREAD[k]},0);
-  return '<div class="nav">'+b('#chats','chat','Chats').replace('</b>','</b>'+(n?'<em>'+n+'</em>':''))+b('#updates','status','Updates')+b('#communities','users','Communities')+b('#calls','phone','Calls')+'</div>'}
+  return '<div class="nav">'+b('#chats','chat','Chats').replace('</b>','</b>'+(n?'<em>'+n+'</em>':''))+b('#updates','status','Updates')+b('#reels','reel','Reels')+b('#communities','users','Communities')+b('#calls','phone','Calls')+'</div>'}
 function go(h){if(location.hash===h)route();else location.hash=h}
 
 
@@ -265,6 +283,69 @@ function lockScreen(){
   $('lkgo').onclick=tryPin;$('lkp').onkeydown=function(e){if(e.key==='Enter')tryPin()}}
 document.addEventListener('visibilitychange',function(){if(document.hidden){HID_AT=Date.now();return}if(HID_AT&&Date.now()-HID_AT>60000&&bioOn()&&!CALL){UNLOCKED=false;try{sessionStorage.removeItem('jholo_unl')}catch(e){}route()}});
 
+
+/* ---------- social: reels, follow, profile, save, share, boost ---------- */
+var FOLLOW={},SAVED={},BOOST={};
+function loadSocial(){return Promise.all([sb.from('follows').select('followee').eq('follower',ME.id),sb.from('saves').select('post_id').eq('user_id',ME.id),sb.from('boosts').select('post_id,district,ends_at').gt('ends_at',new Date().toISOString())]).then(function(x){FOLLOW={};SAVED={};BOOST={};(x[0].data||[]).forEach(function(r){FOLLOW[r.followee]=1});(x[1].data||[]).forEach(function(r){SAVED[r.post_id]=1});(x[2].data||[]).forEach(function(r){BOOST[r.post_id]=r})})}
+function boostedFor(p){var b=BOOST[p.id];return b&&(!b.district||b.district===(ME.district||''))}
+function toggleFollow(uid,btn){var on=FOLLOW[uid];(on?sb.from('follows').delete().eq('follower',ME.id).eq('followee',uid):sb.from('follows').insert({follower:ME.id,followee:uid})).then(function(r){if(r.error)return say(errHi(r.error));if(on)delete FOLLOW[uid];else FOLLOW[uid]=1;if(btn){btn.textContent=FOLLOW[uid]?'Following ✓':'+ Follow';btn.classList.toggle('ghost',!!FOLLOW[uid])}say(FOLLOW[uid]?'Follow किया ✓':'Unfollow किया')})}
+function toggleSave(pid,btn){var on=SAVED[pid];(on?sb.from('saves').delete().eq('user_id',ME.id).eq('post_id',pid):sb.from('saves').insert({user_id:ME.id,post_id:pid})).then(function(r){if(r.error)return say(errHi(r.error));if(on)delete SAVED[pid];else SAVED[pid]=1;if(btn)btn.innerHTML=lu('bookmark',21,SAVED[pid]?'#5B3DF5':'currentColor')+(btn.dataset.lbl?' '+btn.dataset.lbl:'');say(SAVED[pid]?'Save हो गया 🔖':'Save से हटाया')})}
+function postLink(pid){return location.origin+location.pathname+'#post/'+pid}
+function sharePost(pid){sheet([['💬 Jholo पर किसी को भेजें',function(){pickPerson(function(uid){sb.from('messages').insert({sender:ME.id,receiver:uid,kind:'text',body:'📢 यह पोस्ट देखिए: '+postLink(pid)}).then(function(r){if(r.error)return say(errHi(r.error));say('भेज दिया ✓')})})}],
+  ['📤 बाहर Share करें (WhatsApp आदि)',function(){var u=postLink(pid);if(navigator.share)navigator.share({title:'Jholo',text:'Jholo पर यह पोस्ट देखिए',url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u)}catch(e){}say('Link copy हो गया')}}]])}
+function pickPerson(cb){loadPeople().then(function(list){list=list.filter(function(p){return p.id!==ME.id&&!BLOCKED[p.id]&&(!p.kids||isKids())});
+  var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:72;background:rgba(22,19,42,.35);display:flex;align-items:flex-end';
+  o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;max-height:70vh;overflow:auto;padding:8px 0 20px"><div class="sec" style="margin:4px 16px">किसे भेजें?</div>'+(list.length?list.map(function(p){return '<div class="person" data-u="'+p.id+'">'+avatar(p,40)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+esc(p.district||'')+'</span></div></div>'}).join(''):'<div class="empty">अभी कोई नहीं</div>')+'</div>';
+  o.onclick=function(e){var r=e.target.closest('[data-u]');if(r){o.remove();cb(r.getAttribute('data-u'))}else if(e.target===o)o.remove()};document.body.appendChild(o)})}
+function boostPost(pid){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:72;background:rgba(22,19,42,.35);display:flex;align-items:flex-end';
+  var dist=ME.district||'';
+  o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px 24px"><h3 style="margin:0 0 4px">🚀 Post Boost करें</h3><p class="mut" style="margin:0 0 10px">बूस्ट की गई पोस्ट Feed और Reels में सबसे ऊपर दिखेगी। <b style="color:#2e7d32">टेस्टिंग के दौरान मुफ़्त।</b></p>'+
+   '<label>कितने दिन?</label><div class="chips" id="bd" style="padding:0"><button data-d="1" class="on">1 दिन</button><button data-d="3">3 दिन</button><button data-d="7">7 दिन</button></div>'+
+   '<label>किसे दिखे?</label><div class="chips" id="bw" style="padding:0"><button data-w="d" class="on">'+(dist?esc(dist)+' ज़िले में':'मेरे ज़िले में')+'</button><button data-w="a">सबको</button></div>'+
+   '<p class="mut" id="best"></p><button class="btn" id="bgo">Boost चालू करें</button><button class="btn ghost" id="bx">रहने दें</button></div>';
+  document.body.appendChild(o);var d=1,w='d';var est=function(){$('best').textContent='अनुमानित पहुँच: '+(w==='a'?d*500:d*150)+'+ लोग'};est();
+  [].forEach.call(o.querySelectorAll('#bd button'),function(b){b.onclick=function(){d=+b.dataset.d;[].forEach.call(o.querySelectorAll('#bd button'),function(x){x.className=x===b?'on':''});est()}});
+  [].forEach.call(o.querySelectorAll('#bw button'),function(b){b.onclick=function(){w=b.dataset.w;[].forEach.call(o.querySelectorAll('#bw button'),function(x){x.className=x===b?'on':''});est()}});
+  $('bx').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
+  $('bgo').onclick=function(){var b=this;busy(b,true);var ends=new Date(Date.now()+d*86400000).toISOString();sb.from('boosts').insert({post_id:pid,user_id:ME.id,days:d,district:w==='a'?null:(dist||null),ends_at:ends}).then(function(r){busy(b,false);if(r.error)return showErr(b,errHi(r.error));BOOST[pid]={post_id:pid,district:w==='a'?null:dist,ends_at:ends};o.remove();say('🚀 Boost चालू — '+d+' दिन')})}}
+function fmtN(n){n=n||0;return n>=1000?(Math.round(n/100)/10)+'K':String(n)}
+/* reels */
+function reelsPage(){page('Reels','<div id="rl" class="reels"><div class="empty" style="color:#fff">Loading…</div></div>',{right:'<button class="ic" onclick="go(\'#new/reel\')" aria-label="नई Reel">'+lu('plus',24)+'</button>'});
+  document.body.classList.add('reelmode');
+  Promise.all([loadPeople(),loadSocial(),sb.from('posts').select('*, likes(user_id), comments(id)').order('created_at',{ascending:false}).limit(80)]).then(function(x){var el=$('rl');if(!el)return;
+    var ps=(x[2].data||[]).filter(function(p){return p.media_url&&isVideo(p.media_url)&&!BLOCKED[p.user_id]});
+    ps.sort(function(a,b){return (boostedFor(b)?1:0)-(boostedFor(a)?1:0)});
+    if(!ps.length){el.innerHTML='<div class="empty" style="color:#fff;padding-top:120px">अभी कोई Reel नहीं।<br><br><button class="btn" style="max-width:240px" onclick="go(\'#new/reel\')">पहली Reel बनाएँ</button></div>';return}
+    el.innerHTML=ps.map(function(p){var a=PEOPLE[p.user_id]||{},liked=(p.likes||[]).some(function(l){return l.user_id===ME.id});
+      return '<section class="rs" data-p="'+p.id+'"><video src="'+esc(p.media_url)+'" loop playsinline muted preload="metadata"></video><div class="rsnd">🔇 आवाज़ के लिए दबाएँ</div>'+
+        '<div class="rside"><button data-like="'+p.id+'" data-on="'+(liked?1:0)+'"><i class="hrt">'+lu('heart',30,liked?'#ff4d6d':'#fff')+'</i><span>'+(p.likes||[]).length+'</span></button><button data-cm="'+p.id+'">'+lu('comment',30,'#fff')+'<span>'+(p.comments||[]).length+'</span></button><button data-sv="'+p.id+'">'+lu('bookmark',30,SAVED[p.id]?'#FFC531':'#fff')+'<span>Save</span></button><button data-sh="'+p.id+'">'+lu('send',28,'#fff')+'<span>Share</span></button>'+(p.user_id===ME.id?'<button data-bo="'+p.id+'">🚀<span>Boost</span></button>':'')+'</div>'+
+        '<div class="rbot"><div class="row" style="gap:8px"><span onclick="go(\'#u/'+p.user_id+'\')" style="cursor:pointer;display:flex;align-items:center;gap:8px">'+avatar(a,36)+'<b>'+esc(a.name)+'</b></span>'+(p.user_id!==ME.id?'<button class="rfol" data-fo="'+p.user_id+'">'+(FOLLOW[p.user_id]?'Following ✓':'+ Follow')+'</button>':'')+'</div>'+(boostedFor(p)?'<div class="rtag">🚀 Boosted</div>':'')+(p.caption?'<div class="rcap">'+esc(p.caption)+'</div>':'')+'<div class="rmeta">👁 '+fmtN(p.views)+' · '+esc(p.district||a.district||'')+' · '+ago(p.created_at)+'</div></div></section>'}).join('');
+    var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.play().catch(function(){});var id=+e.target.dataset.p;if(!seen[id]){seen[id]=1;sb.rpc('add_view',{pid:id}).then(function(){})}}else v.pause()})},{threshold:[0,.6,1]});
+    [].forEach.call(el.querySelectorAll('.rs'),function(s){io.observe(s);var v=s.querySelector('video');v.onclick=function(){v.muted=!v.muted;var n=s.querySelector('.rsnd');if(n)n.remove()}});
+    el.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.like){var id=+b.dataset.like,on=b.dataset.on==='1',n=b.querySelector('span');b.dataset.on=on?0:1;b.querySelector('.hrt').innerHTML=lu('heart',30,on?'#fff':'#ff4d6d');n.textContent=(+n.textContent)+(on?-1:1);(on?sb.from('likes').delete().eq('post_id',id).eq('user_id',ME.id):sb.from('likes').insert({post_id:id,user_id:ME.id})).then(function(){})}
+      else if(b.dataset.cm)commentSheet(+b.dataset.cm,b.querySelector('span'));
+      else if(b.dataset.sv){var pid=+b.dataset.sv;toggleSave(pid,null);setTimeout(function(){b.innerHTML=lu('bookmark',30,SAVED[pid]?'#FFC531':'#fff')+'<span>Save</span>'},400)}
+      else if(b.dataset.sh)sharePost(+b.dataset.sh);
+      else if(b.dataset.bo)boostPost(+b.dataset.bo);
+      else if(b.dataset.fo)toggleFollow(b.dataset.fo,b)}})}
+function commentSheet(pid,cnt){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:72;background:rgba(22,19,42,.35);display:flex;align-items:flex-end';
+  o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;max-height:70vh;display:flex;flex-direction:column"><div class="sec" style="margin:12px 16px 4px">Comments</div><div id="csl" style="overflow:auto;padding:0 16px;flex:1"><span class="mut">Loading…</span></div><div class="row" style="padding:10px 12px;gap:8px;border-top:1px solid var(--line)"><input id="csi" placeholder="कमेंट लिखें…" maxlength="300" style="flex:1;margin:0"><button class="ic" id="css">➤</button></div></div>';
+  document.body.appendChild(o);o.onclick=function(e){if(e.target===o)o.remove()};
+  var load=function(){sb.from('comments').select('*').eq('post_id',pid).order('created_at').then(function(r){var l=$('csl');if(!l)return;l.innerHTML=(r.data||[]).map(function(c){var a=PEOPLE[c.user_id]||{};return '<div style="display:flex;gap:8px;margin:8px 0">'+avatar(a,30)+'<div><b>'+esc(a.name)+'</b> <span class="mut">'+ago(c.created_at)+'</span><div>'+esc(c.body)+'</div></div></div>'}).join('')||'<div class="mut" style="padding:10px 0">पहला कमेंट आप करें</div>';if(cnt)cnt.textContent=(r.data||[]).length})};load();
+  $('css').onclick=function(){var v=$('csi').value.trim();if(!v)return;$('csi').value='';sb.from('comments').insert({post_id:pid,user_id:ME.id,body:v}).then(load)};$('csi').onkeydown=function(e){if(e.key==='Enter')$('css').click()}}
+/* profile */
+function userPage(uid){if(uid===ME.id&&false)return me();
+  page('Profile','<div id="up"><div class="empty">Loading…</div></div>',{back:true});
+  Promise.all([loadPeople(),loadSocial(),sb.from('posts').select('id,media_url,caption,views,kind').eq('user_id',uid).order('created_at',{ascending:false}).limit(60),sb.from('follows').select('follower',{count:'exact',head:true}).eq('followee',uid),sb.from('follows').select('followee',{count:'exact',head:true}).eq('follower',uid)]).then(function(x){var el=$('up');if(!el)return;var p=PEOPLE[uid]||{name:'Jholo user'},ps=x[2].data||[],fo=x[3].count||0,fg=x[4].count||0,mine=uid===ME.id;
+    var stat=function(n,l){return '<div style="flex:1;text-align:center"><b style="font-size:19px">'+fmtN(n)+'</b><div class="mut" style="font-size:13px">'+l+'</div></div>'};
+    el.innerHTML='<div class="card"><div class="row" style="gap:14px">'+avatar(p,84)+'<div style="flex:1;display:flex">'+stat(ps.length,'Posts')+stat(fo,'Followers')+stat(fg,'Following')+'</div></div><h3 style="margin:10px 0 0">'+esc(p.name)+'</h3><div class="mut">'+esc(p.district||'')+'</div>'+
+      (mine?'<div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="margin:0" onclick="go(\'#me\')">Profile बदलें</button><button class="btn" style="margin:0" onclick="go(\'#saved\')">🔖 Saved</button></div>':'<div class="row" style="gap:8px;margin-top:10px"><button class="btn'+(FOLLOW[uid]?' ghost':'')+'" id="ufo" style="margin:0">'+(FOLLOW[uid]?'Following ✓':'+ Follow')+'</button><button class="btn ghost" style="margin:0" onclick="go(\'#chat/'+uid+'\')">Message</button></div>')+'</div>'+
+      (ps.length?'<div class="pgrid">'+ps.map(function(q){return '<a href="#post/'+q.id+'" class="pg">'+(q.media_url?(isVideo(q.media_url)?'<video src="'+esc(q.media_url)+'#t=0.5" muted playsinline preload="metadata"></video><span class="pgv">▶ '+fmtN(q.views)+'</span>':'<img src="'+esc(q.media_url)+'" loading="lazy" alt="">'):'<div class="pgt">'+esc((q.caption||'').slice(0,80))+'</div>')+'</a>'}).join('')+'</div>':'<div class="empty">अभी कोई पोस्ट नहीं</div>');
+    if($('ufo'))$('ufo').onclick=function(){toggleFollow(uid,this)}})}
+function postPage(pid){page('Post','<div id="feed"><div class="empty">Loading…</div></div>',{back:true});Promise.all([loadPeople(),loadSocial()]).then(function(){feed({one:pid})})}
+function savedPage(){page('Saved 🔖','<div id="feed"><div class="empty">Loading…</div></div>',{back:true});Promise.all([loadPeople(),loadSocial()]).then(function(){feed({saved:true})})}
+
 /* ---------- start ---------- */
 function start(){
   try{var rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[A-Za-z0-9]{4,10}$/.test(rf))localStorage.setItem('jholo_ref',rf.toUpperCase())}catch(e){}
@@ -288,9 +369,15 @@ function route(){var h=location.hash||'#chats';
   if(needTerms())return termsGate();
   if(needUnlock())return lockScreen();
   if(h==='#security')return securityPage();
-  try{if(/^#(chat\/|g\/|chats|updates|communities|calls)/.test(h))localStorage.setItem('jholo_last',h)}catch(e){}
+  try{if(/^#(chat\/|g\/|chats|updates|reels|communities|calls)/.test(h))localStorage.setItem('jholo_last',h)}catch(e){}
   if(h.indexOf('#chat/')===0){var cu=h.slice(6);if(LOCKED[cu]&&!VAULT_OK)return vaultGate(function(){chat(cu)});return chat(cu)}
+  document.body.classList.remove('reelmode');
   if(h==='#chats')return chats();
+  if(h==='#reels'&&!isKids())return reelsPage();
+  if(h.indexOf('#u/')===0)return userPage(h.slice(3));
+  if(h.indexOf('#post/')===0)return postPage(+h.slice(6));
+  if(h==='#saved')return savedPage();
+  if(h==='#new/reel')return newPost('reel');
   if(h.indexOf('#g/')===0)return chat(null,h.slice(3));
   if(h.indexOf('#ginfo/')===0)return groupInfo(h.slice(7));
   if(h==='#newgroup')return newGroup('group');
@@ -352,7 +439,7 @@ function loadPeople(){return sb.from('profiles').select('*').order('name').then(
 
 /* ---------- home: stories + feed ---------- */
 function home(){
-  page('Updates',(isStandalone()?'':'<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;cursor:pointer" onclick="go(\'#install\')">'+lu('download',26,'#fff',2.2)+'<div style="flex:1"><b>Jholo App Download</b><div style="font-size:13px;opacity:.9">Home screen पर, notification के साथ</div></div>'+lu('chevron',22,'#fff')+'</div>')+notifCard()+'<div class="sec">Status</div><div class="stories" id="st" style="background:#fff"></div><div class="sec">Feed</div><div id="feed"><div class="empty">Loading…</div></div><button class="fab" onclick="go(\'#new\')" aria-label="New post">'+lu('pencil',24,'#fff',2)+'</button>',{right:hdrRight()});
+  page('Updates',(isStandalone()?'':'<div class="card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;cursor:pointer" onclick="go(\'#install\')">'+lu('download',26,'#fff',2.2)+'<div style="flex:1"><b>Jholo App Download</b><div style="font-size:13px;opacity:.9">Home screen पर, notification के साथ</div></div>'+lu('chevron',22,'#fff')+'</div>')+notifCard()+'<div class="sec">Status</div><div class="stories" id="st" style="background:#fff"></div><div class="chips" id="fch" style="background:#fff;padding:10px 12px 4px"><button class="on" data-m="all">सबके लिए</button><button data-m="fol">Following</button><button data-m="dist">मेरा ज़िला</button><button data-m="saved">🔖 Saved</button></div><div id="feed"><div class="empty">Loading…</div></div><button class="fab" onclick="go(\'#new\')" aria-label="New post">'+lu('pencil',24,'#fff',2)+'</button>',{right:hdrRight()});
   loadPeople().then(function(){
     sb.from('stories').select('*').order('created_at',{ascending:true}).then(function(r){var by={},order=[];(r.data||[]).forEach(function(s){if(!by[s.user_id]){by[s.user_id]=[];order.push(s.user_id)}by[s.user_id].push(s)});
       var mine=by[ME.id];var h='<button class="story" id="addStory"><div class="ring'+(mine?'':' seen')+'">'+avatar(ME)+'</div>'+(mine?'आपकी स्टोरी':'Your story')+'</button>';
@@ -360,21 +447,34 @@ function home(){
       $('st').innerHTML=h;
       $('addStory').onclick=function(){mine?viewStories(mine,ME):go('#new')};
       [].forEach.call($('st').querySelectorAll('[data-u]'),function(b){b.onclick=function(){var u=b.getAttribute('data-u');viewStories(by[u],PEOPLE[u])}})});
-    feed()})}
-function feed(){
-  sb.from('posts').select('*, likes(user_id), comments(id)').order('created_at',{ascending:false}).limit(50).then(function(r){var el=$('feed');if(!el)return;
+    [].forEach.call(document.querySelectorAll('#fch button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#fch button'),function(x){x.className=x===b?'on':''});var m=b.dataset.m;$('feed').innerHTML='<div class="empty">Loading…</div>';feed(m==='saved'?{saved:true}:{mode:m})}});
+    loadSocial().then(function(){feed({mode:'all'})})})}
+function feed(opts){opts=opts||{mode:'all'};
+  var q=sb.from('posts').select('*, likes(user_id), comments(id)');
+  if(opts.one)q=q.eq('id',opts.one);else if(opts.saved)q=q.in('id',Object.keys(SAVED).map(Number).concat([-1]));
+  q.order('created_at',{ascending:false}).limit(opts.one?1:60).then(function(r){var el=$('feed');if(!el)return;
     if(r.error){el.innerHTML='<div class="err">'+esc(errHi(r.error))+'</div>';return}
-    var ps=r.data||[];if(!ps.length){el.innerHTML='<div class="empty">अभी कोई पोस्ट नहीं।<br><br><button class="btn" style="max-width:240px" onclick="go(\'#new\')">पहली Post डालें</button></div>';return}
+    var ps=(r.data||[]).filter(function(p){return !BLOCKED[p.user_id]});
+    if(opts.mode==='fol')ps=ps.filter(function(p){return FOLLOW[p.user_id]||p.user_id===ME.id});
+    if(opts.mode==='dist')ps=ps.filter(function(p){var a=PEOPLE[p.user_id]||{};return (p.district||a.district||'')===(ME.district||'-')});
+    if(!opts.one&&!opts.saved)ps.sort(function(a,b){return (boostedFor(b)?1:0)-(boostedFor(a)?1:0)});
+    if(opts.one&&ps[0])sb.rpc('add_view',{pid:opts.one}).then(function(){});
+    if(!ps.length&&(opts.mode==='fol'||opts.mode==='dist'||opts.saved||opts.one)){el.innerHTML='<div class="empty">'+(opts.one?'यह पोस्ट अब नहीं है।':opts.saved?'अभी कुछ Save नहीं किया। पोस्ट पर 🔖 दबाएँ।':opts.mode==='fol'?'आप जिन्हें Follow करते हैं उनकी पोस्ट यहाँ दिखेंगी।':'आपके ज़िले की पोस्ट यहाँ दिखेंगी।')+'</div>';return}
+    if(!ps.length){el.innerHTML='<div class="empty">अभी कोई पोस्ट नहीं।<br><br><button class="btn" style="max-width:240px" onclick="go(\'#new\')">पहली Post डालें</button></div>';return}
     el.innerHTML=ps.map(function(p){var a=PEOPLE[p.user_id]||{},liked=(p.likes||[]).some(function(l){return l.user_id===ME.id});
-      return '<div class="post" data-p="'+p.id+'"><div class="hd row">'+avatar(a,38)+'<div style="flex:1"><b>'+esc(a.name)+'</b><div class="mut">'+esc(a.district||'')+' · '+ago(p.created_at)+'</div></div>'+(p.user_id===ME.id?'<button class="ic" data-del="'+p.id+'" aria-label="Delete">'+lu('trash',20)+'</button>':'')+'</div>'+
+      return '<div class="post" data-p="'+p.id+'">'+(boostedFor(p)?'<div style="padding:6px 14px 0;font-size:12px;font-weight:700;color:#B7791F">🚀 Boosted</div>':'')+'<div class="hd row"><span onclick="go(\'#u/'+p.user_id+'\')" style="cursor:pointer">'+avatar(a,38)+'</span><div style="flex:1;cursor:pointer" onclick="go(\'#u/'+p.user_id+'\')"><b>'+esc(a.name)+'</b><div class="mut">'+esc(p.district||a.district||'')+' · '+ago(p.created_at)+(p.views?' · 👁 '+fmtN(p.views):'')+'</div></div>'+(p.user_id!==ME.id&&!FOLLOW[p.user_id]?'<button class="btn ghost" data-fo="'+p.user_id+'" style="width:auto;margin:0;padding:6px 12px;font-size:13px">+ Follow</button>':'')+(p.user_id===ME.id?'<button class="ic" data-del="'+p.id+'" aria-label="Delete">'+lu('trash',20)+'</button>':'')+'</div>'+
       (p.media_url?mediaTag(p.media_url):'')+
-      '<div class="act"><button data-like="'+p.id+'" data-on="'+(liked?1:0)+'">'+'<i class="hrt">'+lu('heart',22,liked?'#5B3DF5':'currentColor')+'</i> <span>'+(p.likes||[]).length+'</span></button><button data-cm="'+p.id+'">'+lu('comment',21)+' '+(p.comments||[]).length+'</button>'+(p.user_id!==ME.id?'<button onclick="go(\'#chat/'+p.user_id+'\')">'+lu('send',20)+' Message</button>':'')+'</div>'+
+      '<div class="act"><button data-like="'+p.id+'" data-on="'+(liked?1:0)+'">'+'<i class="hrt">'+lu('heart',22,liked?'#5B3DF5':'currentColor')+'</i> <span>'+(p.likes||[]).length+'</span></button><button data-cm="'+p.id+'">'+lu('comment',21)+' '+(p.comments||[]).length+'</button>'+'<button data-sv="'+p.id+'" data-lbl="Save">'+lu('bookmark',21,SAVED[p.id]?'#5B3DF5':'currentColor')+' Save</button><button data-sh="'+p.id+'">'+lu('send',20)+' Share</button>'+(p.user_id===ME.id?'<button data-bo="'+p.id+'">🚀 Boost</button>':'')+'</div>'+
       (p.caption?'<div class="cap"><b>'+esc(a.name)+'</b> '+esc(p.caption)+'</div>':'')+'<div class="cmts" id="c'+p.id+'" hidden></div></div>'}).join('');
     [].forEach.call(el.querySelectorAll('[data-like]'),function(b){b.onclick=function(){var id=+b.getAttribute('data-like'),on=b.getAttribute('data-on')==='1',n=b.querySelector('span');
       b.setAttribute('data-on',on?0:1);b.querySelector('.hrt').innerHTML=lu('heart',22,on?'currentColor':'#5B3DF5');n.textContent=(+n.textContent)+(on?-1:1);
       (on?sb.from('likes').delete().eq('post_id',id).eq('user_id',ME.id):sb.from('likes').insert({post_id:id,user_id:ME.id})).then(function(){})}});
     [].forEach.call(el.querySelectorAll('[data-cm]'),function(b){b.onclick=function(){comments(+b.getAttribute('data-cm'))}});
-    [].forEach.call(el.querySelectorAll('[data-del]'),function(b){b.onclick=function(){if(!confirm('यह पोस्ट मिटा दें?'))return;sb.from('posts').delete().eq('id',+b.getAttribute('data-del')).then(feed)}})})}
+    [].forEach.call(el.querySelectorAll('[data-sv]'),function(b){b.onclick=function(){toggleSave(+b.dataset.sv,b)}});
+    [].forEach.call(el.querySelectorAll('[data-sh]'),function(b){b.onclick=function(){sharePost(+b.dataset.sh)}});
+    [].forEach.call(el.querySelectorAll('[data-bo]'),function(b){b.onclick=function(){boostPost(+b.dataset.bo)}});
+    [].forEach.call(el.querySelectorAll('[data-fo]'),function(b){b.onclick=function(){toggleFollow(b.dataset.fo,null);b.remove()}});
+    [].forEach.call(el.querySelectorAll('[data-del]'),function(b){b.onclick=function(){if(!confirm('यह पोस्ट मिटा दें?'))return;sb.from('posts').delete().eq('id',+b.getAttribute('data-del')).then(function(){feed(opts)})}})})}
 function comments(id){var box=$('c'+id);if(!box.hidden&&box.dataset.l){box.hidden=true;return}box.hidden=false;box.dataset.l=1;box.innerHTML='<span class="mut">Loading…</span>';
   sb.from('comments').select('*').eq('post_id',id).order('created_at').then(function(r){
     box.innerHTML=(r.data||[]).map(function(c){var a=PEOPLE[c.user_id]||{};return '<div style="margin:4px 0"><b>'+esc(a.name)+'</b> '+esc(c.body)+' <span class="mut">'+ago(c.created_at)+'</span></div>'}).join('')+
@@ -510,26 +610,28 @@ function openCamera(mode,maxSec){maxSec=maxSec||120;mode=mode||'photo';return ne
 function recordVideo(maxSec){return openCamera('video',maxSec)}
 
 /* ---------- new post / story ---------- */
-function newPost(){var kind='post',file=null;
-  page('New Post','<div class="card"><div class="tabs"><button class="on" id="kp">Post</button><button id="ks">Story</button></div>'+
+function newPost(k0){var kind='post',file=null;
+  page('New Post','<div class="card"><div class="tabs"><button class="on" id="kp">Post</button><button id="kr">🎬 Reel</button><button id="ks">Story</button></div>'+
     '<div class="attg" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><button id="pg"><i style="background:#BF59CF">'+ic('img',26,'#fff')+'</i>Gallery<input type="file" id="f" accept="image/*,video/*" hidden></button><button id="pc"><i style="background:#5B3DF5">'+ic('cam',26,'#fff')+'</i>Camera</button><button id="rv"><i style="background:#FF8A1F">'+ic('video',26,'#fff')+'</i>Video (2 min)</button></div>'+'<div class="preview" id="pv"></div>'+
     '<div id="musw" hidden><button class="btn ghost" id="mus" style="display:flex;align-items:center;justify-content:center;gap:8px">🎵 Music / आवाज़ जोड़ें</button><div id="musn" class="mut"></div></div><div id="capw"><label>कुछ लिखें</label><textarea id="cap" rows="3" maxlength="1000" placeholder="क्या चल रहा है?"></textarea></div>'+
     '<button class="btn" id="go">Post करें</button><p class="mut" id="hint">पोस्ट सबको होम पर दिखेगी।</p></div>');
-  $('kp').onclick=function(){kind='post';this.className='on';$('ks').className='';$('capw').hidden=false;$('musw').hidden=true;$('hint').textContent='Post सबको Home पर दिखेगी।'};
-  $('ks').onclick=function(){kind='story';this.className='on';$('kp').className='';$('capw').hidden=true;$('musw').hidden=false;$('hint').textContent='Story 24 घंटे तक दिखेगी।'};
+  $('kr').onclick=function(){kind='reel';this.className='on';$('kp').className='';$('ks').className='';$('capw').hidden=false;$('musw').hidden=true;$('hint').textContent='Reel (वीडियो) Reels में सबको दिखेगी।'};
+  $('kp').onclick=function(){kind='post';this.className='on';$('ks').className='';$('kr').className='';$('capw').hidden=false;$('musw').hidden=true;$('hint').textContent='Post सबको Home पर दिखेगी।'};
+  $('ks').onclick=function(){kind='story';this.className='on';$('kp').className='';$('kr').className='';$('capw').hidden=true;$('musw').hidden=false;$('hint').textContent='Story 24 घंटे तक दिखेगी।'};
   function setFile(f){file=f;if(!f){$('pv').innerHTML='';return}if(f.size>50*1024*1024){file=null;$('pv').innerHTML='<div class="err">फ़ाइल बहुत बड़ी है (50 MB तक)।</div>';return}
     var u=URL.createObjectURL(f);$('pv').innerHTML=/^video\//.test(f.type)?'<video src="'+u+'" controls playsinline></video>':'<img src="'+u+'" alt="">'}
   $('f').onchange=function(){setFile(this.files[0]);this.value=''};$('pg').onclick=function(e){if(e.target.id!=='f')$('f').click()};$('pc').onclick=function(){openCamera('photo').then(function(f){if(f)setFile(f)})};
   $('rv').onclick=function(){openCamera('video').then(function(f){if(f)setFile(f)})};
   if(window.PENDING){var pf=window.PENDING;window.PENDING=null;$('ks').onclick();setFile(pf)}
+  if(k0==='reel')$('kr').onclick();
   var music=null;$('mus').onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.35);display:flex;align-items:flex-end';
     o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:10px 16px 24px"><button class="btn ghost" data-a="f">🎵 फ़ोन से गाना चुनें</button><button class="btn ghost" data-a="r">🎤 अपनी आवाज़ record करें</button><p class="mut" style="font-size:12px">सिर्फ़ अपना या copyright-free गाना डालें।</p></div>';
     o.onclick=function(e){var a=e.target.getAttribute('data-a');o.remove();if(a==='f'){var i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=function(){if(i.files[0]){music=i.files[0];$('musn').textContent='🎵 '+music.name}};i.click()}
       else if(a==='r')voiceNote(function(f){if(f){music=f;$('musn').textContent='🎤 आपकी आवाज़ जुड़ गई'}})};document.body.appendChild(o)};
   $('go').onclick=function(){var b=this,cap=$('cap').value.trim();
-    if(kind==='story'&&!file)return showErr(b,'स्टोरी के लिए फ़ोटो या वीडियो चुनें।');if(!file&&!cap)return showErr(b,'फ़ोटो/वीडियो चुनें या कुछ लिखें।');
-    busy(b,true);(file?upload(file):Promise.resolve(null)).then(function(url){if(kind==='story'&&music)return upload(music).then(function(mu){return sb.from('stories').insert({user_id:ME.id,media_url:url,music_url:mu})});return kind==='story'?sb.from('stories').insert({user_id:ME.id,media_url:url}):sb.from('posts').insert({user_id:ME.id,caption:cap,media_url:url})})
-    .then(function(r){if(r.error)throw r.error;busy(b,false);go('#updates')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
+    if(kind==='story'&&!file)return showErr(b,'स्टोरी के लिए फ़ोटो या वीडियो चुनें।');if(kind==='reel'&&!(file&&/^video\//.test(file.type)))return showErr(b,'Reel के लिए वीडियो चुनें या रिकॉर्ड करें।');if(!file&&!cap)return showErr(b,'फ़ोटो/वीडियो चुनें या कुछ लिखें।');
+    busy(b,true);(file?upload(file):Promise.resolve(null)).then(function(url){if(kind==='story'&&music)return upload(music).then(function(mu){return sb.from('stories').insert({user_id:ME.id,media_url:url,music_url:mu})});return kind==='story'?sb.from('stories').insert({user_id:ME.id,media_url:url}):sb.from('posts').insert({user_id:ME.id,caption:cap,media_url:url,kind:kind,district:ME.district||null})})
+    .then(function(r){if(r.error)throw r.error;busy(b,false);go(kind==='reel'?'#reels':'#updates')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
 
 /* ---------- live: inbox, online status ---------- */
 var LIVE=null,ONLINE={},CUR=null,UNREAD={};
@@ -598,6 +700,7 @@ function chats(){if(!ME)return;
     el.innerHTML=items.map(function(i){return i.h}).join('')+empty+(others.length?'<div class="sec" id="pplh">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" data-n="'+esc((p.name+' '+(p.district||'')+' '+(p.phone||'')).toLowerCase())+'" data-p="1" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#5B3DF5">'+lu('chat',22)+'</span></div>'}).join(''):'');try{localStorage.setItem('jholo_cl_'+ME.id,el.innerHTML)}catch(e){}navRefresh();applyF()})}
 function navRefresh(){var nv=document.querySelector('.nav');if(nv){var t=document.createElement('div');t.innerHTML=navHtml();if(t.firstChild)nv.replaceWith(t.firstChild)}}
 
+function linkify(t){return t.replace(/(https?:\/\/[^\s<]+)/g,function(u){var pm=u.match(/#post\/(\d+)/);return pm?'<a href="#post/'+pm[1]+'" style="color:#5B3DF5;font-weight:600">📢 पोस्ट खोलें</a>':'<a href="'+u+'" target="_blank" rel="noopener" style="color:#5B3DF5">'+u+'</a>'})}
 function msgHtml(m,byId){var mine=m.sender===ME.id,h='';
   if(m.reply_to){var q=byId[m.reply_to];h+='<div style="border-left:3px solid #5B3DF5;background:rgba(0,0,0,.05);border-radius:8px;padding:4px 8px;margin-bottom:4px;font-size:13px">'+(q?'<b>'+esc(q.sender===ME.id?'आप':(PEOPLE[q.sender]||{}).name||'')+'</b><br>'+esc(preview(q)).slice(0,80):'<i>मैसेज</i>')+'</div>'}
   if(m.kind==='sticker')return stk(m.body,130)+'<small>'+hhmm(m.created_at)+(mine?' <span class="tk" style="color:'+(m.read_at?'#1e88e5':'#999')+'">'+(m.read_at?'✓✓':'✓')+'</span>':'')+'</small>';
@@ -609,7 +712,7 @@ function msgHtml(m,byId){var mine=m.sender===ME.id,h='';
   else if(m.kind==='event'){var ev=evOf(m);h+='<div style="min-width:210px"><div style="display:flex;gap:10px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:#FCE7F3;color:#E11D74;display:grid;place-items:center;flex:none">'+lu('cal',24)+'</span><div><b>'+esc(ev.t)+'</b><div class="mut" style="font-size:13px">'+esc(evWhen(ev))+(ev.pl?' · '+esc(ev.pl):'')+'</div></div></div><a href="'+icsUrl(ev)+'" download="event.ics" style="display:block;text-align:center;color:#5B3DF5;font-weight:700;padding:8px 0 2px;text-decoration:none">Calendar में जोड़ें</a></div>'}
   else if(m.kind==='contact'){var cp=(m.body||'').split('|');h+='<div style="display:flex;align-items:center;gap:10px;min-width:200px;padding:4px 0 8px;border-bottom:1px solid rgba(0,0,0,.08)">'+avatar(PEOPLE[cp[0]]||{name:cp[1]},42)+'<div><b>'+esc(cp[1]||'')+'</b><div class="mut" style="font-size:13px">'+esc(cp[2]||'')+'</div></div></div><button onclick="go(\'#chat/'+esc(cp[0])+'\')" style="border:0;background:none;color:#5B3DF5;font-weight:700;width:100%;padding:8px 0 2px;cursor:pointer">Message</button>'}
   else if(m.kind==='location')h+='<a href="https://www.openstreetmap.org/?mlat='+m.lat+'&mlon='+m.lng+'#map=17/'+m.lat+'/'+m.lng+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><div style="width:220px;height:110px;border-radius:10px;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);display:grid;place-items:center;font-size:40px">📍</div><b>Location देखें</b></a>';
-  if(m.body&&m.kind!=='contact'&&m.kind!=='event')h+=(h?'<div style="margin-top:4px">':'<div'+(onlyEmoji(m.body)?' style="font-size:40px;line-height:1.15"':'')+'>')+esc(m.body)+'</div>';
+  if(m.body&&m.kind!=='contact'&&m.kind!=='event')h+=(h?'<div style="margin-top:4px">':'<div'+(onlyEmoji(m.body)?' style="font-size:40px;line-height:1.15"':'')+'>')+linkify(esc(m.body))+'</div>';
   h+='<small>'+hhmm(m.created_at)+(mine?' <span class="tk" style="color:'+(m.read_at?'#1e88e5':'#999')+'">'+(m.read_at?'✓✓':'✓')+'</span>':'')+'</small>';
   return h}
 
@@ -780,7 +883,7 @@ function notifGate(){var denied=Notification.permission==='denied';
 
 /* ---------- swipe left/right between main tabs ---------- */
 (function(){var sx=0,sy=0,t0=0,ok=false;
-  function tabs(){return isKids()?['#chats']:['#chats','#updates','#communities','#calls']}
+  function tabs(){return isKids()?['#chats']:['#chats','#updates','#reels','#communities','#calls']}
   document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();
     ok=!!ME&&!document.querySelector('.overlay,.camx,.sv')&&!e.target.closest('input,textarea,video,audio,.stories,[contenteditable]')},{passive:true});
   document.addEventListener('touchend',function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
@@ -797,10 +900,10 @@ function soon(t){say(t+' — जल्द आ रहा है')}
 function dotMenu(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:60';
   var item=function(a,icn,t){return '<button data-a="'+a+'" style="display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:12px 18px;font-size:16px;text-align:left;cursor:pointer;color:#16132A"><span style="color:#6E6A85;display:grid">'+lu(icn,21)+'</span>'+t+'</button>'};
   o.innerHTML='<div style="position:absolute;top:56px;right:max(8px,calc(50% - 272px));min-width:230px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(22,19,42,.22);overflow:hidden;padding:6px 0">'+
-    item('grp','users','New group')+item('com','users','New community')+item('bc','cast','Broadcast list')+item('ld','device','Linked devices')+item('vault','lock','Private Vault 🔒')+item('st','star','Starred')+item('ra','check2','Read all')+item('ev','cal','Events')+item('ref','gift2','Refer &amp; Earn')+item('set','cog','Settings')+'</div>';
+    item('grp','users','New group')+item('com','users','New community')+item('bc','cast','Broadcast list')+item('ld','device','Linked devices')+item('vault','lock','Private Vault 🔒')+item('st','star','Starred')+item('svp','bookmark','Saved posts')+item('ra','check2','Read all')+item('ev','cal','Events')+item('ref','gift2','Refer &amp; Earn')+item('set','cog','Settings')+'</div>';
   o.onclick=function(e){var b=e.target.closest('[data-a]');o.remove();if(!b)return;var a=b.dataset.a;
     if(a==='set')go('#settings');else if(a==='ref')shareRef();else if(a==='bc')go('#broadcast');else if(a==='ld')go('#linked');else if(a==='ra')readAll();else if(a==='vault')go('#vault');
-    else go({grp:'#newgroup',com:'#newcommunity',st:'#starred',ev:'#events'}[a])};
+    else go({grp:'#newgroup',com:'#newcommunity',st:'#starred',ev:'#events',svp:'#saved'}[a])};
   document.body.appendChild(o)}
 function pickContact(cb){loadPeople().then(function(ps){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(22,19,42,.4);display:flex;align-items:flex-end';
   o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;max-height:75vh;overflow:auto"><div class="sec" style="padding:16px">Contact share करें</div>'+ps.filter(function(p){return p.id!==ME.id}).map(function(p){return '<div class="person" data-id="'+p.id+'">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+esc(p.district||'')+'</span></div></div>'}).join('')+'</div>';
@@ -955,7 +1058,7 @@ function shareRef(){var code=ME&&ME.ref_code;var link=appBase()+(code?'?ref='+co
 function me(){
   page('Profile','<div class="card" style="text-align:center">'+avatar(ME,96).replace('class="av"','class="av" style="width:96px;height:96px;margin:0 auto;font-size:40px"')+'<h2 style="margin:10px 0 2px">'+esc(ME.name)+'</h2><div class="mut">'+esc(ME.phone)+' · '+esc(ME.district||'')+'</div>'+
     '<label class="btn ghost" style="display:block;text-align:center">📷 Photo<input type="file" id="af" accept="image/*" hidden></label></div>'+
-    '<button class="btn" onclick="shareRef()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:12px">'+ic('gift',22,'#fff')+' Refer Friends'+(ME.ref_code?' · Code '+esc(ME.ref_code):'')+'</button>'+
+    '<button class="btn ghost" onclick="go(\'#u/'+ME.id+'\')" style="width:calc(100% - 24px);margin:12px 12px 0">मेरी Posts, Followers 👥</button>'+'<button class="btn" onclick="shareRef()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:12px">'+ic('gift',22,'#fff')+' Refer Friends'+(ME.ref_code?' · Code '+esc(ME.ref_code):'')+'</button>'+
     '<p class="mut" style="text-align:center">Jholo · बात भी, बचत भी</p>',{right:hdrRight()});
   $('af').onchange=function(){var f=this.files[0];if(!f)return;upload(f).then(function(u){return sb.from('profiles').update({avatar_url:u}).eq('id',ME.id).then(function(){ME.avatar_url=u;me()})}).catch(function(e){alert(errHi(e))})};
 }

@@ -1,0 +1,21 @@
+-- v10: reels, follow, save, boost, views, district feed
+alter table public.posts add column if not exists kind text default 'post';
+alter table public.posts add column if not exists views int default 0;
+alter table public.posts add column if not exists district text;
+create table if not exists public.follows(follower uuid not null references public.profiles(id) on delete cascade, followee uuid not null references public.profiles(id) on delete cascade, created_at timestamptz default now(), primary key(follower, followee));
+create table if not exists public.saves(user_id uuid not null references public.profiles(id) on delete cascade, post_id bigint not null references public.posts(id) on delete cascade, created_at timestamptz default now(), primary key(user_id, post_id));
+create table if not exists public.boosts(id bigserial primary key, post_id bigint not null references public.posts(id) on delete cascade, user_id uuid not null references public.profiles(id) on delete cascade, district text, days int not null default 1, ends_at timestamptz not null, status text not null default 'active', created_at timestamptz default now());
+alter table public.follows enable row level security;
+alter table public.saves enable row level security;
+alter table public.boosts enable row level security;
+drop policy if exists f_read on public.follows; create policy f_read on public.follows for select to authenticated using (true);
+drop policy if exists f_add on public.follows; create policy f_add on public.follows for insert to authenticated with check (follower = auth.uid() and follower <> followee);
+drop policy if exists f_del on public.follows; create policy f_del on public.follows for delete to authenticated using (follower = auth.uid());
+drop policy if exists s_own on public.saves; create policy s_own on public.saves for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists b_read on public.boosts; create policy b_read on public.boosts for select to authenticated using (true);
+drop policy if exists b_add on public.boosts; create policy b_add on public.boosts for insert to authenticated with check (user_id = auth.uid() and exists(select 1 from public.posts p where p.id = post_id and p.user_id = auth.uid()) and days between 1 and 7);
+drop policy if exists b_del on public.boosts; create policy b_del on public.boosts for delete to authenticated using (user_id = auth.uid());
+grant select, insert, delete on public.follows, public.saves, public.boosts to authenticated;
+grant usage on sequence public.boosts_id_seq to authenticated;
+create or replace function public.add_view(pid bigint) returns void language sql security definer set search_path = public as $$ update posts set views = coalesce(views,0) + 1 where id = pid $$;
+grant execute on function public.add_view(bigint) to authenticated;
