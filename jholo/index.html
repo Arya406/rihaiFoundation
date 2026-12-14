@@ -346,6 +346,22 @@ function userPage(uid){if(uid===ME.id&&false)return me();
 function postPage(pid){page('Post','<div id="feed"><div class="empty">Loading…</div></div>',{back:true});Promise.all([loadPeople(),loadSocial()]).then(function(){feed({one:pid})})}
 function savedPage(){page('Saved 🔖','<div id="feed"><div class="empty">Loading…</div></div>',{back:true});Promise.all([loadPeople(),loadSocial()]).then(function(){feed({saved:true})})}
 
+/* camera / mic permission help */
+function permState(name){try{return navigator.permissions.query({name:name}).then(function(r){return r.state}).catch(function(){return 'prompt'})}catch(e){return Promise.resolve('prompt')}}
+function mediaHelp(video){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:90;background:rgba(22,19,42,.45);display:flex;align-items:flex-end';
+  var app=isStandalone();
+  o.innerHTML='<div style="background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px 26px"><h3 style="margin:0 0 6px">🎤'+(video?' 📷':'')+' '+(video?'कैमरा और माइक':'माइक')+' की इजाज़त चाहिए</h3><p class="mut" style="margin:0 0 10px">फ़ोन ने पहले इजाज़त रोक दी थी, इसलिए अब पूछने वाला box नहीं आ रहा। एक बार ऐसे चालू करें:</p>'+
+   '<div style="line-height:1.9">'+(app?'1. फ़ोन पर <b>Jholo</b> के icon को दबाकर रखें → <b>App info</b><br>2. <b>Permissions</b> → <b>'+(video?'Camera और ':'')+'Microphone</b> → <b>Allow</b><br>3. Jholo बंद करके फिर खोलें':'1. ऊपर address bar में <b>🔒 / ⚙</b> पर दबाएँ<br>2. <b>Permissions</b> → <b>'+(video?'Camera और ':'')+'Microphone</b> → <b>Allow</b><br>3. पेज Reload करें')+'</div>'+
+   '<button class="btn" id="mhTry" style="margin-top:12px">फिर से कोशिश करें</button><button class="btn ghost" id="mhX">बंद करें</button></div>';
+  document.body.appendChild(o);$('mhX').onclick=function(){o.remove()};
+  $('mhTry').onclick=function(){navigator.mediaDevices.getUserMedia({audio:true,video:!!video}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.remove();say('इजाज़त मिल गई ✓ अब फिर से कॉल करें')}).catch(function(){say('अभी भी बंद है — ऊपर बताए तरीके से Allow करें')})}}
+function askMediaOnce(){if(!ME||!navigator.mediaDevices)return;try{if(localStorage.getItem('jholo_media_ok'))return}catch(e){}
+  Promise.all([permState('microphone'),permState('camera')]).then(function(st){if(st[0]==='granted'&&st[1]==='granted'){try{localStorage.setItem('jholo_media_ok','1')}catch(e){}return}
+    if(document.getElementById('mbar'))return;var cl=$('cl');if(!cl)return;var d=document.createElement('div');d.id='mbar';d.style.cssText='margin:8px 12px;display:flex;align-items:center;gap:10px;background:#F3F0FF;border:1px solid var(--line);border-radius:16px;padding:10px 12px';
+    d.innerHTML='<span style="font-size:22px">📞</span><span style="flex:1;font-size:14px">Call के लिए Camera और Mic की इजाज़त अभी दे दें</span><button class="btn" style="width:auto;margin:0;padding:8px 14px;font-size:14px">इजाज़त दें</button>';
+    d.querySelector('button').onclick=function(){navigator.mediaDevices.getUserMedia({audio:true,video:true}).then(function(s2){s2.getTracks().forEach(function(t){t.stop()});d.remove();try{localStorage.setItem('jholo_media_ok','1')}catch(e){}say('इजाज़त मिल गई ✓')}).catch(function(){d.remove();mediaHelp(true)})};
+    cl.parentNode.insertBefore(d,cl)})}
+
 /* ---------- start ---------- */
 function start(){
   try{var rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[A-Za-z0-9]{4,10}$/.test(rf))localStorage.setItem('jholo_ref',rf.toUpperCase())}catch(e){}
@@ -592,7 +608,7 @@ function openCamera(mode,maxSec){maxSec=maxSec||120;mode=mode||'photo';return ne
     return navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:true}).catch(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false})})
       .then(function(s){stream=s;v.srcObject=s;v.style.transform=facing==='user'?'scaleX(-1)':'none'})}
   function close(f){if(done)return;done=true;clearInterval(timer);if(stream)stream.getTracks().forEach(function(t){t.stop()});ov.remove();resolve(f)}
-  cam().catch(function(){alert('Please allow camera permission.');close(null)});
+  cam().catch(function(){mediaHelp(true);close(null)});
   ov.querySelector('.cxmodes').onclick=function(e){var b=e.target.closest('button');if(b)setMode(b.dataset.m)};
   $('cxx').onclick=function(){if(rec&&rec.state==='recording'){rec.onstop=null;rec.stop()}close(null)};
   $('cxf').onclick=function(){if(rec&&rec.state==='recording')return;facing=facing==='user'?'environment':'user';cam()};
@@ -637,7 +653,7 @@ function newPost(k0){var kind='post',file=null;
 var LIVE=null,ONLINE={},CUR=null,UNREAD={};
 function listenLive(){if(LIVE)return;
   LIVE=sb.channel('inbox-'+ME.id)
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver=eq.'+ME.id},function(pl){var m=pl.new;
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver=eq.'+ME.id},function(pl){var m=pl.new;if(m.kind==='ring')return;
       if(CUR&&CUR.uid===m.sender){CUR.add(m);CUR.markRead();if(document.hidden)sysNotify(m)}else{UNREAD[m.sender]=(UNREAD[m.sender]||0)+1;toast(m);badge();if(document.hidden)sysNotify(m);if(location.hash==='#chats')chats()}})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},function(pl){var m=pl.new;if(!m.group_id||m.sender===ME.id)return;
       if(CUR&&CUR.uid==='g:'+m.group_id){CUR.add(m);CUR.markRead();if(document.hidden)sysNotify(m)}else{var k='g:'+m.group_id;UNREAD[k]=(UNREAD[k]||0)+1;toast(m);badge();if(document.hidden)sysNotify(m);if((location.hash||'#chats')==='#chats')chats()}})
@@ -685,7 +701,7 @@ function chats(){if(!ME)return;
   page(isKids()?'Chats':'Jholo',(isKids()?'':'<div class="sbar"><input id="cq" type="search" placeholder="नाम या मोबाइल नंबर से Search" autocomplete="off"></div><div class="chips"><button class="on" data-f="all">All</button><button data-f="un">Unread</button><button data-f="grp">Groups</button><button data-f="ppl">लोग</button></div>')+'<div id="cqn"></div>'+(needNotifGate()?'<div id="nbar" style="margin:8px 12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:none;background:#F3F0FF"><span style="color:var(--g1)">'+lu('bell',24)+'</span><span style="flex:1;font-size:14px">नए Message और Call का पता चले — Notifications चालू करें</span><button class="btn" style="width:auto;margin:0;padding:8px 14px;font-size:14px" onclick="notifOn()">चालू करें</button><button class="ic" style="width:32px;height:32px;box-shadow:none" onclick="this.parentNode.remove();try{sessionStorage.setItem(\'jholo_nskip\',\'1\')}catch(e){}">✕</button></div>':'')+(!isKids()&&bioSupported()&&!bioOn()&&!(function(){try{return localStorage.getItem('jholo_bioask')}catch(e){return 1}})()?'<div id="bbar" style="margin:8px 12px;display:flex;align-items:center;gap:10px;background:#F3F0FF;border:1px solid var(--line);border-radius:16px;padding:10px 12px"><span style="font-size:22px">👆</span><span style="flex:1;font-size:14px">Fingerprint से ऐप खोलें — PIN डालने की ज़रूरत नहीं</span><button class="btn" style="width:auto;margin:0;padding:8px 14px;font-size:14px" onclick="bioEnable().then(function(){var x=$(\'bbar\');if(x)x.remove();say(\'Fingerprint Lock चालू ✓\')}).catch(function(){alert(\'इस फ़ोन में Fingerprint सेट नहीं हो पाया।\')})">चालू करें</button><button class="ic" style="width:32px;height:32px;box-shadow:none" onclick="this.parentNode.remove();try{localStorage.setItem(\'jholo_bioask\',\'1\')}catch(e){}">✕</button></div>':'')+'<div id="cl">'+(function(){try{return localStorage.getItem('jholo_cl_'+ME.id)||''}catch(e){return ''}})()+'</div><button class="fab" onclick="go(\'#people\')" aria-label="New chat">'+lu('msgplus',26,'#fff',2)+'</button>',{right:hdrRight()});
   var flt='all',applyF=function(){var q=($('cq')&&$('cq').value||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');if(qd.length>=4)q=qd;[].forEach.call(document.querySelectorAll('#cl [data-n]'),function(r){var ok=(!q||r.getAttribute('data-n').indexOf(q)>=0)&&(flt==='all'||(flt==='un'&&r.getAttribute('data-u')==='1')||(flt==='grp'&&r.getAttribute('data-g')==='1')||(flt==='ppl'&&r.getAttribute('data-p')==='1'));r.style.display=ok?'':'none'});if($('cq')){var vis=[].filter.call(document.querySelectorAll('#cl [data-n]'),function(r){return r.style.display!=='none'}).length;numHint($('cqn'),qd,qd.length>=10&&vis)}var sh=$('pplh');if(sh)sh.style.display=(flt==='all'||flt==='ppl')?'':'none'};
   if($('cq')){$('cq').oninput=applyF;[].forEach.call(document.querySelectorAll('.chips button'),function(b){b.onclick=function(){flt=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.chips button'),function(x){x.className=x===b?'on':''});applyF()}})}
-  Promise.all([loadPeople(),sb.from('messages').select('*').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).order('created_at',{ascending:false}).limit(800),myGroups()]).then(function(x){var ms=(x[1].data||[]).filter(function(m){return !m.group_id}),last={},order=[],un={},G=x[2];
+  Promise.all([loadPeople(),sb.from('messages').select('*').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).order('created_at',{ascending:false}).limit(800),myGroups()]).then(function(x){var ms=(x[1].data||[]).filter(function(m){return !m.group_id&&m.kind!=='ring'}),last={},order=[],un={},G=x[2];
     ms.forEach(function(m){var o=m.sender===ME.id?m.receiver:m.sender;if(!last[o]){last[o]=m;order.push(o)}if(m.receiver===ME.id&&!m.read_at)un[o]=(un[o]||0)+1});
     Object.keys(G.un).forEach(function(g){un['g:'+g]=G.un[g]});UNREAD=un;badge();
     var el=$('cl');if(!el)return;order=order.filter(function(o){return !LOCKED[o]});
@@ -697,7 +713,7 @@ function chats(){if(!ME)return;
     items.sort(function(a,b){return a.t<b.t?1:-1});
     var others=Object.keys(PEOPLE).filter(function(id){return id!==ME.id&&order.indexOf(id)<0&&!LOCKED[id]&&!BLOCKED[id]&&(!PEOPLE[id].kids||isKids())}).map(function(id){return PEOPLE[id]});
     var empty=!items.length?'<div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 20px">'+(isKids()?stk('panda',110):'<div style="width:96px;height:96px;border-radius:30px;display:grid;place-items:center;background:var(--pl);color:var(--g1)">'+lu('chat',52,null,1.7)+'</div>')+'<b style="font-size:18px;color:var(--ink)">अभी कोई chat नहीं</b><button class="btn" style="max-width:280px" onclick="go(\'#people\')">+ नई Chat शुरू करें</button>'+(isKids()?'':'<button class="btn ghost" style="max-width:280px" onclick="shareRef()">दोस्तों को Jholo पर बुलाएँ</button>')+'</div>':'';
-    el.innerHTML=items.map(function(i){return i.h}).join('')+empty+(others.length?'<div class="sec" id="pplh">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" data-n="'+esc((p.name+' '+(p.district||'')+' '+(p.phone||'')).toLowerCase())+'" data-p="1" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#5B3DF5">'+lu('chat',22)+'</span></div>'}).join(''):'');try{localStorage.setItem('jholo_cl_'+ME.id,el.innerHTML)}catch(e){}navRefresh();applyF()})}
+    el.innerHTML=items.map(function(i){return i.h}).join('')+empty+(others.length?'<div class="sec" id="pplh">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" data-n="'+esc((p.name+' '+(p.district||'')+' '+(p.phone||'')).toLowerCase())+'" data-p="1" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#5B3DF5">'+lu('chat',22)+'</span></div>'}).join(''):'');try{localStorage.setItem('jholo_cl_'+ME.id,el.innerHTML)}catch(e){}navRefresh();applyF();askMediaOnce()})}
 function navRefresh(){var nv=document.querySelector('.nav');if(nv){var t=document.createElement('div');t.innerHTML=navHtml();if(t.firstChild)nv.replaceWith(t.firstChild)}}
 
 function linkify(t){return t.replace(/(https?:\/\/[^\s<]+)/g,function(u){var pm=u.match(/#post\/(\d+)/);return pm?'<a href="#post/'+pm[1]+'" style="color:#5B3DF5;font-weight:600">📢 पोस्ट खोलें</a>':'<a href="'+u+'" target="_blank" rel="noopener" style="color:#5B3DF5">'+u+'</a>'})}
@@ -739,7 +755,7 @@ function chat(uid,gid){
     if(!gid&&BLOCKED[uid]){var cmp=document.querySelector('.composer');if(cmp){cmp.style.display='none';var bn=document.createElement('div');bn.className='composer';cmp.parentNode.insertBefore(bn,cmp);bn.innerHTML='<div style="text-align:center;width:100%;padding:8px">आपने '+esc(p.name)+' को Block किया है। <button class="btn ghost" style="width:auto;padding:8px 16px;margin:6px auto 0;display:block" onclick="toggleBlock(\''+uid+'\',\'\')">Unblock करें</button></div>'}}
     var box=$('ms'),stl=$('stl'),typing=false;var wc=wallCss();if(wc){document.body.style.background=wc;}
     var status=function(){if(!stl)return;if(gid){stl.innerHTML=typing?'<span style="color:#B9F6CA">'+esc(typingName)+' typing…</span>':esc(members.map(function(u){return u===ME.id?'आप':((PEOPLE[u]||{}).name||'').split(' ')[0]}).join(', '));return}stl.innerHTML=typing?'<span style="color:#2e7d32">typing…</span>':lastSeen(p)};status();
-    var add=function(m){if(box.querySelector('.empty'))box.innerHTML='';byId[m.id]=m;var ex=box.querySelector('[data-id="'+m.id+'"]');
+    var add=function(m){if(m.kind==='ring')return;if(box.querySelector('.empty'))box.innerHTML='';byId[m.id]=m;var ex=box.querySelector('[data-id="'+m.id+'"]');
       var d=ex||document.createElement('div');d.className='m'+(m.sender===ME.id?' me':'')+(m.kind==='sticker'?' stk':'');d.setAttribute('data-id',m.id);d.innerHTML=(gid&&m.sender!==ME.id&&m.kind!=='sticker'?'<div style="font-size:12.5px;font-weight:700;color:'+uCol(m.sender)+'">'+esc((PEOPLE[m.sender]||{}).name||'')+'</div>':'')+msgHtml(m,byId)+(isStar(m.id)?'<span style="position:absolute;top:4px;right:6px;font-size:11px">⭐</span>':'');d.style.position='relative';
       if(!ex){box.appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
       if(m.kind==='call'&&!gid){d.style.cursor='pointer';d.onclick=function(){startCall(uid,callInfo(m).video)}}d.oncontextmenu=function(e){e.preventDefault();menu(m)};var pt=null;d.ontouchstart=function(){pt=setTimeout(function(){menu(m)},550)};d.ontouchend=d.ontouchmove=function(){clearTimeout(pt)}};
@@ -807,7 +823,7 @@ function voiceNote(done){var ctrl={want:'',rec:null,stop:function(){ctrl.want='s
     rec.onstop=function(){clearInterval(tm);bar.remove();st.getTracks().forEach(function(t){t.stop()});if(!cancel&&Date.now()-t0<800)say('🎤 Mic दबाकर रखें और बोलें');if(cancel||Date.now()-t0<800)return done(null);var type=(rec.mimeType||'audio/webm').split(';')[0];done(new File(ch,'voice-'+Date.now()+'.'+(/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm'),{type:type}))};
     $('vx').onclick=function(){cancel=true;rec.stop()};$('vs').onclick=function(){rec.stop()};ctrl.rec=rec;rec.start(250);if(navigator.vibrate)navigator.vibrate(40);
     if(ctrl.want==='stop'){cancel=true;rec.stop();say('🎤 Mic दबाकर रखें और बोलें')}
-  }).catch(function(){alert('माइक की इजाज़त नहीं मिली। Browser में 🔒 → Microphone → Allow करें।');done(null)});return ctrl}
+  }).catch(function(){mediaHelp(false);done(null)});return ctrl}
 
 function kidsPeople(){page('Chats','<div id="pl"><div class="empty">Loading…</div></div>');
   Promise.all([loadPeople(),sb.from('messages').select('sender,receiver').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).limit(1000)]).then(function(x){var ids={};(x[1].data||[]).forEach(function(m){ids[m.sender===ME.id?m.receiver:m.sender]=1});
@@ -1089,10 +1105,15 @@ function ringTone(on){if(!on){if(ring){clearInterval(ring.t);try{ring.ctx.close(
 function remoteAudio(uid,st){var el=document.getElementById('ra-'+uid);if(!st){if(el){el.srcObject=null;el.remove()}return}
   if(!el){el=document.createElement('audio');el.id='ra-'+uid;el.autoplay=true;el.setAttribute('playsinline','');el.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';document.body.appendChild(el)}
   var at=st.getAudioTracks(),cur=el.srcObject,same=cur&&cur.getAudioTracks().length===at.length&&at.every(function(t){return cur.getAudioTracks().indexOf(t)>=0});
-  if(!same&&at.length)el.srcObject=new MediaStream(at);el.muted=false;el.volume=1;
+  if(!same&&at.length){el.srcObject=new MediaStream(at);if(el.__g){try{el.__g.src.disconnect();el.__g.g.disconnect()}catch(e){}el.__g=null}}if(!el.__g)el.muted=false;el.volume=1;if(CALL&&CALL.spk&&!el.__g)setTimeout(applySpeaker,50);
   if(!st.__ra){st.__ra=1;st.addEventListener('addtrack',function(){remoteAudio(uid,st)})}
   if(el.paused){var pl=el.play();if(pl&&pl.catch)pl.catch(function(){})}}
-function kickAudio(){[].forEach.call(document.querySelectorAll('audio[id^="ra-"]'),function(a){a.muted=false;if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}})}
+var SPK_CTX=null;
+function applySpeaker(){var c=CALL;if(!c)return;[].forEach.call(document.querySelectorAll('audio[id^="ra-"]'),function(el){var on=!!c.spk;
+    if(el.setSinkId&&navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){navigator.mediaDevices.enumerateDevices().then(function(ds){var outs=ds.filter(function(d){return d.kind==='audiooutput'});var sp=outs.find(function(d){return /speaker|स्पीकर/i.test(d.label)}),ep=outs.find(function(d){return /earpiece|receiver|handset/i.test(d.label)});var t=on?(sp||outs.find(function(d){return d.deviceId==='default'})):(ep||outs.find(function(d){return d.deviceId==='default'}));if(t)el.setSinkId(t.deviceId).catch(function(){})}).catch(function(){})}
+    try{if(on&&el.srcObject&&!el.__g){SPK_CTX=SPK_CTX||new (window.AudioContext||window.webkitAudioContext)();var src=SPK_CTX.createMediaStreamSource(el.srcObject),g=SPK_CTX.createGain();g.gain.value=2.6;src.connect(g);g.connect(SPK_CTX.destination);el.__g={src:src,g:g};el.muted=true;SPK_CTX.resume()}
+      else if(!on&&el.__g){el.__g.src.disconnect();el.__g.g.disconnect();el.__g=null;el.muted=false}}catch(e){}})}
+function kickAudio(){[].forEach.call(document.querySelectorAll('audio[id^="ra-"]'),function(a){if(!a.__g)a.muted=false;if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}})}
 document.addEventListener('touchstart',kickAudio,{passive:true});document.addEventListener('click',kickAudio,true);
 setInterval(function(){if(CALL)kickAudio()},1500);
 function getMedia(video,facing){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:video?{facingMode:facing||'user',width:{ideal:640},height:{ideal:480}}:false})}
@@ -1109,7 +1130,8 @@ function addPeer(uid,initiator,offerSdp){var c=CALL;if(!c||c.peers[uid])return c
   pr.pc.onconnectionstatechange=function(){var s=pr.pc.connectionState;if(s==='connected'){pr.state='live';if(!c.t0){c.t0=Date.now();c.timer=setInterval(tickTimer,1000)}drawCall()}
     else if(s==='failed'){pr.state='failed';drawCall();setTimeout(function(){dropPeer(uid,true)},1500)}
     else if(s==='disconnected'){setTimeout(function(){if(pr.pc.connectionState==='disconnected'||pr.pc.connectionState==='failed')dropPeer(uid,true)},4000)}};
-  if(initiator){pr.pc.createOffer().then(function(o){return pr.pc.setLocalDescription(o).then(function(){return signal(uid,{t:'offer',sdp:o.sdp,video:c.video,id:c.id,members:Object.keys(c.peers).filter(function(x){return x!==uid})})})}).catch(function(){})}
+  if(initiator){pr.pc.createOffer().then(function(o){return pr.pc.setLocalDescription(o).then(function(){return signal(uid,{t:'offer',sdp:o.sdp,video:c.video,id:c.id,members:Object.keys(c.peers).filter(function(x){return x!==uid})})})}).catch(function(){});
+    var rn=0;pr.rs=setInterval(function(){if(CALL!==c||!c.peers[uid]||pr.pc.remoteDescription||pr.state==='live'||++rn>14){clearInterval(pr.rs);return}var ld=pr.pc.localDescription;if(ld)signal(uid,{t:'offer',sdp:ld.sdp,video:c.video,id:c.id,members:Object.keys(c.peers).filter(function(x){return x!==uid})})},3000)}
   else pr.pc.setRemoteDescription({type:'offer',sdp:offerSdp}).then(function(){flushIce(pr);return pr.pc.createAnswer()}).then(function(a){return pr.pc.setLocalDescription(a).then(function(){return signal(uid,{t:'answer',sdp:a.sdp,id:c.id})})}).catch(function(){});
   return pr}
 function flushIce(pr){pr.ice.forEach(function(x){pr.pc.addIceCandidate(x).catch(function(){})});pr.ice=[]}
@@ -1119,7 +1141,8 @@ function tickTimer(){var c=CALL;if(!c||!c.t0)return;var s=Math.floor((Date.now()
 
 function startCall(uid,video){if(CALL||RING)return;if(!navigator.mediaDevices||!window.RTCPeerConnection)return alert('इस फ़ोन/ब्राउज़र में कॉल नहीं चलती। Chrome में खोलकर देखें।');
   CALL={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),video:video,peers:{},inviting:{},facing:'user',caller:true,to:uid};CALL.inviting[uid]=1;drawCall();
-  getMedia(video).then(function(st){if(!CALL)return st.getTracks().forEach(function(t){t.stop()});CALL.local=st;addPeer(uid,true);drawCall()}).catch(function(){alert('माइक/कैमरा की इजाज़त नहीं मिली।');hangup()});
+  sb.from('messages').insert({sender:ME.id,receiver:uid,kind:'ring',body:'📞 '+(video?'Video':'Voice')+' call आ रही है — उठाने के लिए दबाएँ'}).then(function(){});
+  getMedia(video).then(function(st){if(!CALL)return st.getTracks().forEach(function(t){t.stop()});CALL.local=st;addPeer(uid,true);drawCall()}).catch(function(){mediaHelp(video);hangup()});
   noAnswer(uid)}
 function noAnswer(uid){setTimeout(function(){var c=CALL;if(c&&c.inviting[uid]){delete c.inviting[uid];var pr=c.peers[uid];if(pr&&pr.state!=='live'){try{pr.pc.close()}catch(e){}delete c.peers[uid];signal(uid,{t:'end',id:c.id})}
   if(!Object.keys(c.peers).length)hangup('जवाब नहीं मिला');else drawCall()}},45000)}
@@ -1128,6 +1151,7 @@ function invite(uid){var c=CALL;if(!c||c.peers[uid]||Object.keys(c.peers).length
 function onSignal(m){var c=CALL;
   if(m.t==='offer'){ensurePerson(m.from,m.name);
     if(c&&c.id===m.id){if(c.local){delete c.inviting[m.from];addPeer(m.from,false,m.sdp);drawCall()}return}   // someone in our call joining
+    if(RING&&RING.id===m.id)return;
     if(c||RING){signal(m.from,{t:'busy',id:m.id});return}
     RING={from:m.from,id:m.id,video:!!m.video,sdp:m.sdp,members:m.members||[]};ringTone(true);drawCall();sysNotifyRing(RING);
     RING.to=setTimeout(function(){if(RING&&RING.id===m.id){ringTone(false);RING=null;drawCall()}},45000);return}
@@ -1141,7 +1165,7 @@ function acceptCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTim
   CALL={id:r.id,video:r.video,peers:{},inviting:{},facing:'user'};drawCall();
   getMedia(r.video).then(function(st){if(!CALL)return st.getTracks().forEach(function(t){t.stop()});CALL.local=st;addPeer(r.from,false,r.sdp);
     r.members.filter(function(x){return x!==ME.id&&x!==r.from}).forEach(function(x){addPeer(x,true)});drawCall()})
-  .catch(function(){alert('माइक/कैमरा की इजाज़त नहीं मिली।');signal(r.from,{t:'end',id:r.id});hangup()})}
+  .catch(function(){mediaHelp(r.video);signal(r.from,{t:'end',id:r.id});hangup()})}
 function declineCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTimeout(r.to);signal(r.from,{t:'end',id:r.id});drawCall()}
 function hangup(msg){var c=CALL;CALL=null;if(c&&c.caller&&c.to&&!c.logged){c.logged=1;sb.from('messages').insert({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)}).select().single().then(function(r){if(r.data&&CUR&&CUR.uid===c.to)CUR.add(r.data)})}if(c){Object.keys(c.peers).forEach(function(u){var pr=c.peers[u];try{pr.dc&&pr.dc.readyState==='open'&&pr.dc.send('bye')}catch(e){}remoteAudio(u,null);signal(u,{t:'end',id:c.id});setTimeout(function(){try{pr.pc.close()}catch(e){}},300)});
     clearInterval(c.timer);if(c.local)c.local.getTracks().forEach(function(t){t.stop()})}
@@ -1176,12 +1200,13 @@ function drawCall(){var c=CALL,r=RING,ov=$('callov');
   ov.innerHTML=grid+'<div class="who"'+(c.video&&live.length?' style="position:absolute;top:12px;left:12px;text-align:left"':'')+'>'+(c.video&&live.length?'':(ids.length===1?avatar(PEOPLE[ids[0]]||{},96):'<div style="font-size:60px">👥</div>'))+
     '<h2 style="margin:0;font-size:'+(c.video&&live.length?'16px':'24px')+'">'+esc(names)+'</h2><p id="cst" style="margin:4px 0">'+stateTxt+'</p><p id="ctm" style="font-size:18px;margin:0"></p></div>'+
     (!c.video?'<div id="aud"></div>':'')+
-    '<div class="bar"><button class="grey" id="cmute" aria-label="Mute">'+ic('mic',28,'#fff')+'</button>'+(c.video?'<button class="grey" id="cflip" aria-label="Flip camera" style="position:relative">'+ic('flip',28,'#fff')+'<span style="position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#fff">कैमरा बदलें</span></button>':'')+(ids.length<3?'<button class="grey" id="cadd" aria-label="Add person">'+ic('adduser',28,'#fff')+'</button>':'')+'<button class="red" id="cend" aria-label="End call">'+ic('end',30,'#fff')+'</button></div>';
+    '<div class="bar"><button class="grey" id="cmute" aria-label="Mute">'+ic('mic',28,'#fff')+'</button><button class="grey" id="cspk" aria-label="Speaker" style="position:relative'+(c.spk?';background:#fff':'')+'">'+'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="'+(c.spk?'#16132A':'#fff')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>'+'<span style="position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#fff">'+(c.spk?'Speaker चालू':'Speaker')+'</span></button>'+(c.video?'<button class="grey" id="cflip" aria-label="Flip camera" style="position:relative">'+ic('flip',28,'#fff')+'<span style="position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#fff">कैमरा बदलें</span></button>':'')+(ids.length<3?'<button class="grey" id="cadd" aria-label="Add person">'+ic('adduser',28,'#fff')+'</button>':'')+'<button class="red" id="cend" aria-label="End call">'+ic('end',30,'#fff')+'</button></div>';
   if(c.local&&$('lv')){$('lv').srcObject=c.local;$('lv').style.transform=c.facing==='environment'?'none':'scaleX(-1)'}
   ids.forEach(function(u){var pr=c.peers[u];if(!pr.remote)return;remoteAudio(u,pr.remote);if(c.video){var v=ov.querySelector('[data-v="'+u+'"]');if(v){v.muted=true;v.srcObject=pr.remote}}});
   var mt=c.local&&c.local.getAudioTracks()[0];if(mt&&!mt.enabled)$('cmute').innerHTML=ic('micoff',28,'#fff');
   $('cmute').onclick=function(){var tr=c.local&&c.local.getAudioTracks()[0];if(!tr)return;tr.enabled=!tr.enabled;this.innerHTML=ic(tr.enabled?'mic':'micoff',28,'#fff')};
-  if($('cflip'))$('cflip').onclick=flipCam;if($('cadd'))$('cadd').onclick=addPersonSheet;
+  if($('cflip'))$('cflip').onclick=flipCam;
+  if($('cspk'))$('cspk').onclick=function(){c.spk=!c.spk;applySpeaker();drawCall();say(c.spk?'🔊 Speaker चालू':'Speaker बंद')};if($('cadd'))$('cadd').onclick=addPersonSheet;
   $('cend').onclick=function(){hangup()};tickTimer()}
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
