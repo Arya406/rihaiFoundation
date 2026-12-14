@@ -10,7 +10,10 @@ const PRIV = (RAW_KEY.match(/[A-Za-z0-9_-]{43}/) || [""])[0];
 let VAPID_OK = false;
 try { webpush.setVapidDetails("mailto:support@jholo.co.in", VAPID_PUBLIC, PRIV); VAPID_OK = true; }
 catch (e) { console.error("VAPID key problem: length", RAW_KEY.length, String(e)); }
-const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// new-style secret keys first, legacy service role key as fallback
+let SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+try { const sk = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); const v = Object.values(sk)[0]; if (typeof v === "string" && v) SERVICE_KEY = v; } catch (_e) { /* keep legacy */ }
+const db = createClient(Deno.env.get("SUPABASE_URL")!, SERVICE_KEY, { auth: { persistSession: false } });
 
 function previewOf(m: any): string {
   if (m.kind === "call") {
@@ -24,10 +27,14 @@ Deno.serve(async (req) => {
   try {
     if (!VAPID_OK) return new Response("vapid-missing");
     const { message_id } = await req.json();
-    const { data: m } = await db.from("messages").select("*").eq("id", message_id).maybeSingle();
-    if (!m || Date.now() - new Date(m.created_at).getTime() > 120000) return new Response("skip");
+    const { data: m, error: me } = await db.from("messages").select("*").eq("id", message_id).maybeSingle();
+    if (me) { console.error("read message failed", me.message); return new Response("read-error"); }
+    if (!m) return new Response("skip-notfound");
+    if (Date.now() - new Date(m.created_at).getTime() > 120000) return new Response("skip-old");
+    if (!m.receiver) return new Response("skip-group");
     const { data: sender } = await db.from("profiles").select("name").eq("id", m.sender).maybeSingle();
     const { data: subs } = await db.from("push_subs").select("*").eq("user_id", m.receiver);
+    if (!subs || !subs.length) return new Response("no-subscription");
     const missed = m.kind === "call" && String(m.body).startsWith("missed");
     const payload = JSON.stringify({
       title: missed ? `Missed call · ${sender?.name ?? "Jholo"}` : (sender?.name ?? "Jholo"),
@@ -40,6 +47,6 @@ Deno.serve(async (req) => {
         if ([401, 403, 404, 410].includes(e?.statusCode)) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
       }
     }));
-    return new Response("ok");
+    return new Response("ok:" + subs.length);
   } catch (_e) { return new Response("err", { status: 200 }); }
 });

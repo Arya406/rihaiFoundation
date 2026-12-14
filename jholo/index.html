@@ -1101,6 +1101,7 @@ function chanTo(uid){if(outChans[uid])return outChans[uid];var c=sb.channel('cal
 function signal(uid,payload){if(!uid)return Promise.resolve();payload.from=ME.id;payload.name=ME.name;return chanTo(uid).then(function(c){return c.send({type:'broadcast',event:'sig',payload:payload})})}
 function listenCalls(){if(selfChan)return;selfChan=sb.channel('call-'+ME.id,{config:{broadcast:{self:false}}}).on('broadcast',{event:'sig'},function(m){onSignal(m.payload)}).subscribe()}
 function stopCalls(){if(selfChan){sb.removeChannel(selfChan);selfChan=null}Object.keys(outChans).forEach(function(k){outChans[k].then(function(c){sb.removeChannel(c)})});outChans={};hangup()}
+var rb=null;function ringBack(on){if(!on){if(rb){clearInterval(rb.t);try{rb.ctx.close()}catch(e){}rb=null}return}if(rb)return;try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var beep=function(){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=425;o.connect(g);g.connect(ctx.destination);g.gain.value=.08;o.start();o.stop(ctx.currentTime+1)};beep();rb={ctx:ctx,t:setInterval(beep,3000)}}catch(e){}}
 function ringTone(on){if(!on){if(ring){clearInterval(ring.t);try{ring.ctx.close()}catch(e){}ring=null}return}if(ring)return;try{var ctx=new (window.AudioContext||window.webkitAudioContext)();ring={ctx:ctx,t:setInterval(function(){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=520;o.connect(g);g.connect(ctx.destination);g.gain.value=.15;o.start();o.stop(ctx.currentTime+.6)},1500)}}catch(e){}
   if(navigator.vibrate)navigator.vibrate([400,200,400,200,400])}
 function remoteAudio(uid,st){var el=document.getElementById('ra-'+uid);if(!st){if(el){el.srcObject=null;el.remove()}return}
@@ -1152,12 +1153,13 @@ function invite(uid){var c=CALL;if(!c||c.peers[uid]||Object.keys(c.peers).length
 function onSignal(m){var c=CALL;
   if(m.t==='offer'){ensurePerson(m.from,m.name);
     if(c&&c.id===m.id){if(c.local){delete c.inviting[m.from];addPeer(m.from,false,m.sdp);drawCall()}return}   // someone in our call joining
-    if(RING&&RING.id===m.id)return;
+    if(RING&&RING.id===m.id){signal(m.from,{t:'ringing',id:m.id});return}
     if(c||RING){signal(m.from,{t:'busy',id:m.id});return}
-    RING={from:m.from,id:m.id,video:!!m.video,sdp:m.sdp,members:m.members||[]};ringTone(true);drawCall();sysNotifyRing(RING);
+    RING={from:m.from,id:m.id,video:!!m.video,sdp:m.sdp,members:m.members||[]};signal(m.from,{t:'ringing',id:m.id});ringTone(true);drawCall();sysNotifyRing(RING);
     RING.to=setTimeout(function(){if(RING&&RING.id===m.id){ringTone(false);RING=null;drawCall()}},45000);return}
   if(m.t==='end'&&RING&&RING.id===m.id&&RING.from===m.from){ringTone(false);clearTimeout(RING.to);RING=null;drawCall();return}
   if(!c||m.id!==c.id)return;var pr=c.peers[m.from];
+  if(m.t==='ringing'){if(!c.acked){c.acked=1;drawCall()}return}
   if(m.t==='answer'&&pr){delete c.inviting[m.from];pr.pc.setRemoteDescription({type:'answer',sdp:m.sdp}).then(function(){flushIce(pr)});drawCall()}
   else if(m.t==='ice'&&pr){if(pr.pc.remoteDescription)pr.pc.addIceCandidate(m.c).catch(function(){});else pr.ice.push(m.c)}
   else if(m.t==='end')dropPeer(m.from,false);
@@ -1168,7 +1170,7 @@ function acceptCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTim
     r.members.filter(function(x){return x!==ME.id&&x!==r.from}).forEach(function(x){addPeer(x,true)});drawCall()})
   .catch(function(){mediaHelp(r.video);signal(r.from,{t:'end',id:r.id});hangup()})}
 function declineCall(){var r=RING;if(!r)return;RING=null;ringTone(false);clearTimeout(r.to);signal(r.from,{t:'end',id:r.id});drawCall()}
-function hangup(msg){var c=CALL;CALL=null;if(c&&c.caller&&c.to&&!c.logged){c.logged=1;sb.from('messages').insert({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)}).select().single().then(function(r){if(r.data&&CUR&&CUR.uid===c.to)CUR.add(r.data)})}if(c){Object.keys(c.peers).forEach(function(u){var pr=c.peers[u];try{pr.dc&&pr.dc.readyState==='open'&&pr.dc.send('bye')}catch(e){}remoteAudio(u,null);signal(u,{t:'end',id:c.id});setTimeout(function(){try{pr.pc.close()}catch(e){}},300)});
+function hangup(msg){var c=CALL;CALL=null;ringBack(false);if(c&&c.caller&&c.to&&!c.logged){c.logged=1;sb.from('messages').insert({sender:ME.id,receiver:c.to,kind:'call',body:(c.t0?'done':'missed')+':'+(c.video?'v':'a')+':'+(c.t0?Math.round((Date.now()-c.t0)/1000):0)}).select().single().then(function(r){if(r.data&&CUR&&CUR.uid===c.to)CUR.add(r.data)})}if(c){Object.keys(c.peers).forEach(function(u){var pr=c.peers[u];try{pr.dc&&pr.dc.readyState==='open'&&pr.dc.send('bye')}catch(e){}remoteAudio(u,null);signal(u,{t:'end',id:c.id});setTimeout(function(){try{pr.pc.close()}catch(e){}},300)});
     clearInterval(c.timer);if(c.local)c.local.getTracks().forEach(function(t){t.stop()})}
   var ov=$('callov');if(ov){if(msg){ov.innerHTML='<div class="who"><h2>'+esc(msg)+'</h2></div>';setTimeout(function(){if(!CALL&&!RING&&$('callov'))$('callov').remove()},800)}else ov.remove()}}
 function flipCam(){var c=CALL;if(!c||!c.local||!c.video||c.flipping)return;c.flipping=true;var want=c.facing==='environment'?'user':'environment';
@@ -1197,7 +1199,8 @@ function drawCall(){var c=CALL,r=RING,ov=$('callov');
   var grid='';
   if(c.video){grid='<div style="position:absolute;inset:0;display:grid;grid-template-columns:'+(n>1?'1fr 1fr':'1fr')+';grid-auto-rows:1fr;gap:2px;background:#000">'+(ids.length?ids.map(function(u){return '<div style="position:relative;overflow:hidden"><video data-v="'+u+'" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video><div style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px;font-size:13px">'+esc(pname(u))+(c.peers[u].state!=='live'?' · '+(c.inviting[u]?'Ringing…':'Connecting…'):'')+'</div></div>'}).join(''):'')+'</div><video class="local" id="lv" autoplay playsinline muted></video>'}
   var names=ids.map(pname).join(', ')||'…';
-  var stateTxt=live.length?'':(Object.keys(c.inviting).length?'Ringing…':'Connecting…');
+  var inv=Object.keys(c.inviting).length,stateTxt=live.length?'':(inv?(c.acked?'🔔 घंटी जा रही है… (Ringing)':'📞 Calling… (सामने वाले का Jholo बंद हो तो उसे नोटिफिकेशन जा रहा है)'):'Connecting…');
+  ringBack(!!(c.caller&&inv&&!live.length));
   ov.innerHTML=grid+'<div class="who"'+(c.video&&live.length?' style="position:absolute;top:12px;left:12px;text-align:left"':'')+'>'+(c.video&&live.length?'':(ids.length===1?avatar(PEOPLE[ids[0]]||{},96):'<div style="font-size:60px">👥</div>'))+
     '<h2 style="margin:0;font-size:'+(c.video&&live.length?'16px':'24px')+'">'+esc(names)+'</h2><p id="cst" style="margin:4px 0">'+stateTxt+'</p><p id="ctm" style="font-size:18px;margin:0"></p></div>'+
     (!c.video?'<div id="aud"></div>':'')+
