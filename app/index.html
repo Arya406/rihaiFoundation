@@ -528,8 +528,8 @@ function waLink(ph,msg){return 'https://wa.me/91'+String(ph).replace(/\D/g,'').s
 function team(){setNav('cases');needAuth(function(){
   if(!S.user.admin)return go(homeOf(S.user.role));
   page('<div class="card">'+backBtn('#cases')+'<h2>🛡️ Team panel <span class="hi">टीम पैनल</span></h2>'+
-  '<div class="tabs"><button type="button" class="on" id="tD">'+esc(P(['Dashboard','डैशबोर्ड']))+'</button><button type="button" id="tL">'+esc(P(['Leads','लीड']))+'</button><button type="button" id="tR">'+esc(P(['Register','दर्ज करें']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
-  var tabs={tD:teamDash,tL:function(){teamLeads(true)},tR:teamReg};
+  '<div class="tabs"><button type="button" class="on" id="tD">'+esc(P(['Dashboard','डैशबोर्ड']))+'</button><button type="button" id="tL">'+esc(P(['Leads','लीड']))+'</button><button type="button" id="tA">'+esc(P(['Advocates','अधिवक्ता']))+'</button><button type="button" id="tR">'+esc(P(['Register','दर्ज करें']))+'</button></div></div><div id="tb">'+esc(P(k('wait')))+'</div>');
+  var tabs={tD:teamDash,tL:function(){teamLeads(true)},tA:function(){teamAdv(true)},tR:teamReg};
   Object.keys(tabs).forEach(function(id){document.getElementById(id).onclick=function(){Object.keys(tabs).forEach(function(x){document.getElementById(x).className=x===id?'on':''});tabs[id]()}});
   teamDash()})}
 function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wait'));
@@ -579,6 +579,47 @@ function teamLeads(reload){var el=document.getElementById('tb');
         var info='Rihai Foundation — नया मामला '+id+'\n'+typeTxt(c.caseType)+'\nज़िला: '+c.district+(c.policeStation?', थाना: '+c.policeStation:'')+'\nपरिवार: '+c.clientName+' — '+c.phone+'\n'+String(c.description||'').slice(0,300)+'\n\nकृपया परिवार से संपर्क करें। ऐप: rihaifoundation.com/app\nC/o रिहाई फाउंडेशन';
         el.querySelector('[data-res="'+id+'"]').innerHTML='<div class="okbox">✅ '+esc(P(['Allotted','अलॉट हो गया']))+'</div>'+(v?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(v.phone,info)+'">'+WA+' '+esc(P(['Send to volunteer '+v.name,'वॉलंटियर '+v.name+' को भेजें']))+'</a>':'')+(a?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(a.phone,info)+'">'+WA+' '+esc(P(['Send to advocate '+a.name,'अधिवक्ता '+a.name+' को भेजें']))+'</a>':'')}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})};
   if(TD&&!reload)return draw();
+  call({action:'adminData',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
+// ---- Team panel: Advocates tab — every advocate, the matters given to them, and allotting a new matter ----
+var TAF='',TAO='',TAMSG='';
+function teamAdv(reload){var el=document.getElementById('tb');
+  var draw=function(){var d=TD,cs=d.cases,yr=new Date().getFullYear();
+    var mine=function(id){return cs.filter(function(c){return c.advocateId===id})};
+    var exp=function(a){var b=parseInt(a.batchYear||a.batch||'',10);return b>1950&&b<=yr?(yr-b):null};
+    var free=cs.filter(function(c){return !c.advocateId&&c.status!=='Closed'});
+    var list=d.advocates.filter(function(a){var q=TAF.toLowerCase();return !q||String(a.name+' '+a.district+' '+(a.state||'')).toLowerCase().indexOf(q)>=0})
+      .slice().sort(function(a,b){return String(a.district).localeCompare(String(b.district))||String(a.name).localeCompare(String(b.name))});
+    var html='<div class="card"><div class="stats"><div><b>'+d.advocates.length+'</b><span>'+B(['Advocates','अधिवक्ता'])+'</span></div><div><b>'+cs.filter(function(c){return c.advocateId&&c.status!=='Closed'}).length+'</b><span>'+B(['Matters with advocates','वकीलों के पास चल रहे मामले'])+'</span></div><div><b>'+free.length+'</b><span>'+B(['Waiting for an advocate','वकील मिलना बाकी'])+'</span></div></div>'+
+      '<label>'+B(['Search by name or district','नाम या ज़िले से खोजें'])+'</label><input id="advq" value="'+esc(TAF)+'" placeholder="Noida / Prayagraj / ..."></div>';
+    html+=list.map(function(a){var m=mine(a.id),act=m.filter(function(c){return c.status!=='Closed'}),done=m.length-act.length,ty={};
+      m.forEach(function(c){ty[c.caseType]=(ty[c.caseType]||0)+1});
+      var e=exp(a),open=TAO===a.id,note=a.teamNote||a.note||'';
+      var head='<div class="t" data-adv="'+esc(a.id)+'" style="cursor:pointer"><span>⚖️ '+esc(a.name)+'</span><span class="tag'+(act.length?'':' g')+'">'+esc(P(['Active','चल रहे']))+': '+act.length+'</span></div>'+
+        '<p class="mut">'+esc(a.district)+(a.state?', '+esc(a.state):'')+(e!==null?' • '+esc(P([e+' yrs experience',e+' साल का अनुभव'])):'')+(a.enrollment?' • '+esc(a.enrollment):'')+' • <a href="tel:'+esc(a.phone)+'">'+esc(a.phone)+'</a></p>'+
+        '<p style="margin:4px 0"><b>'+esc(P(['Handles','किस तरह के केस']))+':</b> '+(Object.keys(ty).length?Object.keys(ty).map(function(t){return '<span class="tag">'+esc(typeTxt(t))+' × '+ty[t]+'</span>'}).join(' '):'<span class="mut">'+esc(P(['No matter given yet','अभी कोई केस नहीं दिया']))+'</span>')+(done?' <span class="mut">• '+esc(P(['Closed','पूरे हुए']))+': '+done+'</span>':'')+'</p>'+
+        (note?'<p class="mut">📝 '+esc(note)+'</p>':'');
+      if(!open)return '<div class="case">'+head+'<button class="btn ghost" type="button" data-adv="'+esc(a.id)+'">'+esc(P(['Open','खोलें']))+' ▾</button></div>';
+      var opts=free.slice().sort(function(x,y){return (y.district===a.district)-(x.district===a.district)}).map(function(c){return '<option value="'+esc(c.caseId)+'">'+esc(c.caseId+' • '+typeTxt(c.caseType)+' • '+c.district+(c.district===a.district?' ✓':''))+'</option>'}).join('');
+      return '<div class="case" style="border:2px solid var(--p)">'+head+
+        (TAMSG?TAMSG:'')+'<h3 style="margin:10px 0 4px">'+esc(P(['Matters given to this advocate','इन्हें दिए गए केस']))+'</h3>'+
+        (m.length?m.slice().reverse().map(function(c){return '<div style="border-top:1px solid var(--line);padding:6px 0"><b>'+esc(c.caseId)+'</b> '+statusTag(c.status)+'<br><small class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+' • '+esc(c.clientName)+'</small></div>'}).join(''):'<p class="mut">—</p>')+
+        '<h3 style="margin:12px 0 4px">'+esc(P(['Give a new matter','नया केस दें']))+'</h3>'+
+        (free.length?'<select id="advCase"><option value="">— '+esc(P(['Choose a matter waiting for an advocate','वकील का इंतज़ार कर रहा केस चुनें']))+' —</option>'+opts+'</select>'+
+        '<label class="chk"><input type="checkbox" id="advShare"> <span>'+esc(P(['Share family phone with the advocate','अधिवक्ता को परिवार का नंबर दिखाएँ']))+'</span></label>'+
+        '<button class="btn pri" type="button" id="advGive">'+B(['Allot to '+a.name,a.name+' को अलॉट करें'])+'</button><div id="advRes"></div>':'<p class="mut">'+esc(P(['All matters already have an advocate','सभी केस को वकील मिल चुका है']))+'</p>')+
+        '<button class="btn ghost" type="button" data-adv="'+esc(a.id)+'">'+esc(P(['Close','बंद करें']))+' ▴</button></div>'}).join('')||'<div class="card"><p class="mut">—</p></div>';
+    el.innerHTML=html;
+    var q=document.getElementById('advq');q.oninput=function(){TAF=q.value;var pos=q.selectionStart;draw();var n=document.getElementById('advq');n.focus();n.setSelectionRange(pos,pos)};
+    el.querySelectorAll('[data-adv]').forEach(function(t){t.onclick=function(){var id=t.getAttribute('data-adv');TAO=TAO===id?'':id;TAMSG='';draw()}});
+    var g=document.getElementById('advGive');if(g)g.onclick=function(){var id=document.getElementById('advCase').value,a=d.advocates.filter(function(x){return x.id===TAO})[0];if(!id||!a)return alertErr(g,P(['Choose a matter first','पहले केस चुनें']));
+      var c=cs.filter(function(x){return x.caseId===id})[0],sh=document.getElementById('advShare').checked;busy(g,true);
+      call({action:'adminAssign',token:S.token,caseId:id,volunteerId:c.volunteerId||'',advocateId:a.id,share:sh}).then(function(r){busy(g,false);if(!r.ok)return alertErr(g,errMsg(r.error));
+        c.advocateId=a.id;c.share=sh;
+        var info='Rihai Foundation — नया मामला '+id+'\n'+typeTxt(c.caseType)+'\nज़िला: '+c.district+(c.policeStation?', थाना: '+c.policeStation:'')+(sh?'\nपरिवार: '+c.clientName+' — '+c.phone:'')+'\n'+String(c.description||'').slice(0,300)+'\n\nकृपया ऐप में केस देखें: rihaifoundation.com/app\nC/o रिहाई फाउंडेशन';
+        TAMSG='<div class="okbox">✅ '+esc(P(['Allotted','अलॉट हो गया']))+' — '+esc(id)+'</div><a class="btn sec" target="_blank" rel="noopener" href="'+waLink(a.phone,info)+'">'+WA+' '+esc(P(['Send to advocate '+a.name,'अधिवक्ता '+a.name+' को भेजें']))+'</a>';draw()}).catch(function(){busy(g,false);alertErr(g,P(ERR.net))})};
+  };
+  if(TD&&!reload)return draw();
+  el.textContent=P(k('wait'));
   call({action:'adminData',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
 function teamReg(){var el=document.getElementById('tb');
   var types='<option value="">— '+esc(P(['Select','चुनें']))+' —</option>'+TYPE_GROUPS.map(function(g){return '<optgroup label="'+esc(g[0]+' / '+g[1])+'">'+g[2].map(function(t){return '<option value="'+esc(t)+'">'+esc(typeTxt(t))+'</option>'}).join('')+'</optgroup>'}).join('');
