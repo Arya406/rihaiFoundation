@@ -8,7 +8,7 @@
 <title>Jholo — बात भी, बचत भी</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
 :root{--g1:#5B3DF5;--g2:#8B5CF6;--acc:#FFC531;--pl:#EEEAFF;--ink:#16132A;--mut:#6E6A85;--bg:#F6F5FB;--line:#ECEAF4;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -217,9 +217,12 @@ function start(){
   try{var rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[A-Za-z0-9]{4,10}$/.test(rf))localStorage.setItem('jholo_ref',rf.toUpperCase())}catch(e){}
   if(!SB_URL||!SB_KEY||!window.supabase){app.innerHTML='<div class="hero">'+LOGO.replace('width="44" height="44"','width="96" height="96"')+'<h2>Jholo</h2><p class="mut">बात भी, बचत भी</p></div><div class="card"><b>सर्वर अभी जुड़ना बाकी है।</b><p class="mut">यह सैंपल तैयार है — बस डेटा वाला सर्वर जोड़ते ही चालू हो जाएगा।</p></div>';return}
   sb = window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-  sb.auth.getSession().then(function(r){var s=r.data.session;if(!s){route();return}loadMe(s.user.id).then(route)});
+  var cm=null;try{cm=JSON.parse(localStorage.getItem('jholo_me')||'null')}catch(e){}
+  if(!location.hash||location.hash==='#'){var lh=null;try{lh=localStorage.getItem('jholo_last')}catch(e){}if(cm&&lh&&/^#(chat\/|g\/|chats|updates|communities|calls)/.test(lh))history.replaceState(null,'',location.pathname+location.search+lh)}
+  if(cm&&cm.id){ME=cm;PEOPLE[ME.id]=ME;applyKids();route()}
+  sb.auth.getSession().then(function(r){var s=r.data.session;if(!s){if(ME){ME=null;try{localStorage.removeItem('jholo_me')}catch(e){}}route();return}var had=!!ME;loadMe(s.user.id).then(function(){if(!had||needTerms())route()})});
 }
-function loadMe(uid){return sb.from('profiles').select('*').eq('id',uid).maybeSingle().then(function(r){ME=r.data;if(ME)sb.from('blocks').select('blocked').eq('blocker',ME.id).then(function(b){BLOCKED={};(b.data||[]).forEach(function(x){BLOCKED[x.blocked]=1})});if(ME){PEOPLE[ME.id]=ME;applyKids();listenLive()}return ME})}
+function loadMe(uid){return sb.from('profiles').select('*').eq('id',uid).maybeSingle().then(function(r){if(r.error&&ME)return ME;ME=r.data;try{ME?localStorage.setItem('jholo_me',JSON.stringify(ME)):localStorage.removeItem('jholo_me')}catch(e){}if(ME)sb.from('blocks').select('blocked').eq('blocker',ME.id).then(function(b){BLOCKED={};(b.data||[]).forEach(function(x){BLOCKED[x.blocked]=1})});if(ME){PEOPLE[ME.id]=ME;applyKids();listenLive()}return ME})}
 function needMe(){if(!ME){go('#login');return false}return true}
 window.addEventListener('hashchange',route);
 function route(){var h=location.hash||'#chats';
@@ -229,7 +232,7 @@ function route(){var h=location.hash||'#chats';
   if(h==='#install')return installPage();
   if(!ME){if(h==='#signup')return signup();return login()}
   if(needTerms())return termsGate();
-  if(needNotifGate())return notifGate();
+  try{if(/^#(chat\/|g\/|chats|updates|communities|calls)/.test(h))localStorage.setItem('jholo_last',h)}catch(e){}
   if(h.indexOf('#chat/')===0){var cu=h.slice(6);if(LOCKED[cu]&&!VAULT_OK)return vaultGate(function(){chat(cu)});return chat(cu)}
   if(h==='#chats')return chats();
   if(h.indexOf('#g/')===0)return chat(null,h.slice(3));
@@ -521,7 +524,7 @@ function myGroups(){return sb.from('group_members').select('group_id').eq('user_
 function whenTxt(t){var d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return hhmm(t);var y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'Yesterday';return d.toLocaleDateString('hi-IN',{day:'numeric',month:'short'})}
 function chats(){
   if(!isKids()&&!LOCKED_LOADED){LOCKED_LOADED=true;return sb.from('vault').select('peer').eq('kind','chat').then(function(r){(r.data||[]).forEach(function(v){LOCKED[v.peer]=1});chats()})}
-  page(isKids()?'Chats':'Jholo',(isKids()?'':'<div class="sbar"><input id="cq" type="search" placeholder="नाम या मोबाइल नंबर से Search" autocomplete="off"></div><div class="chips"><button class="on" data-f="all">All</button><button data-f="un">Unread</button><button data-f="grp">Groups</button><button data-f="ppl">लोग</button></div>')+'<div id="cqn"></div><div id="cl"><div class="empty">Loading…</div></div><button class="fab" onclick="go(\'#people\')" aria-label="New chat">'+lu('msgplus',26,'#fff',2)+'</button>',{right:hdrRight()});
+  page(isKids()?'Chats':'Jholo',(isKids()?'':'<div class="sbar"><input id="cq" type="search" placeholder="नाम या मोबाइल नंबर से Search" autocomplete="off"></div><div class="chips"><button class="on" data-f="all">All</button><button data-f="un">Unread</button><button data-f="grp">Groups</button><button data-f="ppl">लोग</button></div>')+'<div id="cqn"></div>'+(needNotifGate()?'<div id="nbar" style="margin:8px 12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:none;background:#F3F0FF"><span style="color:var(--g1)">'+lu('bell',24)+'</span><span style="flex:1;font-size:14px">नए Message और Call का पता चले — Notifications चालू करें</span><button class="btn" style="width:auto;margin:0;padding:8px 14px;font-size:14px" onclick="notifOn()">चालू करें</button><button class="ic" style="width:32px;height:32px;box-shadow:none" onclick="this.parentNode.remove();try{sessionStorage.setItem(\'jholo_nskip\',\'1\')}catch(e){}">✕</button></div>':'')+'<div id="cl">'+(function(){try{return localStorage.getItem('jholo_cl_'+ME.id)||''}catch(e){return ''}})()+'</div><button class="fab" onclick="go(\'#people\')" aria-label="New chat">'+lu('msgplus',26,'#fff',2)+'</button>',{right:hdrRight()});
   var flt='all',applyF=function(){var q=($('cq')&&$('cq').value||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');if(qd.length>=4)q=qd;[].forEach.call(document.querySelectorAll('#cl [data-n]'),function(r){var ok=(!q||r.getAttribute('data-n').indexOf(q)>=0)&&(flt==='all'||(flt==='un'&&r.getAttribute('data-u')==='1')||(flt==='grp'&&r.getAttribute('data-g')==='1')||(flt==='ppl'&&r.getAttribute('data-p')==='1'));r.style.display=ok?'':'none'});if($('cq')){var vis=[].filter.call(document.querySelectorAll('#cl [data-n]'),function(r){return r.style.display!=='none'}).length;numHint($('cqn'),qd,qd.length>=10&&vis)}var sh=$('pplh');if(sh)sh.style.display=(flt==='all'||flt==='ppl')?'':'none'};
   if($('cq')){$('cq').oninput=applyF;[].forEach.call(document.querySelectorAll('.chips button'),function(b){b.onclick=function(){flt=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.chips button'),function(x){x.className=x===b?'on':''});applyF()}})}
   Promise.all([loadPeople(),sb.from('messages').select('*').or('sender.eq.'+ME.id+',receiver.eq.'+ME.id).order('created_at',{ascending:false}).limit(800),myGroups()]).then(function(x){var ms=(x[1].data||[]).filter(function(m){return !m.group_id}),last={},order=[],un={},G=x[2];
@@ -536,7 +539,7 @@ function chats(){
     items.sort(function(a,b){return a.t<b.t?1:-1});
     var others=Object.keys(PEOPLE).filter(function(id){return id!==ME.id&&order.indexOf(id)<0&&!LOCKED[id]&&!BLOCKED[id]&&(!PEOPLE[id].kids||isKids())}).map(function(id){return PEOPLE[id]});
     var empty=!items.length?'<div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 20px">'+(isKids()?stk('panda',110):'<div style="width:96px;height:96px;border-radius:30px;display:grid;place-items:center;background:var(--pl);color:var(--g1)">'+lu('chat',52,null,1.7)+'</div>')+'<b style="font-size:18px;color:var(--ink)">अभी कोई chat नहीं</b><button class="btn" style="max-width:280px" onclick="go(\'#people\')">+ नई Chat शुरू करें</button>'+(isKids()?'':'<button class="btn ghost" style="max-width:280px" onclick="shareRef()">दोस्तों को Jholo पर बुलाएँ</button>')+'</div>':'';
-    el.innerHTML=items.map(function(i){return i.h}).join('')+empty+(others.length?'<div class="sec" id="pplh">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" data-n="'+esc((p.name+' '+(p.district||'')+' '+(p.phone||'')).toLowerCase())+'" data-p="1" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#5B3DF5">'+lu('chat',22)+'</span></div>'}).join(''):'');navRefresh();applyF()})}
+    el.innerHTML=items.map(function(i){return i.h}).join('')+empty+(others.length?'<div class="sec" id="pplh">Jholo पर आपके लोग</div>'+others.map(function(p){return '<div class="person" data-n="'+esc((p.name+' '+(p.district||'')+' '+(p.phone||'')).toLowerCase())+'" data-p="1" onclick="go(\'#chat/'+p.id+'\')">'+avatar(p)+'<div class="t"><b>'+esc(p.name)+'</b><span>'+(ONLINE[p.id]?'<span style="color:#2e7d32">● Online</span> · ':'')+esc(p.district||'')+'</span></div><span style="color:#5B3DF5">'+lu('chat',22)+'</span></div>'}).join(''):'');try{localStorage.setItem('jholo_cl_'+ME.id,el.innerHTML)}catch(e){}navRefresh();applyF()})}
 function navRefresh(){var nv=document.querySelector('.nav');if(nv){var t=document.createElement('div');t.innerHTML=navHtml();if(t.firstChild)nv.replaceWith(t.firstChild)}}
 
 function msgHtml(m,byId){var mine=m.sender===ME.id,h='';
@@ -709,6 +712,7 @@ function badge(){try{var n=Object.keys(UNREAD).reduce(function(a,k){return a+UNR
 /* ---------- notifications: compulsory step after login ---------- */
 function needNotifGate(){if(!('Notification' in window))return false;if(Notification.permission==='granted')return false;
   if(Notification.permission==='denied'){try{return !sessionStorage.getItem('jholo_nskip')}catch(e){return true}}return true}
+function notifOn(){Notification.requestPermission().then(function(r){if(r==='granted'){enablePush();var b=$('nbar');if(b)b.remove();say('Notifications चालू ✓')}else{var b2=$('nbar');if(b2)b2.remove();notifGate()}})}
 function notifGate(){var denied=Notification.permission==='denied';
   page('Notifications','<div class="hero" style="padding-top:30px"><div style="width:110px;height:110px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff">'+lu('bell',56,'#fff',2.2)+'</div><h2 style="font-size:28px">Notifications ज़रूरी हैं</h2><p class="mut">ताकि नया Message और Call आते ही आपके फ़ोन पर पता चले।</p></div>'+
    (denied?'<div class="card"><b>Notifications बंद हैं। ऐसे चालू करें:</b><div style="line-height:1.9;margin-top:6px">1. ऊपर address bar में 🔒 या ⓘ पर दबाएँ<br>2. <b>Notifications</b> → <b>Allow</b> चुनें<br>3. नीचे "चालू कर दिया" दबाएँ</div><button class="btn" id="nre">चालू कर दिया ✓</button><button class="btn ghost" id="nsk" style="font-size:14px">बाद में (Message पता नहीं चलेंगे)</button></div>'
@@ -909,10 +913,10 @@ function settingsPage(){
   $('kd').onchange=function(){var cb=this,on=cb.checked;var save=function(){sb.from('profiles').update({kids:on}).eq('id',ME.id).then(function(r){if(r.error){cb.checked=!on;alert(errHi(r.error));return}ME.kids=on;applyKids();settingsPage()})};
     if(on)return save();var pin=prompt('बच्चों वाला मोड बंद करने के लिए अपना 4 अंकों का PIN डालें');if(!pin){cb.checked=true;return}
     sb.auth.signInWithPassword({email:emailOf(ME.phone),password:passOf(ME.phone,pin.trim())}).then(function(r){if(r.error){cb.checked=true;alert('PIN ग़लत है।');return}save()})};
-  $('lo').onclick=function(){sb.auth.signOut().then(function(){ME=null;stopLive();applyKids();go('#login')})};
+  $('lo').onclick=function(){sb.auth.signOut().then(function(){ME=null;try{localStorage.removeItem('jholo_me');localStorage.removeItem('jholo_last')}catch(e){}stopLive();applyKids();go('#login')})};
   $('del').onclick=function(){if(!confirm('आपका खाता, पोस्ट, स्टोरी, फ़ोटो और भेजे मैसेज हमेशा के लिए मिट जाएँगे। पक्का?'))return;var b=this;busy(b,true);
     sb.storage.from('media').list(ME.id,{limit:1000}).then(function(r){var names=(r.data||[]).map(function(o){return ME.id+'/'+o.name});return names.length?sb.storage.from('media').remove(names):null})
-    .then(function(){return sb.rpc('delete_me')}).then(function(r){if(r&&r.error)throw r.error;return sb.auth.signOut()}).then(function(){ME=null;stopLive();applyKids();alert('आपका खाता मिटा दिया गया।');go('#login')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
+    .then(function(){return sb.rpc('delete_me')}).then(function(r){if(r&&r.error)throw r.error;return sb.auth.signOut()}).then(function(){ME=null;try{localStorage.removeItem('jholo_me');localStorage.removeItem('jholo_last')}catch(e){}stopLive();applyKids();alert('आपका खाता मिटा दिया गया।');go('#login')}).catch(function(e){busy(b,false);showErr(b,errHi(e))})}}
 
 /* ---------- calls: WebRTC mesh (up to 4 people), signalling over Supabase Realtime broadcast ---------- */
 var CALL=null,RING=null,ring=null;

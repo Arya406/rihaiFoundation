@@ -1,7 +1,13 @@
-// Jholo service worker: installable app, push notifications, notification clicks.
-self.addEventListener('install',function(e){self.skipWaiting()});
-self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
-self.addEventListener('fetch',function(){});
+// Jholo service worker: instant open (app shell cache), push notifications, notification clicks.
+var V='jholo-v2',SHELL=['./','index.html','supabase.js','icon.svg','icon-192.png','icon-512.png','manifest.json'];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).catch(function(){}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var r=e.request,u=new URL(r.url);
+  if(r.method!=='GET'||u.origin!==location.origin)return;
+  var key=r.mode==='navigate'?'index.html':r;
+  e.respondWith(caches.open(V).then(function(c){return c.match(key).then(function(hit){
+    var net=fetch(r).then(function(res){if(res&&res.ok)c.put(key,res.clone());return res}).catch(function(){return hit});
+    return hit||net})}))});
 self.addEventListener('push',function(e){var d={};try{d=e.data.json()}catch(x){d={title:'Jholo',body:e.data?e.data.text():''}}
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
     var visible=cs.some(function(c){return c.visibilityState==='visible'});if(visible)return;
