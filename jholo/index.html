@@ -871,10 +871,10 @@ function installPage(){
 function notifCard(){if(!('Notification' in window)||Notification.permission!=='default')return '';
   return '<div class="card" id="ncard" style="display:flex;align-items:center;gap:12px"><span style="color:#5B3DF5">'+lu('bell',28)+'</span><div style="flex:1"><b>Notifications चालू करें</b><div class="mut" style="font-size:13px">नया message आते ही पता चलेगा</div></div><button class="btn" style="width:auto;margin:0;padding:10px 16px" onclick="askNotif()">चालू करें</button></div>'}
 function askNotif(){if(!('Notification' in window))return;Notification.requestPermission().then(function(r){var c=$('ncard');if(c)c.remove();if(r==='granted')enablePush()})}
-var VAPID='BBquOKReAgjUXX6MwvAxdXW1o6pSdzpVmoJFFFjtRHF8u1nsfJ7a4hFkbDSRuMRA7lG3JVqwFyEzBtrPlv_O4js';
+var VAPID='BPikOts5rA1IZWvhTG5DixZUpnv_RSH_Lh9ZxRR1E3oUxqPrMQF5zOb6HyOYZNleiLY0BSiUh__wkkuECC4bu5s';
 function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function enablePush(){try{if(!ME||!('serviceWorker' in navigator)||!('PushManager' in window)||Notification.permission!=='granted')return;
-  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)})})})
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){var want=b64u(VAPID),same=false;try{var have=s&&s.options&&s.options.applicationServerKey&&new Uint8Array(s.options.applicationServerKey);same=!!have&&have.length===want.length&&have.every(function(x,i){return x===want[i]})}catch(e){}if(s&&same)return s;return (s?s.unsubscribe():Promise.resolve()).then(function(){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want})})})})
   .then(function(sub){var j=sub.toJSON();return sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth})}).catch(function(){})}catch(e){}}
 function sysNotify(m){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var p=PEOPLE[m.sender]||{name:'Jholo'};if(m.group_id){p={name:(GROUPS[m.group_id]||{name:'Group'}).name+' · '+(p.name||'').split(' ')[0]}}
   var isCall=m.kind==='call',title=isCall&&callInfo(m).missed?'Missed call · '+p.name:p.name;

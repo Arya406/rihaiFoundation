@@ -3,7 +3,7 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const VAPID_PUBLIC = "BBquOKReAgjUXX6MwvAxdXW1o6pSdzpVmoJFFFjtRHF8u1nsfJ7a4hFkbDSRuMRA7lG3JVqwFyEzBtrPlv_O4js";
+const VAPID_PUBLIC = "BPikOts5rA1IZWvhTG5DixZUpnv_RSH_Lh9ZxRR1E3oUxqPrMQF5zOb6HyOYZNleiLY0BSiUh__wkkuECC4bu5s";
 webpush.setVapidDetails("mailto:support@jholo.co.in", VAPID_PUBLIC, Deno.env.get("VAPID_PRIVATE_KEY") ?? "");
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency: "high" });
       } catch (e: any) {
-        if (e?.statusCode === 404 || e?.statusCode === 410) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
+        if ([401, 403, 404, 410].includes(e?.statusCode)) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
       }
     }));
     return new Response("ok");
