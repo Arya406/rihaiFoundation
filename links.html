@@ -85,6 +85,17 @@
             transition:background .15s ease;
         }
         a.donate:hover,a.donate:focus-visible{background:var(--primary-dark);outline:none}
+        .follow{display:flex;flex-direction:column;gap:14px;margin:22px 0 26px}
+        a.big{
+            display:flex;align-items:center;justify-content:center;gap:14px;min-height:72px;padding:16px 18px;
+            border-radius:18px;color:#fff;text-decoration:none;font-size:20px;font-weight:700;line-height:1.3;
+            box-shadow:0 10px 24px rgba(43,26,21,.18);transition:transform .15s ease, box-shadow .15s ease;
+        }
+        a.big:hover,a.big:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(43,26,21,.26)}
+        a.big:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+        a.big svg{width:32px;height:32px;fill:#fff;flex:none}
+        a.big.yt{background:#d90000}
+        a.big.ig{background:linear-gradient(45deg,#c2410c,#d6246e 45%,#7b2fa8)}
         footer{color:var(--text-color);font-size:12px;margin-top:30px;opacity:.8}
     </style>
 </head>
@@ -94,6 +105,11 @@
     <h1>Rihai Foundation</h1>
     <p class="tagline">आज़ादी, उम्मीद, उड़ान</p>
     <p class="intro">Follow our work and stay connected with us.</p>
+
+    <div class="follow">
+        <a class="big yt" id="follow-youtube" href="https://www.youtube.com/@RihaiFoundation?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>YouTube Subscribe करें</span></a>
+        <a class="big ig" id="follow-instagram" href="https://www.instagram.com/rihaifoundation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.4 16.1 1.3C14.5 1.2 9.5 1.2 7.9 1.3 6.3 1.4 4.9 1.7 3.7 2.9S2.2 5.5 2.1 7.1C2 8.7 2 13.7 2.1 15.3c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zm-2.1 10.4a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.1 4c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg><span>Instagram Follow करें</span></a>
+    </div>
 
     <ul>
         <li><a class="link" href="https://www.instagram.com/rihaifoundation" target="_blank" rel="noopener">
