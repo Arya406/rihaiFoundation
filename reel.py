@@ -29,30 +29,16 @@ def over(dst,rgb,a,k=1.0,dy=0,box=None):
 def bbox(a): ys,xs=np.where(a[...,0]>0); return xs.min(),ys.min(),xs.max()+1,ys.max()+1
 TOP=pre(top); TB=bbox(TOP[1]); LN=[(lambda q:(*q,bbox(q[1])))(pre(x)) for x in lines]
 base=bg.copy(); over(base,*TOP,box=TB)
-# --- character: scaled once, then moved very slightly (breathing, sway, blink)
+# --- character: scaled once, then moved very slightly (breathing, sway, slow zoom)
 ck=int(d.get('character',1)); C=cv2.imread(f'{A}/character-{ck}.png',-1)
-EYES={1:[(607,630),(743,629)],2:[(604,687),(745,686)],3:[(598,601),(739,601)]}[ck]; HEADTOP={1:385,2:420,3:348}[ck]
-def blink(img,c):
-    """Pull the upper-lid skin down over the eye by fraction c."""
-    o=img.copy()
-    for ex,ey in EYES:
-        hw,up,lo=50,15,14; x0,x1,y0,y1=ex-hw,ex+hw,ey-44,ey+26
-        xx,yy=np.meshgrid(np.arange(x0,x1,dtype=np.float32),np.arange(y0,y1,dtype=np.float32))
-        q=np.clip(1-((xx-ex)/hw)**2,0,1); lid=ey-up*q; low=ey+lo*q; brow=ey-30.0; e=lid+c*(low-lid)
-        src=np.where(yy<=brow,yy,np.where(yy<=e,brow+(yy-brow)*(lid-brow)/np.maximum(e-brow,1),yy))
-        o[y0:y1,x0:x1]=cv2.remap(img,xx,src.astype(np.float32),cv2.INTER_LINEAR)
-    return o
-S=.60; FR={c:cv2.resize(blink(C,c) if c else C,None,fx=S,fy=S,interpolation=cv2.INTER_AREA) for c in (0,.5,1)}
+HEADTOP={1:343,2:248,3:203}[ck]
+S={1:.70,2:.60,3:.64}[ck]; FR={0:cv2.resize(C,None,fx=S,fy=S,interpolation=cv2.INTER_AREA)}
 FR={k:np.dstack([cv2.multiply(v[...,:3],cv2.merge([v[...,3]]*3),scale=1/255),v[...,3]]) for k,v in FR.items()}
-ch,cw=FR[0].shape[:2]; headpx=HEADTOP*S; Y_HEAD=HT-(ch-headpx)  # feet edge sits on the frame bottom
-BL=[2.1,5.2,8.9,12.3,15.6]
+ch,cw=FR[0].shape[:2]; headpx=HEADTOP*S; DROP=max(0,690-(HT-(ch-headpx)*1.034))  # every head starts below the text
 def frame_char(dst,t):
     c=0
-    for q in BL:
-        u=t-q
-        if 0<=u<.2: c=1 if .06<=u<.14 else .5
     br_=np.sin(2*np.pi*t/4.2); z=.985+.045*t/TOTAL+.0035*br_; sx=5*np.sin(2*np.pi*t/9.5); rot=.22*np.sin(2*np.pi*t/9.5+.5)
-    M=cv2.getRotationMatrix2D((cw/2,ch),rot,z); M[0,2]+=(W-cw)/2+sx; M[1,2]+=HT-ch+3-1.6*br_+2
+    M=cv2.getRotationMatrix2D((cw/2,ch),rot,z); M[0,2]+=(W-cw)/2+sx; M[1,2]+=HT-ch+DROP+3-1.6*br_+2
     w=cv2.warpAffine(FR[c],M,(W,HT),flags=cv2.INTER_LINEAR)[560:]
     R=dst[560:]; inv=cv2.merge([255-w[...,3]]*3); R[:]=cv2.add(w[...,:3],cv2.multiply(R,inv,scale=1/255))
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**3

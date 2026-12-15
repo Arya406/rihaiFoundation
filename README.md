@@ -16,5 +16,7 @@ Needs Chrome/Chromium and ffmpeg. Copy `sample.json` to start a day's file.
 
 The reel carries a visible "AI से बना किरदार" label. Keep it, and also tick each site's AI-content option.
 
+Characters: 1 woman in ivory kurta, 2 man in navy blazer, 3 woman in beige blazer. Each wears an ID card with the real phoenix logo; never redraw or blur it.
+
 The four music tracks were composed for this kit in code. The characters are AI-generated, fictional people.
 Never store visitor or follower numbers, names of people seeking help, or any address here: this repository is public.
