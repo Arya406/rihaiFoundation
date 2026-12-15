@@ -14,5 +14,7 @@ Needs Chrome/Chromium and ffmpeg. Copy `sample.json` to start a day's file.
 - `settings.json` holds the chosen character and music. `history.json` holds past topics and lines, to avoid repeats within 30 days.
 - The scripts stop with an error if a text is too long or uses a banned word.
 
+The reel carries a visible "AI से बना किरदार" label. Keep it, and also tick each site's AI-content option.
+
 The four music tracks were composed for this kit in code. The characters are AI-generated, fictional people.
 Never store visitor or follower numbers, names of people seeking help, or any address here: this repository is public.
