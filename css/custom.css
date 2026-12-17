@@ -12148,3 +12148,6 @@ header.main-header .header-sticky.active .main-menu ul li a:focus{
 @media (max-width:575px){.rf-counter{flex-basis:140px;padding:20px 12px}.rf-counter b{font-size:38px}.rf-counter span{font-size:14px}}
 .rf-counters-title{margin:8px 0 0;font-size:30px;line-height:1.3;color:#2b2622}
 @media (max-width:575px){.rf-counters-title{font-size:21px}.rf-counters{padding:36px 0 10px}}
+
+/* Footer column now starts with the social links: no divider line above them. */
+.footer-location-info .footer-social-links:first-child{border-top:0;margin-top:0;padding-top:0}
