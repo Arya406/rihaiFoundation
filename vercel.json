@@ -46,6 +46,15 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/images/posters/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ]
 }
