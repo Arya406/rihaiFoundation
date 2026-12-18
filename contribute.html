@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate | सहयोग करें — Rihai Foundation</title>
+<meta name="description" content="Support children of undertrial prisoners — donate to Rihai Foundation and get an instant receipt. बंदियों के बच्चों के लिए सहयोग करें।">
+<link rel="icon" href="/images/logo/favicon.ico">
+<link rel="canonical" href="https://www.rihaifoundation.com/contribute">
+<style>
+:root{--p:#0E6B63;--d:#10201E;--acc:#C8102E;--gold:#B07A12;--bg:#F4F7F6;--hi:#0E6B63}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--d);font-size:16px;line-height:1.45}
+a{color:var(--p)}
+.top{background:#121212;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:44px;border-radius:50%}
+.top b{display:block;font-size:17px}
+.top span{font-size:13px;opacity:.8}
+main{max-width:520px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:18px;margin:0 0 10px}
+.en{display:block}
+.hi{display:block;color:var(--hi);font-size:inherit;font-weight:inherit}
+.mut{color:#5b6b69;font-size:14px}
+.amts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amt{border:2px solid #CFE3E0;background:#F7FBFA;border-radius:14px;padding:14px 8px;font-size:22px;font-weight:700;color:var(--d);cursor:pointer;text-align:center}
+.amt.on{border-color:var(--p);background:var(--p);color:#fff}
+.amt:last-child:nth-child(odd){grid-column:1/-1}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+input,select{width:100%;padding:12px;border:1.5px solid #CBD8D6;border-radius:12px;font-size:16px;background:#fff}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:var(--acc);color:#fff;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.btn.g{background:#14803F}.btn.ghost{background:#fff;color:var(--p);border:2px solid var(--p)}
+.btn:disabled{opacity:.5}
+.btn .hi{color:#FFE9A8}.btn.ghost .hi{color:var(--p)}
+.err{background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+.qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0}
+.qr img,.qr canvas{width:220px;height:220px}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps i{flex:1;height:5px;border-radius:4px;background:#D6E3E1}.steps i.on{background:var(--p)}
+.note{background:#FFF8E6;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:14px}
+/* receipt */
+#rc{background:#fff;border:2px solid #0E6B63;border-radius:14px;padding:16px;position:relative;overflow:hidden}
+#rc .hd{display:flex;gap:10px;align-items:center;border-bottom:2px solid #0E6B63;padding-bottom:10px}
+#rc .hd img{width:58px;height:58px;border-radius:50%}
+#rc .hd b{font-size:19px;display:block}
+#rc .hd small{display:block;font-size:11.5px;color:#334;line-height:1.35}
+#rc table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+#rc td{padding:6px 4px;border-bottom:1px solid #E5ECEB;vertical-align:top}
+#rc td:first-child{color:#5b6b69;width:42%}
+#rc .big{font-size:24px;font-weight:800;color:#0E6B63}
+#rc .st{margin-top:10px;padding:8px;border-radius:8px;font-size:13px;text-align:center;font-weight:700}
+#rc .st.p{background:#FFF4D6;color:#8A5A00}#rc .st.v{background:#E3F6EA;color:#14803F}
+#rc .ft{margin-top:10px;font-size:11px;color:#5b6b69;text-align:center}
+.hidden{display:none}
+footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<div class="top"><img src="/images/logo/logo-round.png" alt="Rihai Foundation"><div><b>RIHAI FOUNDATION</b><b style="font-size:15px;color:#FFD54F">रिहाई फाउंडेशन</b><span>Registered Trust · पंजीकृत न्यास</span></div></div>
+<main id="app"></main>
+<footer>Rihai Foundation · Reg. No. 196/2026 · NGO Darpan ID UP/2026/1180037<br>📞 7906996070 · ✉️ foundationrihai@gmail.com · <a href="/">rihaifoundation.com</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ---------- Settings: put the trust's UPI ID here once the bank account is open ---------- */
+var UPI_ID='';            // e.g. 'rihaifoundation@aubank'
+var UPI_NAME='Rihai Foundation';
+var AMOUNTS=[111,251,551,1100,1111];   // fixed amounts only
+var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
+var ORG={name:'RIHAI FOUNDATION',hi:'रिहाई फाउंडेशन',reg:'196/2026',darpan:'UP/2026/1180037',addr:'Ganesh Kunj, Panchsheel Vatika, Near ARTO, Mathura – 281001 (U.P.)',addrHi:'गणेश कुंज, पंचशील वाटिका, निकट ARTO, मथुरा – 281001 (उ.प्र.)',phone:'7906996070',email:'foundationrihai@gmail.com'};
+var STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Outside India"];
+
+var S={amt:0,name:'',phone:'',state:'',email:''},app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function B(en,hi){return '<span class="en">'+esc(en)+'</span><span class="hi">'+esc(hi)+'</span>'}
+function steps(n){var h='<div class="steps">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>'}
+function call(b){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function words(n){var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){return x<20?a[x]:t[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}
+  function three(x){return (x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}
+  var s='';if(n>=100000){s+=two(Math.floor(n/100000))+' Lakh ';n%=100000}if(n>=1000){s+=two(Math.floor(n/1000))+' Thousand ';n%=1000}if(n)s+=three(n);return 'Rupees '+s.trim()+' Only'}
+function err(m){var e=document.getElementById('err');if(e){e.innerHTML=m;e.classList.remove('hidden')}}
+
+/* Step 1: amount + donor details */
+function step1(){
+  var h=steps(1)+'<div class="card"><h1>'+B('Support children of prisoners','बंदियों के बच्चों का सहारा बनें')+'</h1>'+
+  '<p class="mut">'+B('Your gift helps children whose parent is in jail stay in school — books, uniforms, tuition and health care.','आपका सहयोग उन बच्चों को स्कूल में बनाए रखता है जिनके माता-पिता जेल में हैं — किताबें, ड्रेस, ट्यूशन और इलाज।')+'</p></div>'+
+  '<div class="card"><h2>'+B('Choose an amount','राशि चुनें')+'</h2><div class="amts">'+AMOUNTS.map(function(a){return '<button type="button" class="amt'+(S.amt===a?' on':'')+'" data-a="'+a+'">'+inr(a)+'</button>'}).join('')+'</div>'+
+  '<label>'+B('Full name','पूरा नाम')+' *</label><input id="nm" maxlength="80" value="'+esc(S.name)+'" autocomplete="name">'+
+  '<label>'+B('Mobile number','मोबाइल नंबर')+' *</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="'+esc(S.phone)+'" placeholder="98XXXXXXXX" autocomplete="tel">'+
+  '<label>'+B('State','राज्य')+' *</label><select id="st"><option value="">— Select / चुनें —</option>'+STATES.map(function(s){return '<option'+(S.state===s?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>'+
+  '<label>'+B('Email (optional)','ईमेल (वैकल्पिक)')+'</label><input id="em" type="email" maxlength="100" value="'+esc(S.email)+'">'+
+  '<div id="err" class="err hidden"></div><button class="btn" id="go">'+B('Continue to pay','भुगतान के लिए आगे बढ़ें')+'</button>'+
+  '<button class="btn ghost" id="find" type="button">'+B('Already donated? Get your receipt','पहले दान कर चुके हैं? अपनी रसीद देखें')+'</button></div>';
+  app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll('.amt'),function(b){b.onclick=function(){S.amt=+b.getAttribute('data-a');[].forEach.call(app.querySelectorAll('.amt'),function(x){x.classList.toggle('on',x===b)})}});
+  document.getElementById('find').onclick=findForm;
+  document.getElementById('go').onclick=function(){
+    S.name=document.getElementById('nm').value.trim();S.phone=document.getElementById('ph').value.replace(/\D/g,'').slice(-10);S.state=document.getElementById('st').value;S.email=document.getElementById('em').value.trim();
+    if(!S.amt)return err(B('Please choose an amount','कृपया राशि चुनें'));
+    if(S.name.length<2)return err(B('Please enter your name','कृपया अपना नाम लिखें'));
+    if(!/^[6-9]\d{9}$/.test(S.phone))return err(B('Please enter a valid 10-digit mobile number','कृपया सही 10 अंकों का मोबाइल नंबर लिखें'));
+    if(!S.state)return err(B('Please choose your state','कृपया अपना राज्य चुनें'));
+    step2();window.scrollTo(0,0)};
+}
+
+/* Step 2: pay by UPI, then enter UTR */
+function step2(){
+  var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+S.amt+'.00&cu=INR&tn='+encodeURIComponent('Donation Rihai Foundation');
+  var h=steps(2)+'<div class="card"><h2>'+B('Pay '+inr(S.amt)+' by UPI','UPI से '+inr(S.amt)+' भेजें')+'</h2>';
+  if(!UPI_ID){h+='<div class="note">'+B('Our donation account is opening soon. Please do not send money to anyone in the name of Rihai Foundation until this page shows our official UPI.','संस्था का दान खाता जल्द खुल रहा है। जब तक इस पेज पर हमारा आधिकारिक UPI न दिखे, रिहाई फाउंडेशन के नाम पर किसी को पैसे न भेजें।')+'</div>'+
+    '<button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';app.innerHTML=h;document.getElementById('bk').onclick=step1;return}
+  h+='<div class="qr"><div id="qrbox"></div><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b></div></div>'+
+  '<a class="btn g" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
+  '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID shown in your UPI app.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद अपने UPI ऐप में दिखा 12 अंकों का UTR / ट्रांज़ैक्शन नंबर नीचे लिखें।')+'</p>'+
+  '<label>'+B('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर')+' *</label><input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits / 12 अंक">'+
+  '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Get my receipt','मेरी रसीद बनाएँ')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
+  app.innerHTML=h;
+  try{new QRCode(document.getElementById('qrbox'),{text:link,width:220,height:220})}catch(e){}
+  document.getElementById('bk').onclick=step1;
+  document.getElementById('sb').onclick=function(){var u=document.getElementById('utr').value.replace(/\D/g,'');
+    if(!/^\d{12}$/.test(u))return err(B('Please enter the 12-digit UTR number','कृपया 12 अंकों का UTR नंबर लिखें'));
+    var btn=this;btn.disabled=true;
+    call({action:'donate',name:S.name,phone:S.phone,state:S.state,email:S.email,amount:S.amt,utr:u}).then(function(r){btn.disabled=false;
+      if(!r.ok)return err(r.error==='dup_utr'?B('A receipt already exists for this UTR. Use "Get your receipt".','इस UTR की रसीद पहले बन चुकी है। "अपनी रसीद देखें" से निकालें।'):B('Could not save. Please try again.','सेव नहीं हो पाया, दोबारा कोशिश करें।'));
+      showReceipt(r.receipt)}).catch(function(){btn.disabled=false;err(B('Network problem — please try again','नेटवर्क दिक्कत — दोबारा कोशिश करें'))})};
+}
+
+/* Find an earlier receipt */
+function findForm(){
+  app.innerHTML='<div class="card"><h2>'+B('Get your receipt','अपनी रसीद देखें')+'</h2><label>'+B('Receipt number','रसीद नंबर')+'</label><input id="rn" placeholder="RF/2026/12/0001"><label>'+B('Mobile number','मोबाइल नंबर')+'</label><input id="ph" type="tel" inputmode="numeric" maxlength="10">'+
+  '<div id="err" class="err hidden"></div><button class="btn" id="go">'+B('Show receipt','रसीद दिखाएँ')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
+  document.getElementById('bk').onclick=step1;
+  document.getElementById('go').onclick=function(){var rn=document.getElementById('rn').value.trim().toUpperCase(),ph=document.getElementById('ph').value.replace(/\D/g,'').slice(-10);
+    call({action:'receipt',receiptNo:rn,phone:ph}).then(function(r){if(!r.ok)return err(B('Receipt not found. Check the number and mobile.','रसीद नहीं मिली। नंबर और मोबाइल जाँच लें।'));showReceipt(r.receipt)}).catch(function(){err(B('Network problem','नेटवर्क दिक्कत'))})};
+}
+
+/* Receipt slip */
+function showReceipt(x){
+  var d=new Date(x.date),ds=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  var h=steps(3)+'<div id="rc"><div class="hd"><img src="/images/logo/logo-round.png" crossorigin="anonymous" alt=""><div><b>'+ORG.name+' · '+ORG.hi+'</b>'+
+  '<small>Registered Charitable Trust · Reg. No. '+ORG.reg+'<br>NGO Darpan ID: '+ORG.darpan+'<br>'+esc(ORG.addr)+'<br>'+esc(ORG.addrHi)+'<br>📞 '+ORG.phone+' · '+ORG.email+'</small></div></div>'+
+  '<div style="text-align:center;margin-top:10px;font-weight:800;letter-spacing:1px">DONATION RECEIPT · दान रसीद</div>'+
+  '<table><tr><td>Receipt No. / रसीद नं.</td><td><b>'+esc(x.receiptNo)+'</b></td></tr>'+
+  '<tr><td>Date / दिनांक</td><td>'+esc(ds)+'</td></tr>'+
+  '<tr><td>Donor ID / दानदाता ID</td><td><b>'+esc(x.donorId)+'</b></td></tr>'+
+  '<tr><td>Name / नाम</td><td>'+esc(x.name)+'</td></tr>'+
+  '<tr><td>Mobile / मोबाइल</td><td>XXXXXX'+esc(String(x.phone).slice(-4))+'</td></tr>'+
+  '<tr><td>State / राज्य</td><td>'+esc(x.state)+'</td></tr>'+
+  '<tr><td>UTR</td><td>'+esc(x.utr)+'</td></tr>'+
+  '<tr><td>Amount / राशि</td><td><span class="big">'+inr(x.amount)+'</span><br><small>'+esc(words(x.amount))+'</small></td></tr></table>'+
+  (x.verified?'<div class="st v">✓ Payment verified · भुगतान की पुष्टि हो गई</div>':'<div class="st p">⏳ Payment verification pending · भुगतान की जाँच बाकी है<br><small style="font-weight:400">Valid after our team confirms the payment · टीम की पुष्टि के बाद मान्य</small></div>')+
+  '<div class="ft">Thank you for supporting children of undertrial prisoners. · बंदियों के बच्चों के सहयोग के लिए धन्यवाद।<br>Tax exemption under 80G is not available at present. · अभी 80G के तहत आयकर छूट उपलब्ध नहीं है।<br>This is a computer-generated receipt. · यह कंप्यूटर से बनी रसीद है।</div></div>'+
+  '<button class="btn g" id="dl">'+B('Download receipt','रसीद डाउनलोड करें')+'</button>'+
+  '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('मैंने रिहाई फाउंडेशन को बंदियों के बच्चों की मदद के लिए सहयोग दिया। आप भी जुड़ें: https://rihaifoundation.com/contribute')+'">'+B('Share on WhatsApp','WhatsApp पर शेयर करें')+'</a>'+
+  '<p class="mut" style="text-align:center">'+B('Save your receipt number to view this receipt again.','रसीद दोबारा देखने के लिए रसीद नंबर संभाल कर रखें।')+'</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('dl').onclick=function(){if(!window.html2canvas)return window.print();
+    html2canvas(document.getElementById('rc'),{scale:2,backgroundColor:'#ffffff',useCORS:true}).then(function(c){var a=document.createElement('a');a.download='Rihai-Receipt-'+String(x.receiptNo).replace(/\//g,'-')+'.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(){window.print()})};
+}
+step1();
+</script>
+</body>
+</html>
