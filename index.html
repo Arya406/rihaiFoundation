@@ -53,7 +53,7 @@
 	<!-- Main Custom Css -->
 	<link href="css/custom.css?v=3.0" rel="stylesheet" media="screen">
 	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&amp;family=Noto+Serif+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
-	<link href="css/rf-world.css?v=8" rel="stylesheet">
+	<link href="css/rf-world.css?v=9" rel="stylesheet">
     <!-- High-Contrast Hover Styles -->
     <style>
         .main-menu ul li a:hover, .main-menu ul li a:focus, header.main-header .header-sticky.active .main-menu ul li a:hover { color: #FFD54F !important; }
@@ -68,10 +68,12 @@
         .why-choose-contact-content p a:hover, .why-choose-contact-box:hover .why-choose-contact-content p a { color: #111111 !important; text-decoration: underline !important; }
     </style>
     <style>
-        .rf-en-sub{font-size:16px;letter-spacing:.3px;opacity:.75;margin:6px 0 14px;font-weight:500}
-        .rf-en-sub.rf-en-sm{font-size:13px;margin:2px 0 10px}
+        .rf-en-sub{font-family:"Stack Sans Headline",Arial,sans-serif;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:0;opacity:1;margin:4px 0 8px;font-weight:700;color:#2A211D}
+        .rf-en-sub.rf-en-sm{font-size:20px;margin:2px 0 10px;font-weight:700}
+        .section-title{display:flex;flex-direction:column}
+        .section-title>*{order:3}.section-title>.section-sub-title{order:0}.section-title>.rf-en-sub{order:1}.section-title>h2,.section-title>h1{order:2}
         .rf-en-sub.rf-en-hero{color:#F6E6DC;opacity:1;font-size:20px;margin-top:10px}
-        .dark-section .rf-en-sub{color:#F6E6DC}
+        .dark-section .rf-en-sub{color:#FFFFFF}
         .hero .rf-hi-lead{font-size:19px;line-height:1.7}
     </style>
 </head>
@@ -253,42 +255,38 @@
         </style>
         <div class="container">
             <div class="rf-fam-head">
-                <span class="section-sub-title">कैदियों के परिवारों के साथ</span>
-                <p class="rf-fam-q">जब घर का एक सदस्य जेल चला जाता है, तो उसके बच्चों की पढ़ाई और सेहत कौन देखेगा?</p>
-                <h2>रिहाई फाउंडेशन, <span style="color:#9F4D3B">आपके साथ मिलकर</span> देखेगा।</h2>
-                <p>जेल में बंद व्यक्ति के पीछे घर पर छूट गए बच्चे किसी के भी हो सकते हैं, और उनकी पढ़ाई और सेहत हम सबकी साझा ज़िम्मेदारी है। रिहाई फाउंडेशन ये काम आपके भरोसे और आपके सहयोग से करता है। आपका हर सहयोग सीधे इन बच्चों तक पहुँचता है।</p>
+                <span class="section-sub-title">With prisoners' families · कैदियों के परिवारों के साथ</span>
+                <p class="rf-fam-q"><span class="en">When a family member goes to jail, who looks after the children's studies and health?</span><span class="hi">जब घर का एक सदस्य जेल चला जाता है, तो उसके बच्चों की पढ़ाई और सेहत कौन देखेगा?</span></p>
+                <h2><span class="en">Rihai Foundation will — together with you.</span><span class="hi">रिहाई फाउंडेशन, <span style="color:#9F4D3B">आपके साथ मिलकर</span> देखेगा।</span></h2>
+                <p><span class="en">The children left at home could be anyone's, and their studies and health are a responsibility we all share. Rihai Foundation does this work with your trust and support — every contribution reaches these children directly.</span><span class="hi">जेल में बंद व्यक्ति के पीछे घर पर छूट गए बच्चे किसी के भी हो सकते हैं, और उनकी पढ़ाई और सेहत हम सबकी साझा ज़िम्मेदारी है। रिहाई फाउंडेशन ये काम आपके भरोसे और आपके सहयोग से करता है। आपका हर सहयोग सीधे इन बच्चों तक पहुँचता है।</span></p>
             </div>
             <div class="rf-fam-grid">
                 <div class="rf-fam-card">
                     <div class="rf-fam-img"><img src="images/parivar/padhai.jpg" alt="घर पर ऑनलाइन पढ़ाई करते भाई-बहन" loading="lazy"></div>
-                    <h3>ऑनलाइन पढ़ाई</h3>
-                    <p>जिन बच्चों के माता-पिता किसी वजह से उनके साथ नहीं हैं, या जो ट्यूशन का खर्च नहीं उठा सकते, उन्हें हम ऑनलाइन ट्यूशन दिलवाते हैं, ताकि उनकी पढ़ाई न रुके। कैदियों के बच्चों को इसमें पहली प्राथमिकता मिलती है।</p>
-                    <small>Online tuition for children in need, prisoners' children first</small>
-                </div>
+                    <h3><span class="en">Online tuition</span><span class="hi">ऑनलाइन पढ़ाई</span></h3>
+                    <p><span class="en">Children whose parents can't be with them, or who can't afford tuition, get online classes so their studies don't stop. Prisoners' children come first.</span><span class="hi">जिन बच्चों के माता-पिता किसी वजह से उनके साथ नहीं हैं, या जो ट्यूशन का खर्च नहीं उठा सकते, उन्हें हम ऑनलाइन ट्यूशन दिलवाते हैं, ताकि उनकी पढ़ाई न रुके। कैदियों के बच्चों को इसमें पहली प्राथमिकता मिलती है।</span></p>
+                                    </div>
                 <div class="rf-fam-card">
                     <div class="rf-fam-img"><img src="images/parivar/school.jpg" alt="स्कूल ड्रेस और बस्ते के साथ स्कूल जाते भाई-बहन" loading="lazy"></div>
-                    <h3>किताबें और ड्रेस</h3>
-                    <p>कैदियों के स्कूल जाने वाले बच्चों तक किताबें, कॉपियाँ और स्कूल ड्रेस पहुँचाना, ताकि कोई बच्चा इनके बिना स्कूल छोड़ने को मजबूर न हो।</p>
-                    <small>Books, stationery &amp; school uniforms</small>
-                </div>
+                    <h3><span class="en">Books & uniforms</span><span class="hi">किताबें और ड्रेस</span></h3>
+                    <p><span class="en">Books, notebooks and school uniforms for prisoners' school-going children, so no child has to leave school for want of them.</span><span class="hi">कैदियों के स्कूल जाने वाले बच्चों तक किताबें, कॉपियाँ और स्कूल ड्रेस पहुँचाना, ताकि कोई बच्चा इनके बिना स्कूल छोड़ने को मजबूर न हो।</span></p>
+                                    </div>
                 <div class="rf-fam-card">
                     <div class="rf-fam-img"><img src="images/parivar/swasthya.jpg" alt="गाँव के स्वास्थ्य शिविर में बच्चों की जाँच करते डॉक्टर" loading="lazy"></div>
-                    <h3>बच्चों का स्वास्थ्य</h3>
-                    <p>कैदियों के बच्चों के लिए हेल्थ कैंप, वॉलंटियर द्वारा घर-घर जाकर हालचाल, डॉक्टरी जाँच, दवा और ज़रूरत पड़ने पर इलाज।</p>
-                    <small>Health camps, check-ups, medicines &amp; treatment</small>
-                </div>
+                    <h3><span class="en">Children's health</span><span class="hi">बच्चों का स्वास्थ्य</span></h3>
+                    <p><span class="en">Health camps for prisoners' children, home visits by volunteers, medical check-ups, medicines and treatment when needed.</span><span class="hi">कैदियों के बच्चों के लिए हेल्थ कैंप, वॉलंटियर द्वारा घर-घर जाकर हालचाल, डॉक्टरी जाँच, दवा और ज़रूरत पड़ने पर इलाज।</span></p>
+                                    </div>
                 <div class="rf-fam-card rf-fam-hl">
                     <div class="rf-fam-img"><img src="images/parivar/nyay.jpg" alt="बेंच पर बैठी माँ और बच्ची का हाथ थामकर हिम्मत देती महिला अधिवक्ता" loading="lazy"></div>
-                    <h3>यौन हिंसा पीड़ितों का केस</h3>
-                    <p>यौन हिंसा की शिकार महिलाओं और बच्चों के साथ हम पहले दिन से फ़ैसले तक खड़े रहते हैं। पूरी पैरवी, पूरा साथ। पीड़ित की पहचान पूरी तरह गोपनीय रखी जाती है।</p>
-                    <small>Survivors of sexual violence: full legal representation, identity kept confidential</small>
-                </div>
+                    <h3><span class="en">Cases of sexual violence survivors</span><span class="hi">यौन हिंसा पीड़ितों का केस</span></h3>
+                    <p><span class="en">We stand with women and children who survived sexual violence, from the first day to the verdict. The survivor's identity is kept fully confidential.</span><span class="hi">यौन हिंसा की शिकार महिलाओं और बच्चों के साथ हम पहले दिन से फ़ैसले तक खड़े रहते हैं। पूरी पैरवी, पूरा साथ। पीड़ित की पहचान पूरी तरह गोपनीय रखी जाती है।</span></p>
+                                    </div>
             </div>
             <div class="rf-fam-cta">
-                <p>ये काम आपके सहयोग से ही आगे बढ़ेगा। एक ट्यूशन क्लास, एक किताब या एक बच्चे का इलाज भी किसी परिवार की ज़िंदगी बदल सकता है।</p>
-                <a href="donate.html" class="btn-default btn-highlighted">सहयोग करें</a>
-                <a href="tel:+917906996070" class="btn-default">कॉल करें: 7906996070</a>
-                <p class="rf-fam-note">सहयोग के लिए केवल रिहाई फाउंडेशन के आधिकारिक नंबर और ईमेल पर ही संपर्क करें।</p>
+                <p><span class="en">This work grows only with your support. One tuition class, one book or one child's treatment can change a family's life.</span><span class="hi">ये काम आपके सहयोग से ही आगे बढ़ेगा। एक ट्यूशन क्लास, एक किताब या एक बच्चे का इलाज भी किसी परिवार की ज़िंदगी बदल सकता है।</span></p>
+                <a href="donate.html" class="btn-default btn-highlighted">Support Us · सहयोग करें</a>
+                <a href="tel:+917906996070" class="btn-default">Call · कॉल करें: <span class="nw">7906996070</span></a>
+                <p class="rf-fam-note">Contact only Rihai Foundation's official number and email for support.<br>सहयोग के लिए केवल रिहाई फाउंडेशन के आधिकारिक नंबर और ईमेल पर ही संपर्क करें।</p>
             </div>
         </div>
     </section>
