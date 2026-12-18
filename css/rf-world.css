@@ -74,3 +74,9 @@
 .rw-goal .rw-en3.lt{color:rgba(255,255,255,.6)}
 .nw{white-space:nowrap}
 .rw-copy h1,.rw-copy h2,.rw-work h2,.rw-card h3,.rw-goal h2,.rw-step h3{font-style:normal;transform:none}
+.rw-nl{display:flex!important;flex-direction:column;line-height:1.15!important;text-align:center}
+.rw-nl .e{font-size:15px;font-weight:700;letter-spacing:.2px}
+.rw-nl .h{font-size:12.5px;opacity:.85;margin-top:2px}
+.rw-hb{display:inline-flex!important;flex-direction:column;line-height:1.15!important;text-align:center}
+.rw-hb .e{font-size:14.5px;font-weight:700}.rw-hb .h{font-size:12px;opacity:.85;margin-top:2px}
+.slicknav_nav .rw-nl{text-align:left;flex-direction:row;gap:8px;align-items:baseline}
