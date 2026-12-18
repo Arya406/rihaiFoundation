@@ -123,3 +123,8 @@
 .rf-fam-card h3{display:block!important;border-bottom:0!important}
 .rf-fam-card h3 .en{color:#2A211D;font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:700}
 .rf-fam-card h3 .hi{color:var(--ac)}
+/* older sections: Hindi heading same size as English */
+.section-title h2{font-size:clamp(26px,2.8vw,42px)!important;line-height:1.25!important;color:var(--rw-brand)}
+.dark-section .section-title h2{color:#F4C76A}
+.rf-en-sub.rf-en-sm{font-size:20px!important;color:#2A211D;order:-1}
+.dark-section .rf-en-sub.rf-en-sm{color:#fff}
