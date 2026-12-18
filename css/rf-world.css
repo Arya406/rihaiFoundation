@@ -1,6 +1,7 @@
 /* Rihai Foundation – clean, world-class home blocks (18 Dec 2026) */
 :root{--rw-brand:#9F4D3B;--rw-ink:#2A211D;--rw-soft:#FBF6EF;--rw-gold:#E0A43A}
-.rw-hero{background:var(--rw-brand);padding:18px 0 0}
+.rw-hero{background:var(--rw-brand);padding:118px 0 0}
+@media(max-width:991px){.rw-hero{padding-top:92px}}
 .rw-frame{position:relative;max-width:1320px;margin:0 auto;border-radius:200px 200px 0 0;overflow:hidden;height:min(78vh,680px);min-height:460px;background:#1d1513}
 @media(max-width:767px){.rw-frame{border-radius:90px 90px 0 0;height:82vh;margin:0 10px}}
 .rw-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
