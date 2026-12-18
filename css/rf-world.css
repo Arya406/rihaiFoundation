@@ -80,3 +80,26 @@
 .rw-hb{display:inline-flex!important;flex-direction:column;line-height:1.15!important;text-align:center}
 .rw-hb .e{font-size:14.5px;font-weight:700}.rw-hb .h{font-size:12px;opacity:.85;margin-top:2px}
 .slicknav_nav .rw-nl{text-align:left;flex-direction:row;gap:8px;align-items:baseline}
+/* Bilingual: English on top, Hindi below, SAME size; colour sets them apart (18 Dec) */
+.rw-copy h1,.rw-copy h2{font-size:clamp(30px,3.6vw,54px);line-height:1.15}
+.rw-copy h1 .en,.rw-copy h2 .en,.rw-goal h2 .en,.rw-step h3 .en{display:block;color:#fff;font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:700}
+.rw-copy h1 .hi,.rw-copy h2 .hi,.rw-goal h2 .hi,.rw-step h3 .hi{display:block;color:#F4C76A;margin-top:6px}
+.rw-copy p .en,.rw-copy p .hi{display:block}
+.rw-copy p .en{color:#fff;font-family:"Stack Sans Headline",Arial,sans-serif;margin-bottom:4px}
+.rw-copy p .hi{color:rgba(255,255,255,.85)}
+.rw-copy p{font-size:clamp(16px,1.3vw,19px)}
+.rw-mission h2{font-size:clamp(26px,3vw,44px)}
+.rw-mission h2 .en{display:block;color:var(--rw-ink);font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:700;margin-bottom:14px}
+.rw-mission h2 .hi{display:block;color:var(--rw-brand)}
+.rw-work h2 .en,.rw-card h3 .en{display:block;color:var(--rw-ink);font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:700}
+.rw-work h2 .hi,.rw-card h3 .hi{display:block;color:var(--rw-brand)}
+.rw-card h3{font-size:22px;line-height:1.3}
+.rw-card p .en,.rw-card p .hi,.rw-step p .en,.rw-step p .hi{display:block}
+.rw-card p .en{color:#2F2723;margin-bottom:6px}.rw-card p .hi{color:#6A5A50}
+.rw-goal h2{font-size:clamp(28px,3.4vw,50px)}
+.rw-goal h2 .en{font-family:"Stack Sans Headline",Arial,sans-serif}
+.rw-step p .en{color:#fff;margin-bottom:6px}.rw-step p .hi{color:rgba(255,255,255,.75)}
+.rw-step h3{font-size:24px;line-height:1.3}
+.rw-join a b{display:block;font-size:18px}.rw-join a b.hi{color:var(--rw-brand)}
+.rw-nl .e,.rw-nl .h{font-size:14px}.rw-nl .h{opacity:1;color:#FFE2A6;font-weight:600}
+.rw-hb .e,.rw-hb .h{font-size:14px}
