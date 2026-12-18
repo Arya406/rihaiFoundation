@@ -169,6 +169,7 @@ input,select,textarea{border-radius:12px;background:#fff}
 .pk button{border:0;border-radius:18px;padding:14px;min-height:148px;display:flex;flex-direction:column;align-items:flex-start}
 .pk button b{font-family:"Noto Sans Devanagari",Inter,sans-serif;font-size:16.5px;line-height:1.3}.pk button small{font-size:13px;color:#40524F;line-height:1.35;margin-top:2px}
 .pk .ico{font-size:32px;margin-bottom:10px}.pk span.gt{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600}
+.pk .m3{grid-column:1/-1;min-height:0;background:#ECE8FB}.pk .m3 .ico,.pk .m3 .gt{color:#4B3B9A}
 .pk .m1{background:#DDF3EF}.pk .m1 .ico,.pk .m1 .gt{color:#08615E}.pk .m2{background:#FFEBD2}.pk .m2 .ico,.pk .m2 .gt{color:#8A4B00}
 .ln{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 22px;min-height:56px}
 .ln .ico{font-size:24px;color:var(--p);flex:none}.ln b{font-family:"Noto Sans Devanagari",Inter,sans-serif;font-size:15.5px}.ln small{display:block;font-size:13px;color:var(--mut)}.ln .ar{margin-left:auto;font-size:20px;color:var(--mut)}
@@ -212,7 +213,7 @@ var X={
  family:['Register a legal matter','अपना मामला दर्ज करें'],familyS:['For families — bail, FIR, cyber crime & more','परिवारों के लिए — बेल, FIR, साइबर क्राइम आदि'],
  advocate:['Join as an Advocate','अधिवक्ता जुड़ें'],advocateS:['Bar Council ID verification','बार काउंसिल ID सत्यापन'],
  volunteer:['Join as a Volunteer','स्वयंसेवक जुड़ें'],volunteerS:['Students, social workers, anyone who wants to help','छात्र, समाजसेवी, जो भी मदद करना चाहे'],
- regVol:['Volunteer registration','वॉलंटियर रजिस्ट्रेशन'],asVol:['Volunteer','वॉलंटियर'],
+ regVol:['Field volunteer (Seva Sathi) registration','सेवा साथी (फ़ील्ड वॉलंटियर) रजिस्ट्रेशन'],regTr:['Trainee / Intern registration (law students)','ट्रेनी / इंटर्न रजिस्ट्रेशन (लॉ स्टूडेंट)'],asVol:['Volunteer','वॉलंटियर'],
  occ:['What do you do?','आप क्या करते हैं?'],skills:['How would you like to help?','आप किस तरह मदद करना चाहेंगे?'],skillsH:['Choose one or more','एक या ज़्यादा चुनें'],
  hours:['Time you can give each week','हर हफ़्ते कितना समय दे सकते हैं'],
  volPending:['Thank you for joining! Our team will check your details and contact you on WhatsApp.','जुड़ने के लिए धन्यवाद! टीम आपकी जानकारी देखकर WhatsApp पर संपर्क करेगी।'],
@@ -326,7 +327,8 @@ function home(){setNav('home');
   '<a class="wp" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'">'+WA+'<span>WhatsApp<small>Request a call</small></span></a></div>'+
   '<h2 class="hd3">हमसे जुड़ें<small>Join us</small></h2>'+
   '<div class="pk"><button class="m1" type="button"'+open('#reg-advocate')+'>'+ic('scale')+'<b>अधिवक्ता</b><small>Join as an Advocate</small><span class="gt">जुड़ें ›</span></button>'+
-  '<button class="m2" type="button"'+open('#reg-volunteer')+'>'+ic('hands')+'<b>वॉलंटियर</b><small>Join as a Volunteer</small><span class="gt">जुड़ें ›</span></button></div>'+
+  '<button class="m2" type="button"'+open('#reg-volunteer')+'>'+ic('hands')+'<b>सेवा साथी</b><small>फ़ील्ड वॉलंटियर · Field volunteer</small><span class="gt">जुड़ें ›</span></button>'+
+  '<button class="m3" type="button"'+open('#reg-trainee')+'>'+ic('doc')+'<b>ट्रेनी / इंटर्न (लॉ स्टूडेंट)</b><small>Law students — Join as a Trainee</small><span class="gt">जुड़ें ›</span></button></div>'+
   '<button class="ln" type="button"'+open('#login')+'>'+ic('lock')+'<span><b>'+esc(k('login')[1])+'</b><small>Already registered? Log in</small></span><span class="ar">›</span></button>'+
   '<h2 class="hd3">'+esc(k('how')[1])+'<small>'+esc(k('how')[0])+'</small></h2>'+
   '<div class="st">'+st(1,'h1')+st(2,'h2')+st(3,'h3')+'</div>'+
@@ -336,13 +338,15 @@ function home(){setNav('home');
 function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</main>'}
 
 function regForm(role){setNav('');
-  var adv=role==='advocate',vol=role==='volunteer',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
-  page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):k('regFam'))+'</h2>'+
+  var tr=role==='trainee',adv=role==='advocate',vol=role==='volunteer',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
+  page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):tr?k('regTr'):k('regFam'))+'</h2>'+
   '<form id="f" novalidate><label>'+B(k('name'))+' *</label><input id="name" autocomplete="name">'+
   '<label>'+B(k('phone'))+' *</label><input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98XXXXXXXX">'+distField()+
   (adv?'<details class="opt" style="margin-top:12px;background:#F2F7F6;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['Bar Council details (optional — you can add later)','बार काउंसिल जानकारी (वैकल्पिक — बाद में भी दे सकते हैं)'])+'</summary><label>'+B(k('barState'))+'</label><select id="barState">'+stateOpts()+'</select>'+
     '<div class="row"><div><label>'+B(k('enroll'))+'</label><input id="enroll" placeholder="e.g. UP/1234/2015"></div><div><label>'+B(k('batch'))+'</label><select id="batch">'+years+'</select></div></div>'+
     '<label>'+B(k('idcard'))+'<small>'+esc(P(k('idH')))+'</small></label><input id="idcard" type="file" accept="image/*"></details>':'')+
+  (tr?'<label>'+B(['College / University','कॉलेज / विश्वविद्यालय'])+' *</label><input id="college" maxlength="120">'+
+    '<label>'+B(['Course and year','कोर्स और वर्ष'])+' *</label><select id="course"><option value=""></option>'+['LLB 1st year','LLB 2nd year','LLB 3rd year','BA LLB / BBA LLB 1st year','BA LLB / BBA LLB 2nd year','BA LLB / BBA LLB 3rd year','BA LLB / BBA LLB 4th year','BA LLB / BBA LLB 5th year','LLM','Other'].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>':'')+
   (vol?'<details class="opt" style="margin-top:12px;background:#F2F7F6;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['About you (optional)','आपके बारे में (वैकल्पिक)'])+'</summary><label>'+B(k('occ'))+'</label><select id="occ"><option value=""></option>'+OCC.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>'+
     '<label>'+B(k('skills'))+'<small>'+esc(P(k('skillsH')))+'</small></label>'+SKILLS.map(function(o){return '<label class="chk" style="margin:6px 0"><input type="checkbox" name="sk" value="'+esc(o[0])+'"> <span>'+esc(o[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(o[1])+'</span></span></label>'}).join('')+
     '<label>'+B(k('hours'))+'</label><select id="hours"><option value=""></option>'+HOURS.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select></details>':'')+
@@ -352,7 +356,8 @@ function regForm(role){setNav('');
   var OTP={s:null};document.getElementById('phone').addEventListener('input',function(){OTP.s=null;document.getElementById('otpBox').hidden=true;document.getElementById('sb').innerHTML=B(k('register'))});
   wireDistricts('state','district','distOther');
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
-    var b={action:'register',role:role,name:val('name'),phone:phNum(val('phone')),state:val('state'),district:distVal('district','distOther'),pin:(S.newPin=S.newPin||String(Math.floor(1000+Math.random()*9000))),lang:'en-hi',src:SRC};
+    var b={action:'register',role:tr?'volunteer':role,name:val('name'),phone:phNum(val('phone')),state:val('state'),district:distVal('district','distOther'),pin:(S.newPin=S.newPin||String(Math.floor(1000+Math.random()*9000))),lang:'en-hi',src:SRC};
+    if(tr){b.occupation='Trainee (law student)';b.college=val('college');b.course=val('course');b.skills='TRAINEE | College: '+b.college+' | Course: '+b.course;if(!b.college||!b.course)return showErr(P(ERR.req))}
     if(!b.name||!b.state||!b.district)return showErr(P(ERR.req));
     if(!b.phone)return showErr(P(ERR.bad_phone));
     var btn=document.getElementById('sb'),p=Promise.resolve();
@@ -366,7 +371,7 @@ function regForm(role){setNav('');
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -403,13 +408,18 @@ function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'nume
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
 function typeTxt(t){if(!t)return P(['Not given','नहीं बताया']);var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
 
-function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':u.role==='volunteer'?'Volunteer':'Family')+')';
+function verifyCard(u,next){if(u.verified)return '';var msg='VERIFY '+u.code+' — '+u.name+' ('+(u.role==='advocate'?'Advocate':u.role==='volunteer'?(store.get('rf_kind')==='trainee'?'Trainee':'Volunteer'):'Family')+')';
   return '<div class="card" style="border:2px solid #A9DAD3"><div class="lbl">'+esc(P(k('vT')))+'</div><p style="margin:0 0 6px">'+B(k('vP'))+'</p>'+
   '<p class="mut" style="margin:8px 0">'+esc(P(k('vCode')))+': <b style="font-size:20px;color:var(--p);letter-spacing:2px">'+esc(u.code)+'</b></p>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" href="https://wa.me/917906996070?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+WA+' '+B(k('vBtn'))+'</a>'+
   (next?'<button class="btn ghost" onclick="location.hash=\''+next+'\'">'+esc(P(k('vLater')))+' →</button>':'')+'</div>'}
 function pinCard(next){if(!S.newPin)return '';var pc='<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><div class="lbl">'+esc(P(['Registration done ✓','रजिस्ट्रेशन हो गया ✓']))+'</div><p style="margin:0 0 6px">'+B(['Your login PIN (please note it down):','आपका लॉगिन PIN (लिखकर रख लें):'])+'</p><p style="font-size:30px;letter-spacing:6px;color:var(--p);margin:6px 0"><b>'+esc(S.newPin)+'</b></p><p class="mut" style="margin:0">'+B(['Our team will call you between 9 am and 9 pm.','हमारी टीम सुबह 9 से रात 9 बजे के बीच आपको फ़ोन करेगी।'])+'</p>'+(next?'<button class="btn pri pinGo" type="button" data-next="'+esc(next)+'">'+B(['Continue','आगे बढ़ें'])+' →</button>':'')+'</div>';return pc}
-function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+verifyCard(S.user));if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
+/* WhatsApp channel for each kind of member — kept separate. Update the links here once the three channels are made. */
+var CH={advocate:'https://whatsapp.com/channel/0029Vb81bpr5fM5TDHw5VA43',volunteer:'https://whatsapp.com/channel/0029Vb81bpr5fM5TDHw5VA43',trainee:'https://whatsapp.com/channel/0029Vb81bpr5fM5TDHw5VA43'};
+function chCard(){var kd=store.get('rf_kind')||(S.user&&S.user.role);var u=CH[kd];if(!u)return '';
+  return '<div class="card" style="border:2px solid #A9DAD3"><div class="lbl">'+esc(P(['Join our WhatsApp channel','हमारे व्हाट्सएप चैनल से जुड़ें']))+'</div><p style="margin:0 0 6px">'+B(['All updates and work for you will come here first. Please tap Follow.','आपके लिए हर अपडेट और काम की जानकारी सबसे पहले यहीं आएगी। कृपया "फ़ॉलो" दबाएँ।'])+'</p>'+
+  '<a class="btn pri" style="background:#14803F;box-shadow:none" data-tk="chfollow" href="'+u+'" target="_blank" rel="noopener">'+WA+' '+B(['Follow the channel','चैनल फ़ॉलो करें'])+'</a></div>'}
+function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+chCard()+verifyCard(S.user));if(S.user.verified)return go(next);page(verifyCard(S.user,next))})}
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
@@ -719,7 +729,7 @@ function prep(file){return new Promise(function(res,rej){
   img.onerror=function(){rej(new Error('big'))};img.src=u})}
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
-  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
+  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();
   home()}
 window.addEventListener('hashchange',route);
