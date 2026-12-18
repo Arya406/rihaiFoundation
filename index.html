@@ -52,6 +52,8 @@
 	<link rel="stylesheet" href="css/mousecursor.css">
 	<!-- Main Custom Css -->
 	<link href="css/custom.css?v=3.0" rel="stylesheet" media="screen">
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&amp;family=Noto+Serif+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+	<link href="css/rf-world.css?v=1" rel="stylesheet">
     <!-- High-Contrast Hover Styles -->
     <style>
         .main-menu ul li a:hover, .main-menu ul li a:focus, header.main-header .header-sticky.active .main-menu ul li a:hover { color: #FFD54F !important; }
@@ -92,23 +94,20 @@
                     <div class="collapse navbar-collapse main-menu">
                         <div class="nav-menu-wrapper">
                             <ul class="navbar-nav mr-auto" id="menu">
-                                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
-                                <li class="nav-item"><a class="nav-link" href="how-we-help.html">How We Help</a></li>
-                                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-                                <li class="nav-item"><a class="nav-link" href="/app/">App / ऐप</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="/app/#reg-family">Submit Your Case</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="#joinUsModal">Join Us</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="donate.html">Support Us</a></li>
+                                <li class="nav-item"><a class="nav-link" href="about.html">हमारे बारे में</a></li>
+                                <li class="nav-item"><a class="nav-link" href="how-we-help.html">हमारा काम</a></li>
+                                <li class="nav-item"><a class="nav-link" href="gallery.html">कहानियाँ</a></li>
+                                <li class="nav-item"><a class="nav-link" href="donate.html">सहयोग करें</a></li>
+                                <li class="nav-item"><a class="nav-link" href="contact.html">संपर्क</a></li>
+                                <li class="nav-item d-lg-none"><a class="nav-link" href="/app/#reg-family">मामला दर्ज करें</a></li>
+                                <li class="nav-item d-lg-none"><a class="nav-link" href="#joinUsModal">हमसे जुड़ें</a></li>
                             </ul>
                         </div>
 
                         <!-- Header Btn Start -->
                         <div class="header-btn">
-                            <a href="/app/#reg-family" class="btn-default btn-join-us btn-submit-case">Submit Your Case</a>
-                            <a href="#joinUsModal" class="btn-default btn-join-us">Join Us</a>
-                            <a href="donate.html" class="btn-default btn-highlighted">Support Us</a>
+                            <a href="/app/#reg-family" class="btn-default btn-join-us btn-submit-case">मामला दर्ज करें</a>
+                            <a href="#joinUsModal" class="btn-default btn-highlighted">हमसे जुड़ें</a>
                         </div>
                         <!-- Header Btn End -->
                     </div>
@@ -123,89 +122,46 @@
 
 
 
-    <!-- Hero Section Start -->
-    <div class="hero">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-8">
-                    <!-- Hero Content Start -->
-                    <div class="hero-content">
-                        <!-- Section Title Start -->
-                        <div class="section-title">
-                            <div class="hero-sub-heading">
-                                <div class="satisfy-client-images">
-                                    <div class="satisfy-client-image"><figure><img src="images/logo/logo-round.png" alt="Rihai Foundation logo"></figure></div>
-                                    <div class="satisfy-client-image"><figure><img src="images/home/how-2.jpg" alt=""></figure></div>
-                                    <div class="satisfy-client-image"><figure><img src="images/home/how-3.jpg" alt=""></figure></div>
-                                </div>
-                                <div class="satisfy-client-content">
-                                    <p>Legal Awareness &bull; Guidance &bull; Support</p>
-                                </div>
-                            </div>
-                            <h1 data-cursor="-opaque" style="color:#FFFFFF;line-height:1.3;font-size:clamp(34px,4.4vw,60px)">जेल में बंद अपनों के लिए, हम आपके साथ हैं</h1>
-                            <p class="rf-en-sub rf-en-hero">Legal Awareness &amp; Bail Guidance for Every Family</p>
-                            <p class="wow fadeInUp rf-hi-lead" data-wow-delay="0.2s" style="color:#FFFFFF">रिहाई फाउंडेशन एक पंजीकृत न्यास है। हम लोगों को कानून और उनके अधिकार समझाते हैं, विचाराधीन बंदियों के परिवारों को ज़मानत की प्रक्रिया में मार्गदर्शन देते हैं और उन्हें अधिवक्ताओं से जोड़ते हैं।</p>
-                            <p class="wow fadeInUp" data-wow-delay="0.2s" style="color:rgba(255,255,255,.8);font-size:15px">Rihai Foundation is a registered trust that helps people understand the law and their rights, guides families of undertrial prisoners through the bail process, and connects them with advocates.</p>
-                        </div>
-                        <!-- Section Title End -->
+    <!-- World hero Start -->
+    <section class="rw-hero" aria-label="रिहाई फाउंडेशन">
+      <div class="rw-frame" id="rwHero">
+        <div class="rw-slide on"><img src="images/hero-rihai.jpg" alt="" style="object-position:center" fetchpriority="high">
+          <div class="rw-copy"><h1>अपनों की रिहाई,<br>सही रास्ते से</h1><p>विचाराधीन बंदियों के परिवारों के लिए कानूनी मार्गदर्शन और ज़मानत सहयोग — पूरे भारत में।</p>
+            <div class="rw-cta"><a class="rw-btn p" href="/app/#reg-family">मामला दर्ज करें →</a><a class="rw-btn g" href="tel:+917906996070">📞 कॉल करें</a></div></div></div>
+        <div class="rw-slide"><img src="images/home/mother-calling.jpg" alt="" style="object-position:center 30%" loading="lazy">
+          <div class="rw-copy"><h2>आप अकेले<br>नहीं हैं</h2><p>कागज़ समझ नहीं आ रहे? किससे पूछें, पता नहीं? एक फ़ोन से शुरुआत कीजिए: 79069 96070</p>
+            <div class="rw-cta"><a class="rw-btn p" href="/app/#reg-family">मामला दर्ज करें →</a><a class="rw-btn g" href="tel:+917906996070">📞 कॉल करें</a></div></div></div>
+        <div class="rw-slide"><img src="images/home/bail-reunion.jpg" alt="" style="object-position:center 35%" loading="lazy">
+          <div class="rw-copy"><h2>हर ज़िले में,<br>हर परिवार तक</h2><p>अधिवक्ता, सेवा साथी और ट्रेनी — एक साथ, एक मक़सद के लिए।</p>
+            <div class="rw-cta"><a class="rw-btn p" href="/app/#reg-family">मामला दर्ज करें →</a><a class="rw-btn g" href="tel:+917906996070">📞 कॉल करें</a></div></div></div>
+        <div class="rw-dots" role="tablist"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+      </div>
+    </section>
+    <script>(function(){var f=document.getElementById('rwHero');if(!f)return;var sl=f.querySelectorAll('.rw-slide'),d=f.querySelectorAll('.rw-dots button'),n=0,t;function go(k){sl[n].classList.remove('on');d[n].classList.remove('on');n=k;sl[n].classList.add('on');d[n].classList.add('on')}function run(){clearInterval(t);t=setInterval(function(){go((n+1)%sl.length)},6500)}d.forEach(function(b,k){b.onclick=function(){go(k);run()}});if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)run()})();</script>
+    <!-- World hero End -->
 
-                        <!-- Hero Body Start -->
-                        <div class="hero-body">
-                            <div class="hero-body-content">
-                                <div class="hero-cta-row">
-                                    <a href="https://www.youtube.com/@rihaifoundation" target="_blank" rel="noopener" class="btn-default btn-highlighted">कानूनी वीडियो देखें</a>
-                                    <a href="about.html" class="btn-default">Learn More</a>
-                                    <a href="/app/#reg-family" class="btn-default btn-join-us">Submit Your Case</a>
-                                </div>
-                                <p class="hero-hindi-note">केस में सहायता के लिए यहाँ दर्ज करें</p>
-                            </div>
-                        </div>
-                        <!-- Hero Body End -->
-                    </div>
-                    <!-- Hero Content End -->
-                </div>
+    <!-- Mission Start -->
+    <section class="rw-mission">
+      <div class="container">
+        <div class="lbl">हमारा मिशन</div>
+        <h2>भारत का <em>हर</em> बंदी परिवार यह जाने कि आगे का कानूनी रास्ता क्या है — और उसे वह रास्ता अकेले न चलना पड़े।</h2>
+        <p class="en">Rihai Foundation is a registered trust giving legal awareness and bail guidance to the families of undertrial prisoners, across India.</p>
+      </div>
+    </section>
+    <!-- Mission End -->
 
-                <div class="col-lg-4">
-                    
-                </div>
-            </div>
+    <!-- Our work Start -->
+    <section class="rw-work">
+      <div class="container">
+        <div class="hd"><h2>हमारा काम</h2><a class="rw-btn o" href="how-we-help.html">पूरा देखें →</a></div>
+        <div class="rw-cards">
+          <a class="rw-card" href="how-we-help.html"><div class="im"><img src="images/parivar/nyay.jpg" alt="" loading="lazy"></div><div class="tx"><span class="tag">ज़मानत</span><h3>ज़मानत सहयोग</h3><p>परिवार के कागज़ पढ़कर आगे का रास्ता समझाना और ज़रूरत पर अधिवक्ता से बात करवाना।</p><span class="go">जानें →</span></div></a>
+          <a class="rw-card" href="https://www.youtube.com/@rihaifoundation" target="_blank" rel="noopener"><div class="im"><img src="images/home/hero.webp" alt="" loading="lazy"></div><div class="tx"><span class="tag">जागरूकता</span><h3>कानूनी जागरूकता</h3><p>रोज़ एक वीडियो, आसान हिंदी में: आपके अधिकार, नई धाराएँ और ज़मानत की प्रक्रिया।</p><span class="go">वीडियो देखें →</span></div></a>
+          <a class="rw-card" href="#kaidiyon-ke-parivar"><div class="im"><img src="images/parivar/padhai.jpg" alt="" loading="lazy"></div><div class="tx"><span class="tag">परिवार</span><h3>बंदी परिवारों का साथ</h3><p>जेल में बंद अपनों के बच्चों की पढ़ाई और परिवार की मुश्किलों में साथ।</p><span class="go">जानें →</span></div></a>
         </div>
-    </div>
-    <!-- Hero Section End -->
-
-    <!-- Scrolling Ticker Section Start -->
-    <div class="our-scrolling-ticker">
-        <!-- Scrolling Ticker Box Start -->
-        <div class="scrolling-ticker-box">
-            <!-- Scrolling Content Start -->
-            <div class="scrolling-content">
-                <span><img src="images/icon-asterisk.svg" alt="">Legal Awareness</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Bail Guidance</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Advocate Network</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Family Support</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Legal Awareness</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Bail Guidance</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Advocate Network</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Family Support</span>
-            </div>
-            <!-- Scrolling Content End -->
-
-            <!-- Scrolling Content Start -->
-            <div class="scrolling-content">
-                <span><img src="images/icon-asterisk.svg" alt="">Legal Awareness</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Bail Guidance</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Advocate Network</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Family Support</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Legal Awareness</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Bail Guidance</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Advocate Network</span>
-                <span><img src="images/icon-asterisk.svg" alt="">Family Support</span>
-            </div>
-            <!-- Scrolling Content End -->
-        </div>
-        <!-- Scrolling Ticker Box End -->
-    </div>
-    <!-- Scrolling Ticker Section End -->
+      </div>
+    </section>
+    <!-- Our work End -->
 
     <!-- Live Counters Section Start -->
     <div class="rf-counters" id="rfCounters" hidden>
@@ -240,6 +196,24 @@
     })();
     </script>
     <!-- Live Counters Section End -->
+
+    <!-- Goal Start -->
+    <section class="rw-goal">
+      <div class="container">
+        <div class="lbl">हमारा लक्ष्य</div>
+        <h2>पूरे भारत के हर ज़िले तक — अगले एक साल में।</h2>
+        <div class="rw-steps">
+          <div class="rw-step"><div class="when">अगले 6 महीने</div><h3>हर ज़िले में अपना नेटवर्क</h3><p>देश के हर ज़िले में अधिवक्ता, सेवा साथी और लॉ स्टूडेंट ट्रेनी, ताकि किसी भी परिवार को मदद के लिए भटकना न पड़े।</p></div>
+          <div class="rw-step"><div class="when">1 साल</div><h3>पूरे भारत में हर ज़रूरतमंद परिवार तक</h3><p>हर बंदी परिवार तक कानूनी जानकारी और मार्गदर्शन, उसकी अपनी भाषा में।</p></div>
+        </div>
+        <div class="rw-join">
+          <a href="/app/#reg-advocate"><span>अधिवक्ता के रूप में जुड़ें<small>Advocates</small></span><span class="ar">→</span></a>
+          <a href="/app/#reg-volunteer"><span>सेवा साथी बनें<small>Field volunteers</small></span><span class="ar">→</span></a>
+          <a href="/app/#reg-trainee"><span>ट्रेनी / इंटर्न बनें<small>Law students</small></span><span class="ar">→</span></a>
+        </div>
+      </div>
+    </section>
+    <!-- Goal End -->
 
     <!-- Prisoners' Families Section Start -->
     <section class="rf-families" id="kaidiyon-ke-parivar">

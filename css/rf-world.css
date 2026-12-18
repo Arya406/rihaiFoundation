@@ -1,0 +1,62 @@
+/* Rihai Foundation – clean, world-class home blocks (18 Dec 2026) */
+:root{--rw-brand:#9F4D3B;--rw-ink:#2A211D;--rw-soft:#FBF6EF;--rw-gold:#E0A43A}
+.rw-hero{background:var(--rw-brand);padding:18px 0 0}
+.rw-frame{position:relative;max-width:1320px;margin:0 auto;border-radius:200px 200px 0 0;overflow:hidden;height:min(78vh,680px);min-height:460px;background:#1d1513}
+@media(max-width:767px){.rw-frame{border-radius:90px 90px 0 0;height:82vh;margin:0 10px}}
+.rw-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.rw-slide.on{opacity:1}
+.rw-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease}
+.rw-slide.on img{transform:scale(1)}
+.rw-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,10,.82) 0%,rgba(20,12,10,.45) 48%,rgba(20,12,10,.05) 100%)}
+@media(max-width:767px){.rw-slide:after{background:linear-gradient(0deg,rgba(20,12,10,.9) 0%,rgba(20,12,10,.35) 60%,rgba(20,12,10,.1) 100%)}}
+.rw-copy{position:absolute;z-index:2;left:7%;bottom:14%;max-width:640px;color:#fff}
+@media(max-width:767px){.rw-copy{left:22px;right:22px;bottom:90px}}
+.rw-copy h1,.rw-copy h2{font-family:"Noto Sans Devanagari","Stack Sans Headline",sans-serif;font-weight:800;color:#fff;font-size:clamp(38px,5.6vw,78px);line-height:1.08;letter-spacing:-.5px;margin:0 0 18px;text-transform:none}
+.rw-copy p{font-family:"Noto Serif Devanagari",Georgia,serif;font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:rgba(255,255,255,.92);margin:0 0 26px}
+.rw-cta{display:flex;flex-wrap:wrap;gap:12px}
+.rw-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:40px;font-weight:700;font-size:16px;text-decoration:none!important;transition:transform .2s,background .2s}
+.rw-btn:hover{transform:translateY(-2px)}
+.rw-btn.p{background:var(--rw-gold);color:#2A1A0E}
+.rw-btn.g{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.rw-btn.d{background:var(--rw-ink);color:#fff}
+.rw-btn.o{background:#fff;color:var(--rw-ink);border:1.5px solid #E4D8CC}
+.rw-dots{position:absolute;z-index:3;right:5%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+@media(max-width:767px){.rw-dots{flex-direction:row;top:auto;bottom:40px;right:auto;left:22px;transform:none}}
+.rw-dots button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.rw-dots button.on{background:var(--rw-gold);border-color:var(--rw-gold)}
+.rw-mission{padding:110px 0 90px;background:#fff}
+.rw-mission .lbl{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--rw-brand);font-weight:700;margin-bottom:18px}
+.rw-mission h2{font-family:"Noto Serif Devanagari",Georgia,serif;font-weight:500;color:var(--rw-ink);font-size:clamp(30px,4vw,58px);line-height:1.3;max-width:1100px;margin:0;text-transform:none}
+.rw-mission h2 em{font-style:normal;color:var(--rw-brand);border-bottom:4px solid var(--rw-gold)}
+.rw-mission .en{margin-top:22px;font-size:18px;color:#6A6765;max-width:900px}
+.rw-work{padding:40px 0 100px;background:#fff}
+.rw-work .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.rw-work h2{font-family:"Noto Sans Devanagari",sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,46px);color:var(--rw-ink);margin:0;text-transform:none}
+.rw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(max-width:991px){.rw-cards{grid-template-columns:1fr}}
+.rw-card{display:block;text-decoration:none!important;color:inherit;border-radius:26px;overflow:hidden;background:var(--rw-soft);transition:transform .25s,box-shadow .25s}
+.rw-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,30,20,.14)}
+.rw-card .im{aspect-ratio:4/3;overflow:hidden;border-radius:0 0 80px 0}
+.rw-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rw-card:hover .im img{transform:scale(1.05)}
+.rw-card .tx{padding:24px 26px 28px}
+.rw-card .tag{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid var(--rw-ink);border-radius:30px;padding:3px 12px;margin-bottom:12px;color:var(--rw-ink)}
+.rw-card h3{font-family:"Noto Sans Devanagari",sans-serif;font-weight:800;font-size:24px;color:var(--rw-ink);margin:0 0 8px;text-transform:none}
+.rw-card p{margin:0;color:#5C4F47;font-size:16px;line-height:1.6}
+.rw-card .go{display:inline-block;margin-top:14px;font-weight:700;color:var(--rw-brand)}
+.rw-goal{background:var(--rw-ink);color:#fff;padding:100px 0;border-radius:120px 120px 0 0}
+@media(max-width:767px){.rw-goal{border-radius:50px 50px 0 0;padding:70px 0}}
+.rw-goal .lbl{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--rw-gold);font-weight:700;margin-bottom:14px}
+.rw-goal h2{font-family:"Noto Sans Devanagari",sans-serif;font-weight:800;font-size:clamp(32px,4.2vw,60px);line-height:1.15;color:#fff;margin:0 0 46px;max-width:900px;text-transform:none}
+.rw-steps{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:50px}
+@media(max-width:991px){.rw-steps{grid-template-columns:1fr}}
+.rw-step{border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:30px 32px;background:rgba(255,255,255,.04)}
+.rw-step .when{font-size:15px;font-weight:700;color:var(--rw-gold);letter-spacing:1px;text-transform:uppercase}
+.rw-step h3{font-family:"Noto Sans Devanagari",sans-serif;color:#fff;font-size:26px;font-weight:800;margin:10px 0 10px;text-transform:none}
+.rw-step p{color:rgba(255,255,255,.78);margin:0;font-size:17px;line-height:1.65}
+.rw-join{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:991px){.rw-join{grid-template-columns:1fr}}
+.rw-join a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none!important;background:#fff;color:var(--rw-ink);border-radius:20px;padding:20px 24px;font-weight:800;font-size:19px;transition:transform .2s}
+.rw-join a small{display:block;font-weight:500;font-size:14px;color:#6A6765}
+.rw-join a:hover{transform:translateY(-3px)}
+.rw-join a span.ar{font-size:26px;color:var(--rw-brand)}
