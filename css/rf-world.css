@@ -110,3 +110,4 @@
 #rfCounters .rf-counter small{color:#3B2A22;text-transform:none;letter-spacing:0;font-family:"Stack Sans Headline",Arial,sans-serif;order:-1}
 #rfCounters .rf-counter span{color:var(--rw-brand)}
 #rfCounters .rf-counters-title .en{display:block}
+#rfCounters .rf-counter{display:flex;flex-direction:column;align-items:center}#rfCounters .rf-counter b{order:-2}#rfCounters .rf-counter small{margin-top:12px}#rfCounters .rf-counter span{margin-top:2px}
