@@ -63,3 +63,14 @@
 .rw-join a span.ar{font-size:26px;color:var(--rw-brand)}
 .rw-slide .rw-copy{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
 .rw-slide.on .rw-copy{opacity:1;transform:none;transition:opacity .7s .6s,transform .7s .6s}
+/* upright, clean fonts everywhere (no serif/slanted look) */
+.rw-copy p,.rw-mission h2{font-family:"Noto Sans Devanagari","Stack Sans Headline",sans-serif;font-style:normal}
+.rw-mission h2{font-weight:600;line-height:1.35}
+.rw-copy h1,.rw-copy h2{margin-bottom:8px}
+.rw-en{font-family:"Stack Sans Headline",Arial,sans-serif;font-style:normal;font-weight:600;font-size:clamp(18px,1.7vw,24px);color:var(--rw-gold);letter-spacing:.3px;margin:0 0 16px}
+.rw-en2{font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:600;font-size:18px;color:#6A6765;margin-top:6px}
+.rw-en3{font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:600;font-size:14px;color:#8A7A70;margin:-4px 0 10px}
+.rw-goal .rw-en2.lt{color:rgba(255,255,255,.7);margin:-30px 0 40px}
+.rw-goal .rw-en3.lt{color:rgba(255,255,255,.6)}
+.nw{white-space:nowrap}
+.rw-copy h1,.rw-copy h2,.rw-work h2,.rw-card h3,.rw-goal h2,.rw-step h3{font-style:normal;transform:none}
