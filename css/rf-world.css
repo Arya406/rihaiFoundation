@@ -103,3 +103,10 @@
 .rw-join a b{display:block;font-size:18px}.rw-join a b.hi{color:var(--rw-brand)}
 .rw-nl .e,.rw-nl .h{font-size:14px}.rw-nl .h{opacity:1;color:#FFE2A6;font-weight:600}
 .rw-hb .e,.rw-hb .h{font-size:14px}
+.rw-copy h1 span,.rw-copy h2 span,.rw-mission h2 span,.rw-work h2 span,.rw-card h3 span,.rw-goal h2 span,.rw-step h3 span{font-size:inherit!important;line-height:inherit}
+.rw-mission h2 .en em,.rw-mission h2 .hi em{font-size:inherit}
+/* live counters: English same size as Hindi */
+#rfCounters .rf-counter span,#rfCounters .rf-counter small{display:block;font-size:17px!important;font-weight:600;line-height:1.35}
+#rfCounters .rf-counter small{color:#3B2A22;text-transform:none;letter-spacing:0;font-family:"Stack Sans Headline",Arial,sans-serif;order:-1}
+#rfCounters .rf-counter span{color:var(--rw-brand)}
+#rfCounters .rf-counters-title .en{display:block}
