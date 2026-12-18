@@ -61,3 +61,5 @@
 .rw-join a small{display:block;font-weight:500;font-size:14px;color:#6A6765}
 .rw-join a:hover{transform:translateY(-3px)}
 .rw-join a span.ar{font-size:26px;color:var(--rw-brand)}
+.rw-slide .rw-copy{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
+.rw-slide.on .rw-copy{opacity:1;transform:none;transition:opacity .7s .6s,transform .7s .6s}
