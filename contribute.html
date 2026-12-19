@@ -34,7 +34,7 @@ input,select{width:100%;padding:12px;border:1.5px solid #CBD8D6;border-radius:12
 .btn:disabled{opacity:.5}
 .btn .hi{color:#FFE9A8}
 .btn .en{font-size:1.08em}.btn .hi{font-size:.9em}
-.btn.upi{font-size:22px;font-weight:800;padding:18px 14px;letter-spacing:.3px}.btn.upi .en{font-weight:800;font-size:1.1em}.btn.upi .hi{font-weight:700;font-size:.78em}.btn.ghost .hi{color:var(--p)}
+.btn.upi{font-size:22px;font-weight:500;padding:18px 14px}.btn.upi .en{font-weight:500;font-size:1.1em}.btn.upi .hi{font-weight:500;font-size:.78em}.btn.ghost .hi{color:var(--p)}
 .err{background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
 .qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0}
 .qr img,.qr canvas{width:220px;height:220px}
@@ -123,7 +123,7 @@ function step2(){
   if(!UPI_ID){h+='<div class="note">'+B('Our donation account is opening soon. Please do not send money to anyone in the name of Rihai Foundation until this page shows our official UPI.','संस्था का दान खाता जल्द खुल रहा है। जब तक इस पेज पर हमारा आधिकारिक UPI न दिखे, रिहाई फाउंडेशन के नाम पर किसी को पैसे न भेजें।')+'</div>'+
     '<button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';app.innerHTML=h;document.getElementById('bk').onclick=step1;return}
   h+='<div class="qr"><div id="qrbox"></div><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b></div></div>'+
-  '<a class="btn g upi" href="'+esc(link)+'">'+B('PAY WITH ANY UPI APP','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
+  '<a class="btn g upi" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
   '<div class="bkd"><b>'+B('Or pay by bank transfer (NEFT / IMPS / RTGS)','या बैंक ट्रांसफ़र से भेजें (NEFT / IMPS / RTGS)')+'</b>'+
   '<table><tr><td>Account name / खाते का नाम</td><td><b>'+BANK.name+'</b></td></tr><tr><td>Account no. / खाता संख्या</td><td><b id="acn">'+BANK.ac+'</b> <button type="button" class="cp" data-c="'+BANK.ac+'">Copy</button></td></tr><tr><td>IFSC</td><td><b>'+BANK.ifsc+'</b> <button type="button" class="cp" data-c="'+BANK.ifsc+'">Copy</button></td></tr><tr><td>Bank / बैंक</td><td>'+BANK.bank+'</td></tr></table></div>'+
   '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद UPI ऐप में दिखा 12 अंकों का UTR नंबर या बैंक ट्रांसफ़र का रेफ़रेंस नंबर नीचे लिखें।')+'</p>'+
