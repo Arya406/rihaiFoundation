@@ -13,7 +13,7 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--d);font-size:16px;line-height:1.45}
 a{color:var(--p)}
 .top{background:#121212;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.top img{width:44px;height:44px;border-radius:50%}
+.top img{width:68px;height:68px;border-radius:50%}
 .top b{display:block;font-size:17px}
 .top span{font-size:13px;opacity:.8}
 main{max-width:520px;margin:0 auto;padding:16px}
@@ -92,7 +92,7 @@ function step1(){
   var h=steps(1)+'<div class="card"><h1>'+B('Support children of prisoners','बंदियों के बच्चों का सहारा बनें')+'</h1>'+
   '<p class="mut">'+B('Your gift helps children whose parent is in jail stay in school — books, uniforms, tuition and health care.','आपका सहयोग उन बच्चों को स्कूल में बनाए रखता है जिनके माता-पिता जेल में हैं — किताबें, ड्रेस, ट्यूशन और इलाज।')+'</p></div>'+
   '<div class="card"><h2>'+B('Choose an amount','राशि चुनें')+'</h2><div class="amts">'+AMOUNTS.map(function(a){return '<button type="button" class="amt'+(!S.cust&&S.amt===a?' on':'')+'" data-a="'+a+'">'+inr(a)+'</button>'}).join('')+'<button type="button" class="amt amtc'+(S.cust?' on':'')+'" data-a="c" style="font-size:18px">'+B('Other amount','अपनी इच्छा से राशि')+'</button></div>'+
-  '<div id="cbox" class="'+(S.cust?'':'hidden')+'"><label>'+BL('Enter amount (₹)','राशि लिखें (₹)',1)+'</label><input id="ca" type="tel" inputmode="numeric" maxlength="7" placeholder="₹" value="'+(S.cust&&S.amt?S.amt:'')+'"></div>'+
+  '<div id="cbox" class="'+(S.cust?'':'hidden')+'"><label>'+BL('Enter amount (min ₹251)','राशि लिखें (कम से कम ₹251)',1)+'</label><input id="ca" type="tel" inputmode="numeric" maxlength="7" placeholder="₹251 +" value="'+(S.cust&&S.amt?S.amt:'')+'"></div>'+
   '<label>'+BL('Full name','पूरा नाम',1)+'</label><input id="nm" maxlength="80" value="'+esc(S.name)+'" autocomplete="name">'+
   '<label>'+BL('Mobile number','मोबाइल नंबर',1)+'</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="'+esc(S.phone)+'" placeholder="98XXXXXXXX" autocomplete="tel">'+
   '<label>'+BL('State','राज्य',1)+'</label><select id="st"><option value="">— Select / चुनें —</option>'+STATES.map(function(s){return '<option'+(S.state===s?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>'+
@@ -104,7 +104,7 @@ function step1(){
   document.getElementById('find').onclick=findForm;
   document.getElementById('go').onclick=function(){
     S.name=document.getElementById('nm').value.trim();S.phone=document.getElementById('ph').value.replace(/\D/g,'').slice(-10);S.state=document.getElementById('st').value;S.email=document.getElementById('em').value.trim();
-    if(S.cust){S.amt=parseInt((document.getElementById('ca').value||'').replace(/\D/g,''),10)||0;if(S.amt<1)return err(B('Please enter the amount','कृपया राशि लिखें'))}
+    if(S.cust){S.amt=parseInt((document.getElementById('ca').value||'').replace(/\D/g,''),10)||0;if(S.amt<251)return err(B('Minimum amount is ₹251','कम से कम ₹251 की राशि लिखें'))}
     if(!S.amt)return err(B('Please choose an amount','कृपया राशि चुनें'));
     if(S.name.length<2)return err(B('Please enter your name','कृपया अपना नाम लिखें'));
     if(!/^[6-9]\d{9}$/.test(S.phone))return err(B('Please enter a valid 10-digit mobile number','कृपया सही 10 अंकों का मोबाइल नंबर लिखें'));
