@@ -53,11 +53,13 @@ input,select{width:100%;padding:12px;border:1.5px solid #CBD8D6;border-radius:12
 #rc .st.p{background:#FFF4D6;color:#8A5A00}#rc .st.v{background:#E3F6EA;color:#14803F}
 #rc .ft{margin-top:10px;font-size:11px;color:#5b6b69;text-align:center}
 .hidden{display:none}
+.rq{color:#C8102E;font-weight:700;margin-left:2px}
+.top a.bk{margin-left:auto;color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 12px;white-space:nowrap}
 footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
 </style>
 </head>
 <body>
-<div class="top"><img src="/images/logo/logo-round.png" alt="Rihai Foundation"><div><b>RIHAI FOUNDATION</b><b style="font-size:15px;color:#FFD54F">रिहाई फाउंडेशन</b><span>Registered Trust · पंजीकृत न्यास</span></div></div>
+<div class="top"><img src="/images/logo/logo-round.png" alt="Rihai Foundation"><div><b>RIHAI FOUNDATION</b><b style="font-size:15px;color:#FFD54F">रिहाई फाउंडेशन</b><span>Registered Trust · पंजीकृत न्यास</span></div><a class="bk" href="/">← Website</a></div>
 <main id="app"></main>
 <footer>Rihai Foundation · Reg. No. 196/2026 · NGO Darpan ID UP/2026/1180037<br>📞 7906996070 · ✉️ foundationrihai@gmail.com · <a href="/">rihaifoundation.com</a></footer>
 
@@ -65,8 +67,8 @@ footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 /* ---------- Settings: put the trust's UPI ID here once the bank account is open ---------- */
-var UPI_ID='';            // e.g. 'rihaifoundation@aubank'
-var UPI_NAME='Rihai Foundation';
+var UPI_ID='rihaifoundation6070@aubiz';   // AU Small Finance Bank — trust account
+var UPI_NAME='RIHAI FOUNDATION';
 var AMOUNTS=[111,251,551,1100,1111];   // fixed amounts only
 var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
 var ORG={name:'RIHAI FOUNDATION',hi:'रिहाई फाउंडेशन',reg:'196/2026',darpan:'UP/2026/1180037',addr:'Ganesh Kunj, Panchsheel Vatika, Near ARTO, Mathura – 281001 (U.P.)',addrHi:'गणेश कुंज, पंचशील वाटिका, निकट ARTO, मथुरा – 281001 (उ.प्र.)',phone:'7906996070',email:'foundationrihai@gmail.com'};
@@ -74,6 +76,7 @@ var STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","
 
 var S={amt:0,name:'',phone:'',state:'',email:''},app=document.getElementById('app');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function BL(en,hi,req){return '<span class="en">'+esc(en)+(req?'<span class="rq">*</span>':'')+'</span><span class="hi">'+esc(hi)+'</span>'}
 function B(en,hi){return '<span class="en">'+esc(en)+'</span><span class="hi">'+esc(hi)+'</span>'}
 function steps(n){var h='<div class="steps">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>'}
 function call(b){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
@@ -89,9 +92,9 @@ function step1(){
   var h=steps(1)+'<div class="card"><h1>'+B('Support children of prisoners','बंदियों के बच्चों का सहारा बनें')+'</h1>'+
   '<p class="mut">'+B('Your gift helps children whose parent is in jail stay in school — books, uniforms, tuition and health care.','आपका सहयोग उन बच्चों को स्कूल में बनाए रखता है जिनके माता-पिता जेल में हैं — किताबें, ड्रेस, ट्यूशन और इलाज।')+'</p></div>'+
   '<div class="card"><h2>'+B('Choose an amount','राशि चुनें')+'</h2><div class="amts">'+AMOUNTS.map(function(a){return '<button type="button" class="amt'+(S.amt===a?' on':'')+'" data-a="'+a+'">'+inr(a)+'</button>'}).join('')+'</div>'+
-  '<label>'+B('Full name','पूरा नाम')+' *</label><input id="nm" maxlength="80" value="'+esc(S.name)+'" autocomplete="name">'+
-  '<label>'+B('Mobile number','मोबाइल नंबर')+' *</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="'+esc(S.phone)+'" placeholder="98XXXXXXXX" autocomplete="tel">'+
-  '<label>'+B('State','राज्य')+' *</label><select id="st"><option value="">— Select / चुनें —</option>'+STATES.map(function(s){return '<option'+(S.state===s?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>'+
+  '<label>'+BL('Full name','पूरा नाम',1)+'</label><input id="nm" maxlength="80" value="'+esc(S.name)+'" autocomplete="name">'+
+  '<label>'+BL('Mobile number','मोबाइल नंबर',1)+'</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="'+esc(S.phone)+'" placeholder="98XXXXXXXX" autocomplete="tel">'+
+  '<label>'+BL('State','राज्य',1)+'</label><select id="st"><option value="">— Select / चुनें —</option>'+STATES.map(function(s){return '<option'+(S.state===s?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>'+
   '<label>'+B('Email (optional)','ईमेल (वैकल्पिक)')+'</label><input id="em" type="email" maxlength="100" value="'+esc(S.email)+'">'+
   '<div id="err" class="err hidden"></div><button class="btn" id="go">'+B('Continue to pay','भुगतान के लिए आगे बढ़ें')+'</button>'+
   '<button class="btn ghost" id="find" type="button">'+B('Already donated? Get your receipt','पहले दान कर चुके हैं? अपनी रसीद देखें')+'</button></div>';
