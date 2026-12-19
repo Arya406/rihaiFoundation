@@ -170,6 +170,22 @@ function words(n){var a=['','One','Two','Three','Four','Five','Six','Seven','Eig
   var s='';if(n>=100000){s+=two(Math.floor(n/100000))+' Lakh ';n%=100000}if(n>=1000){s+=two(Math.floor(n/1000))+' Thousand ';n%=1000}if(n)s+=three(n);return 'Rupees '+s.trim()+' Only'}
 function err(m){var e=document.getElementById('err');if(e){e.innerHTML=m;e.classList.remove('hidden')}}
 
+
+/* Screenshot check: payment must show success, same UTR and same amount */
+var _tess=null;function loadTess(){if(window.Tesseract)return Promise.resolve();if(_tess)return _tess;_tess=new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return _tess}
+function checkShot(file,utr,amt){
+  return loadTess().then(function(){return Tesseract.recognize(file,'eng')}).then(function(r){
+    var t=(r&&r.data&&r.data.text||'');var flat=t.replace(/\s+/g,'').toUpperCase();var low=t.toLowerCase();
+    var okUtr=flat.indexOf(utr)>=0;
+    var nums=(t.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/g)||[]).map(Number);
+    var okAmt=nums.some(function(n){return Math.abs(n-amt)<0.001});
+    var okSucc=/success|successful|completed|paid|received|sent|transferred|debited/.test(low);
+    if(!okSucc)return {ok:false,msg:B('The screenshot does not show a successful payment.','स्क्रीनशॉट में सफल भुगतान नहीं दिख रहा।')};
+    if(!okUtr)return {ok:false,msg:B('The UTR you entered is not in the screenshot. Please check the number.','आपका लिखा UTR नंबर स्क्रीनशॉट में नहीं मिला। कृपया नंबर जाँचें।')};
+    if(!okAmt)return {ok:false,msg:B('The amount in the screenshot does not match ₹'+amt+'. Please go back and choose the amount you actually paid.','स्क्रीनशॉट की राशि ₹'+amt+' से मेल नहीं खाती। वापस जाकर वही राशि चुनें जो आपने भेजी है।')};
+    return {ok:true};
+  }).catch(function(){return {ok:false,msg:B('Could not read the screenshot. Please upload a clear screenshot.','स्क्रीनशॉट पढ़ा नहीं जा सका। कृपया साफ़ स्क्रीनशॉट डालें।')}});
+}
 /* Step 1: amount + donor details */
 function step1(){
   var h=steps(1)+'<div class="card"><h1>'+B('Support children of prisoners','बंदियों के बच्चों का सहारा बनें')+'</h1>'+
@@ -207,6 +223,7 @@ function step2(){
   '<table><tr><td>Account name / खाते का नाम</td><td><b>'+BANK.name+'</b></td></tr><tr><td>Account no. / खाता संख्या</td><td><b id="acn">'+BANK.ac+'</b> <button type="button" class="cp" data-c="'+BANK.ac+'">Copy</button></td></tr><tr><td>IFSC</td><td><b>'+BANK.ifsc+'</b> <button type="button" class="cp" data-c="'+BANK.ifsc+'">Copy</button></td></tr><tr><td>Bank / बैंक</td><td>'+BANK.bank+'</td></tr></table></div>'+
   '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद UPI ऐप में दिखा 12 अंकों का UTR नंबर या बैंक ट्रांसफ़र का रेफ़रेंस नंबर नीचे लिखें।')+'</p>'+
   '<label>'+BL('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर',1)+'</label><input id="utr" maxlength="22" placeholder="UTR / Ref. No.">'+
+  '<label>'+BL('Payment success screenshot','सफल भुगतान का स्क्रीनशॉट',1)+'</label><input id="shot" type="file" accept="image/*"><p class="mut" style="margin:6px 0 0;font-size:13px">'+B('Upload the screenshot from your UPI / bank app showing the payment as successful, with the amount and UTR.','अपने UPI / बैंक ऐप का वह स्क्रीनशॉट डालें जिसमें भुगतान सफल, राशि और UTR नंबर दिख रहे हों।')+'</p><div id="ocrst" class="mut" style="margin-top:6px;font-size:13px"></div>'+
   '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Download Receipt','रसीद डाउनलोड करें')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
   app.innerHTML=h;
   try{new QRCode(document.getElementById('qrbox'),{text:link,width:220,height:220})}catch(e){}
@@ -214,10 +231,16 @@ function step2(){
   document.getElementById('bk').onclick=step1;
   document.getElementById('sb').onclick=function(){var u=document.getElementById('utr').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
     if(!/^[A-Z0-9]{12,22}$/.test(u))return err(B('Please enter the 12-digit UTR number','कृपया 12 अंकों का UTR नंबर लिखें'));
-    var btn=this;btn.disabled=true;
+    var f=(document.getElementById('shot').files||[])[0];
+    if(!f)return err(B('Please upload the payment success screenshot','कृपया सफल भुगतान का स्क्रीनशॉट डालें'));
+    var btn=this;btn.disabled=true;var st=document.getElementById('ocrst');st.textContent='Checking screenshot… · स्क्रीनशॉट की जाँच हो रही है…';
+    checkShot(f,u,S.amt).then(function(res){
+      if(!res.ok){btn.disabled=false;st.textContent='';return err(res.msg)}
+      st.textContent='✓ Screenshot matched · स्क्रीनशॉट मिल गया';
     call({action:'donate',name:S.name,phone:S.phone,state:S.state,email:S.email,amount:S.amt,utr:u}).then(function(r){btn.disabled=false;
       if(!r.ok)return err(r.error==='dup_utr'?B('A receipt already exists for this UTR. Use "Get your receipt".','इस UTR की रसीद पहले बन चुकी है। "अपनी रसीद देखें" से निकालें।'):B('Could not save. Please try again.','सेव नहीं हो पाया, दोबारा कोशिश करें।'));
-      showReceipt(r.receipt)}).catch(function(){btn.disabled=false;err(B('Network problem — please try again','नेटवर्क दिक्कत — दोबारा कोशिश करें'))})};
+      showReceipt(r.receipt)}).catch(function(){btn.disabled=false;err(B('Network problem — please try again','नेटवर्क दिक्कत — दोबारा कोशिश करें'))})
+    })};
 }
 
 /* Find an earlier receipt */
