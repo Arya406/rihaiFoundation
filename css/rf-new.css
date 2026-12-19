@@ -28,7 +28,7 @@
 /* inner pages: old theme expected an overlay header */
 .page-header{padding-top:90px!important}
 
-.rfn-soc{gap:10px}.rfn-soc a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff!important;font-size:18px;text-decoration:none}
+.rfn-soc{gap:10px}.rfn-soc a{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff!important;font-size:13px;text-decoration:none}
 /* Support Us cards with photo background */
 .rf-support-card.rfn-bgc{position:relative;color:#fff;background-size:cover;background-position:center;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:0}
 .rf-support-card.rfn-bgc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,12,.15) 0%,rgba(10,12,12,.88) 62%)}
