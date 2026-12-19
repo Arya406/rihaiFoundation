@@ -119,7 +119,7 @@ function step2(){
   h+='<div class="qr"><div id="qrbox"></div><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b></div></div>'+
   '<a class="btn g" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
   '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID shown in your UPI app.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद अपने UPI ऐप में दिखा 12 अंकों का UTR / ट्रांज़ैक्शन नंबर नीचे लिखें।')+'</p>'+
-  '<label>'+B('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर')+' *</label><input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits / 12 अंक">'+
+  '<label>'+BL('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर',1)+'</label><input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits / 12 अंक">'+
   '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Get my receipt','मेरी रसीद बनाएँ')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
   app.innerHTML=h;
   try{new QRCode(document.getElementById('qrbox'),{text:link,width:220,height:220})}catch(e){}
