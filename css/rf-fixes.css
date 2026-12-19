@@ -117,3 +117,10 @@
   .nav-menu-wrapper{margin:0 6px!important}
   .main-header .container{max-width:100%}
 }
+@media(min-width:992px) and (max-width:1300px){
+  .main-menu ul li a.rw-nl{padding:10px 3px!important}
+  .rw-nl .e{font-size:13.5px!important}.rw-nl .h{font-size:12px!important}
+  .header-btn .btn-default.rw-hb{padding:9px 24px 9px 10px!important}
+  .rw-hb .e{font-size:13.5px!important}.rw-hb .h{font-size:12px!important}
+  .navbar-brand img.logo{width:64px!important;height:64px!important}
+}
