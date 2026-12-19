@@ -156,7 +156,7 @@ function showReceipt(x){
   '<tr><td>UTR</td><td>'+esc(x.utr)+'</td></tr>'+
   '<tr><td>Amount / राशि</td><td><span class="big">'+inr(x.amount)+'</span><br><small>'+esc(words(x.amount))+'</small></td></tr></table>'+
   (x.verified?'<div class="st v">✓ Payment verified · भुगतान की पुष्टि हो गई</div>':'<div class="st p">⏳ Payment verification pending · भुगतान की जाँच बाकी है<br><small style="font-weight:400">Valid after our team confirms the payment · टीम की पुष्टि के बाद मान्य</small></div>')+
-  '<div class="ft">Thank you for supporting children of undertrial prisoners. · बंदियों के बच्चों के सहयोग के लिए धन्यवाद।<br>Tax exemption under 80G is not available at present. · अभी 80G के तहत आयकर छूट उपलब्ध नहीं है।<br>This is a computer-generated receipt. · यह कंप्यूटर से बनी रसीद है।</div></div>'+
+  '<div class="ft">Thank you for supporting children of undertrial prisoners. · बंदियों के बच्चों के सहयोग के लिए धन्यवाद।<br>This is a computer-generated receipt. · यह कंप्यूटर से बनी रसीद है।</div></div>'+
   '<button class="btn g" id="dl">'+B('Download receipt','रसीद डाउनलोड करें')+'</button>'+
   '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('मैंने रिहाई फाउंडेशन को बंदियों के बच्चों की मदद के लिए सहयोग दिया। आप भी जुड़ें: https://rihaifoundation.com/contribute')+'">'+B('Share on WhatsApp','WhatsApp पर शेयर करें')+'</a>'+
   '<p class="mut" style="text-align:center">'+B('Save your receipt number to view this receipt again.','रसीद दोबारा देखने के लिए रसीद नंबर संभाल कर रखें।')+'</p>';
