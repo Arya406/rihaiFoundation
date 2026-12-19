@@ -1,0 +1,29 @@
+/* Shared new header/footer (19 Dec 2026) */
+.rfn-top,.rfn-foot{font-family:Inter,Mukta,system-ui,sans-serif}
+.rfn-top{background:#141414;color:#fff;position:sticky;top:0;z-index:999}
+.rfn-w{max-width:1240px;margin:0 auto;padding:0 24px}
+.rfn-top .rfn-w{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.rfn-brand{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#fff!important}
+.rfn-brand img{width:72px;height:72px;border-radius:50%}
+.rfn-brand b{display:block;font-size:19px;letter-spacing:.4px;color:#fff;line-height:1.2}
+.rfn-brand .rfn-hi{display:block;font-size:17px;font-weight:700;color:#F2C14E;line-height:1.2}
+.rfn-hi{font-family:Mukta,sans-serif}
+.rfn-nav{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.rfn-nav a{color:#fff!important;text-decoration:none!important;display:flex;flex-direction:column;line-height:1.2;text-align:center}
+.rfn-nav a .rfn-en{font-size:16.5px;font-weight:600}.rfn-nav a .rfn-hi{font-size:14px;color:#F2C14E;font-weight:500}
+.rfn-nav a.rfn-nb{background:#F2C14E;color:#141414!important;border-radius:12px;padding:9px 16px}
+.rfn-nav a.rfn-nb .rfn-hi{color:#141414}
+.rfn-menu{display:none;margin-left:auto;background:none;border:1px solid #555;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px}
+.rfn-tick{background:#0E6B63;overflow:hidden;white-space:nowrap;font-size:15px;padding:9px 0;color:#fff}
+.rfn-tick div{display:inline-flex;gap:48px;padding-left:24px;animation:rfntk 45s linear infinite}
+.rfn-tick i{color:#F2C14E;font-style:normal}
+@keyframes rfntk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rfn-tick div{animation:none}}
+.rfn-foot{background:#141414;color:#E8E4DC;padding:48px 0 28px}
+.rfn-foot .rfn-w{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.rfn-foot a{color:#E8E4DC!important}
+.rfn-soc{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:15px}
+.rfn-copy{max-width:1240px;margin:28px auto 0;padding:16px 24px 0;border-top:1px solid #333;font-size:13px;color:#9A948A;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:900px){.rfn-menu{display:block}.rfn-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:12px;margin:0}.rfn-nav.open{display:flex}.rfn-nav a{text-align:left}.rfn-brand img{width:56px;height:56px}}
+/* inner pages: old theme expected an overlay header */
+.page-header{padding-top:90px!important}
