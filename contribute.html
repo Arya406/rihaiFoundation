@@ -62,6 +62,37 @@ input,select{width:100%;padding:12px;border:1.5px solid #CBD8D6;border-radius:12
 .rq{color:#C8102E;font-weight:700;margin-left:2px}
 .top a.bk{margin-left:auto;color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 12px;white-space:nowrap}
 footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
+
+/* website theme (19 Dec) */
+body{background:#F6F3EE;color:#141414}
+.dhero{color:#fff;background-image:linear-gradient(90deg,rgba(14,16,16,.92) 0%,rgba(14,16,16,.72) 50%,rgba(14,16,16,.2) 100%),url(/images/parivar/school.jpg);background-size:cover;background-position:center}
+.dhero .in{max-width:1180px;margin:0 auto;padding:56px 24px}
+.dhero .k{font-size:14px;font-weight:700;letter-spacing:2px;color:#F2C14E}
+.dhero h1{margin:10px 0 0;font-size:42px;line-height:1.15;font-weight:800;color:#fff}
+.dhero .h1h{font-family:Mukta,sans-serif;margin:6px 0 0;font-size:34px;font-weight:700;color:#F2C14E;line-height:1.2}
+.dhero p{margin:14px 0 0;font-size:18px;color:#E8E4DC;max-width:640px;line-height:1.55}
+.dwrap{max-width:1180px;margin:0 auto;padding:36px 24px 60px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+main{flex:999 1 520px;min-width:0;max-width:none!important;margin:0!important;padding:0!important}
+.dside{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.card{border-radius:18px;padding:26px;box-shadow:none;border:1px solid #E7E1D6}
+h1{font-size:28px;font-weight:800;line-height:1.2}
+h2{font-size:22px;font-weight:800}
+.hi{font-family:Mukta,sans-serif;color:#0E6B63}
+h1 .hi,h2 .hi{font-weight:700}
+.mut{color:#4A4A4A;font-size:15px;line-height:1.55}
+.amt{background:#fff;border:2px solid #CFE3E0;color:#0E6B63;font-weight:800}
+.amt.on{background:#0E6B63;border-color:#0E6B63;color:#fff}
+input,select{border:1.5px solid #D9D2C5;border-radius:12px}
+input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
+.btn{background:#F2C14E;color:#141414;border-radius:12px;font-weight:700}
+.btn .hi{color:#141414!important;font-weight:500}
+.btn.g{background:#0E6B63;color:#fff}.btn.g .hi{color:#F2C14E!important}
+.btn.ghost{background:#fff;color:#0E6B63;border:2px solid #0E6B63}.btn.ghost .hi{color:#0E6B63!important}
+.steps i{background:#E2DCD0}.steps i.on{background:#0E6B63}
+.bkd{background:#fff;border:1.5px dashed #D9D2C5}
+.dside .card h3{margin:0 0 4px;font-size:19px;font-weight:800}.dside .card h3 .hi{display:block;font-size:17px;font-weight:600}
+.dside ul{margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px}
+.dside .qrimg{width:100%;max-width:300px;display:block;margin:10px auto 0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -90,7 +121,15 @@ footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
   <span>Support prisoners' children's education · बंदियों के बच्चों की पढ़ाई में साथ दें</span><i>●</i>
  </div></div>
 </header>
+<section class="dhero"><div class="in"><span class="k">DONATE · <span style="font-family:Mukta,sans-serif">दान करें</span></span><h1>Keep prisoners' children in school</h1><p class="h1h">बंदियों के बच्चों की पढ़ाई न रुके</p><p>Books, uniforms, tuition and health care for children whose parent is in jail. Instant receipt in the trust's name.<br><span style="font-family:Mukta,sans-serif">किताबें, ड्रेस, ट्यूशन और इलाज — संस्था के नाम की रसीद तुरंत।</span></p></div></section>
+<div class="dwrap">
 <main id="app"></main>
+<aside class="dside">
+ <div class="card"><h3>Scan &amp; donate<span class="hi">स्कैन करके दान करें</span></h3><img class="qrimg" src="/images/donate-qr.png" alt="Rihai Foundation UPI QR code — rihaifoundation6070@aubiz"><p class="mut" style="margin:10px 0 0;text-align:center">UPI ID: <b>rihaifoundation6070@aubiz</b></p><p class="mut" style="margin:6px 0 0;text-align:center;font-size:13px">After paying, enter your UTR here to get the receipt.<br><span style="font-family:Mukta,sans-serif">भुगतान के बाद रसीद के लिए UTR यहाँ भरें।</span></p></div>
+ <div class="card"><h3>Bank transfer<span class="hi">बैंक ट्रांसफ़र</span></h3><table style="width:100%;font-size:14px;border-collapse:collapse;margin-top:6px"><tr><td style="padding:6px 0;color:#5B5B5B">Account name</td><td><b>RIHAI FOUNDATION</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Account no.</td><td><b>2602421330216894</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">IFSC</td><td><b>AUBL0004213</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Bank</td><td>AU Small Finance Bank</td></tr></table></div>
+ <div class="card"><h3>Where your support goes<span class="hi">आपका सहयोग कहाँ लगेगा</span></h3><ul><li>Online tuition · <span style="font-family:Mukta,sans-serif">ऑनलाइन ट्यूशन</span></li><li>Books, notebooks, uniforms · <span style="font-family:Mukta,sans-serif">किताबें, कॉपियाँ, ड्रेस</span></li><li>Health camps &amp; treatment · <span style="font-family:Mukta,sans-serif">हेल्थ कैंप और इलाज</span></li></ul></div>
+</aside>
+</div>
 <footer class="rfn-foot">
  <div class="rfn-w">
   <div style="max-width:440px;display:flex;flex-direction:column;gap:8px">
