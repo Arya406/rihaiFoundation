@@ -128,3 +128,10 @@
 .dark-section .section-title h2{color:#F4C76A}
 .rf-en-sub.rf-en-sm{font-size:20px!important;color:#2A211D;order:-1}
 .dark-section .rf-en-sub.rf-en-sm{color:#fff}
+
+/* 19 Dec: English a little bigger than Hindi */
+.rw-nl .e{font-size:16.5px!important}.rw-nl .h{font-size:14px!important}
+.rw-hb .e{font-size:16.5px!important}.rw-hb .h{font-size:14px!important}
+.rw-btn .e2{font-size:1.15em;font-weight:800}
+.floating-join-us-btn{font-size:17px!important}
+.floating-join-us-btn .e2{font-size:1.12em;font-weight:800}
