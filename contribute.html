@@ -177,8 +177,9 @@ function checkShot(file,utr,amt){
   return loadTess().then(function(){return Tesseract.recognize(file,'eng')}).then(function(r){
     var t=(r&&r.data&&r.data.text||'');var flat=t.replace(/\s+/g,'').toUpperCase();var low=t.toLowerCase();
     var okUtr=flat.indexOf(utr)>=0;
-    var nums=(t.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/g)||[]).map(Number);
-    var okAmt=nums.some(function(n){return Math.abs(n-amt)<0.001});
+    var toks=(t.replace(/,/g,'').replace(/[₹%]/g,' ').match(/\d+(?:\.\d{1,2})?/g)||[]);var A=String(amt);
+    /* OCR often reads the ₹ sign as 2, 3, 7 or Z — accept that one extra leading character */
+    var okAmt=toks.some(function(k){var n=Number(k);if(Math.abs(n-amt)<0.001)return true;var ip=k.split('.')[0];return ip.length===A.length+1&&/^[237]/.test(ip)&&ip.slice(1)===A})||new RegExp('[Z₹%]\\s?'+A+'(?:\\.00)?(?!\\d)').test(t);
     var okSucc=/success|successful|completed|paid|received|sent|transferred|debited/.test(low);
     if(!okSucc)return {ok:false,msg:B('The screenshot does not show a successful payment.','स्क्रीनशॉट में सफल भुगतान नहीं दिख रहा।')};
     if(!okUtr)return {ok:false,msg:B('The UTR you entered is not in the screenshot. Please check the number.','आपका लिखा UTR नंबर स्क्रीनशॉट में नहीं मिला। कृपया नंबर जाँचें।')};
