@@ -53,6 +53,7 @@ input,select{width:100%;padding:12px;border:1.5px solid #CBD8D6;border-radius:12
 #rc .st.p{background:#FFF4D6;color:#8A5A00}#rc .st.v{background:#E3F6EA;color:#14803F}
 #rc .ft{margin-top:10px;font-size:11px;color:#5b6b69;text-align:center}
 .hidden{display:none}
+.bkd{margin-top:16px;border:1.5px dashed #CFE3E0;border-radius:14px;padding:14px;background:#F7FBFA}.bkd table{width:100%;margin-top:8px;font-size:14px;border-collapse:collapse}.bkd td{padding:6px 4px;border-top:1px solid #E3EEEC;vertical-align:top}.bkd .cp{margin-left:6px;font-size:12px;padding:3px 8px;border:1px solid #0E6B63;border-radius:8px;background:#fff;color:#0E6B63;cursor:pointer}
 .rq{color:#C8102E;font-weight:700;margin-left:2px}
 .top a.bk{margin-left:auto;color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 12px;white-space:nowrap}
 footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
@@ -69,6 +70,7 @@ footer{text-align:center;font-size:13px;color:#5b6b69;padding:10px 16px 30px}
 /* ---------- Settings: put the trust's UPI ID here once the bank account is open ---------- */
 var UPI_ID='rihaifoundation6070@aubiz';   // AU Small Finance Bank — trust account
 var UPI_NAME='RIHAI FOUNDATION';
+var BANK={name:'RIHAI FOUNDATION',ac:'2602421330216894',ifsc:'AUBL0004213',bank:'AU Small Finance Bank'};
 var AMOUNTS=[251,551,1111,2111];   // plus a custom amount
 var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
 var ORG={name:'RIHAI FOUNDATION',hi:'रिहाई फाउंडेशन',reg:'196/2026',darpan:'UP/2026/1180037',addr:'Ganesh Kunj, Panchsheel Vatika, Near ARTO, Mathura – 281001 (U.P.)',addrHi:'गणेश कुंज, पंचशील वाटिका, निकट ARTO, मथुरा – 281001 (उ.प्र.)',phone:'7906996070',email:'foundationrihai@gmail.com'};
@@ -120,14 +122,17 @@ function step2(){
     '<button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';app.innerHTML=h;document.getElementById('bk').onclick=step1;return}
   h+='<div class="qr"><div id="qrbox"></div><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b></div></div>'+
   '<a class="btn g" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
-  '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID shown in your UPI app.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद अपने UPI ऐप में दिखा 12 अंकों का UTR / ट्रांज़ैक्शन नंबर नीचे लिखें।')+'</p>'+
-  '<label>'+BL('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर',1)+'</label><input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits / 12 अंक">'+
+  '<div class="bkd"><b>'+B('Or pay by bank transfer (NEFT / IMPS / RTGS)','या बैंक ट्रांसफ़र से भेजें (NEFT / IMPS / RTGS)')+'</b>'+
+  '<table><tr><td>Account name / खाते का नाम</td><td><b>'+BANK.name+'</b></td></tr><tr><td>Account no. / खाता संख्या</td><td><b id="acn">'+BANK.ac+'</b> <button type="button" class="cp" data-c="'+BANK.ac+'">Copy</button></td></tr><tr><td>IFSC</td><td><b>'+BANK.ifsc+'</b> <button type="button" class="cp" data-c="'+BANK.ifsc+'">Copy</button></td></tr><tr><td>Bank / बैंक</td><td>'+BANK.bank+'</td></tr></table></div>'+
+  '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद अपने UPI ऐप में दिखा 12 अंकों का UTR / ट्रांज़ैक्शन नंबर नीचे लिखें।')+'</p>'+
+  '<label>'+BL('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर',1)+'</label><input id="utr" maxlength="22" placeholder="UTR / Ref. No.">'+
   '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Get my receipt','मेरी रसीद बनाएँ')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
   app.innerHTML=h;
   try{new QRCode(document.getElementById('qrbox'),{text:link,width:220,height:220})}catch(e){}
+  [].forEach.call(app.querySelectorAll('.cp'),function(b){b.onclick=function(){var v=b.getAttribute('data-c');try{navigator.clipboard.writeText(v);b.textContent='Copied ✓'}catch(e){}}});
   document.getElementById('bk').onclick=step1;
-  document.getElementById('sb').onclick=function(){var u=document.getElementById('utr').value.replace(/\D/g,'');
-    if(!/^\d{12}$/.test(u))return err(B('Please enter the 12-digit UTR number','कृपया 12 अंकों का UTR नंबर लिखें'));
+  document.getElementById('sb').onclick=function(){var u=document.getElementById('utr').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+    if(!/^[A-Z0-9]{12,22}$/.test(u))return err(B('Please enter the 12-digit UTR number','कृपया 12 अंकों का UTR नंबर लिखें'));
     var btn=this;btn.disabled=true;
     call({action:'donate',name:S.name,phone:S.phone,state:S.state,email:S.email,amount:S.amt,utr:u}).then(function(r){btn.disabled=false;
       if(!r.ok)return err(r.error==='dup_utr'?B('A receipt already exists for this UTR. Use "Get your receipt".','इस UTR की रसीद पहले बन चुकी है। "अपनी रसीद देखें" से निकालें।'):B('Could not save. Please try again.','सेव नहीं हो पाया, दोबारा कोशिश करें।'));
