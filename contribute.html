@@ -125,7 +125,6 @@ input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
 <div class="dwrap">
 <main id="app"></main>
 <aside class="dside">
- <div class="card"><h3>Scan &amp; donate<span class="hi">स्कैन करके दान करें</span></h3><img class="qrimg" src="/images/donate-qr.png" alt="Rihai Foundation UPI QR code — rihaifoundation6070@aubiz"><p class="mut" style="margin:10px 0 0;text-align:center">UPI ID: <b>rihaifoundation6070@aubiz</b></p><p class="mut" style="margin:6px 0 0;text-align:center;font-size:13px">After paying, enter your UTR here to get the receipt.<br><span style="font-family:Mukta,sans-serif">भुगतान के बाद रसीद के लिए UTR यहाँ भरें।</span></p></div>
  <div class="card"><h3>Bank transfer<span class="hi">बैंक ट्रांसफ़र</span></h3><table style="width:100%;font-size:14px;border-collapse:collapse;margin-top:6px"><tr><td style="padding:6px 0;color:#5B5B5B">Account name</td><td><b>RIHAI FOUNDATION</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Account no.</td><td><b>2602421330216894</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">IFSC</td><td><b>AUBL0004213</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Bank</td><td>AU Small Finance Bank</td></tr></table></div>
  <div class="card"><h3>Where your support goes<span class="hi">आपका सहयोग कहाँ लगेगा</span></h3><ul><li>Online tuition · <span style="font-family:Mukta,sans-serif">ऑनलाइन ट्यूशन</span></li><li>Books, notebooks, uniforms · <span style="font-family:Mukta,sans-serif">किताबें, कॉपियाँ, ड्रेस</span></li><li>Health camps &amp; treatment · <span style="font-family:Mukta,sans-serif">हेल्थ कैंप और इलाज</span></li></ul></div>
 </aside>
@@ -147,6 +146,7 @@ input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- Settings: put the trust's UPI ID here once the bank account is open ---------- */
 var UPI_ID='rihaifoundation6070@aubiz';   // AU Small Finance Bank — trust account
@@ -250,7 +250,7 @@ function showReceipt(x){
   '<p class="mut" style="text-align:center">'+B('Save your receipt number to view this receipt again.','रसीद दोबारा देखने के लिए रसीद नंबर संभाल कर रखें।')+'</p>';
   app.innerHTML=h;window.scrollTo(0,0);
   document.getElementById('dl').onclick=function(){if(!window.html2canvas)return window.print();
-    html2canvas(document.getElementById('rc'),{scale:2,backgroundColor:'#ffffff',useCORS:true}).then(function(c){var a=document.createElement('a');a.download='Rihai-Receipt-'+String(x.receiptNo).replace(/\//g,'-')+'.png';a.href=c.toDataURL('image/png');a.click()}).catch(function(){window.print()})};
+    html2canvas(document.getElementById('rc'),{scale:2,backgroundColor:'#ffffff',useCORS:true}).then(function(c){var fn='Rihai-Receipt-'+String(x.receiptNo).replace(/\//g,'-');if(window.jspdf&&window.jspdf.jsPDF){var pdf=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4'});var pw=190,ph=c.height*pw/c.width;if(ph>277){ph=277;pw=c.width*ph/c.height}pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',(210-pw)/2,10,pw,ph);pdf.save(fn+'.pdf')}else{var a=document.createElement('a');a.download=fn+'.png';a.href=c.toDataURL('image/png');a.click()}}).catch(function(){window.print()})};
 }
 step1();
 </script>
