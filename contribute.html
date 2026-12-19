@@ -124,7 +124,7 @@ function step2(){
   '<a class="btn g" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
   '<div class="bkd"><b>'+B('Or pay by bank transfer (NEFT / IMPS / RTGS)','या बैंक ट्रांसफ़र से भेजें (NEFT / IMPS / RTGS)')+'</b>'+
   '<table><tr><td>Account name / खाते का नाम</td><td><b>'+BANK.name+'</b></td></tr><tr><td>Account no. / खाता संख्या</td><td><b id="acn">'+BANK.ac+'</b> <button type="button" class="cp" data-c="'+BANK.ac+'">Copy</button></td></tr><tr><td>IFSC</td><td><b>'+BANK.ifsc+'</b> <button type="button" class="cp" data-c="'+BANK.ifsc+'">Copy</button></td></tr><tr><td>Bank / बैंक</td><td>'+BANK.bank+'</td></tr></table></div>'+
-  '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद अपने UPI ऐप में दिखा 12 अंकों का UTR / ट्रांज़ैक्शन नंबर नीचे लिखें।')+'</p>'+
+  '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद UPI ऐप में दिखा 12 अंकों का UTR नंबर या बैंक ट्रांसफ़र का रेफ़रेंस नंबर नीचे लिखें।')+'</p>'+
   '<label>'+BL('UTR / Transaction ID','UTR / ट्रांज़ैक्शन नंबर',1)+'</label><input id="utr" maxlength="22" placeholder="UTR / Ref. No.">'+
   '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Get my receipt','मेरी रसीद बनाएँ')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
   app.innerHTML=h;
