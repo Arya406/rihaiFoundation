@@ -105,3 +105,15 @@
 .dark-section .section-title h2.bl{color:#fff!important}
 .dark-section .section-title h2.bl .hi{color:#FFD54F}
 .page-header-box h1.bl .hi{color:#FFD54F}
+
+/* header fits on laptop screens with the new "Join Us" item */
+@media(min-width:992px) and (max-width:1300px){
+  .main-menu ul li{margin:0 1px!important}
+  .main-menu ul li a.rw-nl{padding:10px 4px!important}
+  .rw-nl .e{font-size:14.5px!important}.rw-nl .h{font-size:12.5px!important}
+  .header-btn .btn-default.rw-hb{padding:10px 26px 10px 12px!important}
+  .rw-hb .e{font-size:14.5px!important}.rw-hb .h{font-size:12.5px!important}
+  .header-btn{gap:6px}
+  .nav-menu-wrapper{margin:0 6px!important}
+  .main-header .container{max-width:100%}
+}
