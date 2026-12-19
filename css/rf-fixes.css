@@ -1,0 +1,107 @@
+/* Rihai Foundation – site-wide fixes (19 Dec 2026) */
+
+/* 7. No faded / hidden text: show every block at once, no scroll-in fades */
+.wow{visibility:visible!important;animation:none!important;opacity:1!important}
+.text-effect,.text-effect *,.text-anime-style-1 *,.text-anime-style-2 *,.text-anime-style-3 *{opacity:1!important;transform:none!important;filter:none!important}
+.reveal,.reveal img{visibility:visible!important;opacity:1!important;transform:none!important}
+
+/* 5. Bilingual headings & buttons: English on top, Hindi below (English slightly bigger) */
+.bl .en{display:block}
+.bl .hi{display:block;font-size:.82em;font-weight:600;color:var(--rw-brand,#9F4D3B);margin-top:4px}
+.dark-section .bl .hi,.page-header .bl .hi{color:#FFD54F}
+.btn-default .hi,.bl-btn .hi{font-size:.9em;opacity:.95}
+.page-header-box h1.bl .hi{font-size:.55em;margin-top:8px}
+.section-sub-title .hi{margin-left:6px}
+/* old cards that had Hindi heading first: put English first */
+.how-work-content,.service-item-content,.our-benefit-item-content{display:flex;flex-direction:column}
+.how-work-content .rf-en-sub,.service-item-content .rf-en-sub{order:-1}
+
+/* 12. bullet lists that were squashed together */
+.why-choose-body ul li,.about-body ul li,.rf-list li{line-height:1.6!important;margin-bottom:8px!important}
+
+/* 9. trim very large empty gaps between old sections */
+.about-us,.our-services,.why-choose-us,.our-benefits,.how-we-work,.our-approach,.our-faqs,.page-about-us,.page-services{padding-top:60px!important;padding-bottom:60px!important}
+.section-row{margin-bottom:30px!important}
+
+/* 24. Finger-friendly tap targets on phones */
+@media(max-width:991px){
+  .footer-links ul li a{display:inline-block;padding:8px 0;min-height:40px}
+  .footer-social-links ul li a{width:44px!important;height:44px!important}
+  .slicknav_nav a{padding:12px 16px!important}
+  .breadcrumb a{display:inline-block;padding:8px 4px}
+  .rw-btn,.btn-default{min-height:46px}
+}
+
+/* New site-wide footer */
+.rf-foot{background:#9F4D3B;color:#fff;padding:60px 0 28px;font-size:15px}
+.rf-foot a{color:#fff;text-decoration:none}
+.rf-foot a:hover,.rf-foot a:focus{color:#FFD54F;text-decoration:underline}
+.rf-foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:34px}
+.rf-foot h2{font-size:18px;color:#fff;margin:0 0 14px;line-height:1.3}
+.rf-foot h2 .hi{display:block;font-size:14.5px;color:#FFE2A6;font-weight:600;margin-top:2px}
+.rf-foot ul{list-style:none;margin:0;padding:0}
+.rf-foot li{margin:0 0 6px}
+.rf-foot li a{display:inline-block;padding:5px 0;line-height:1.3}
+.rf-foot li a .hi{display:block;font-size:13px;color:#FFE2A6}
+.rf-foot-logo img{width:96px;height:96px;border-radius:50%}
+.rf-foot-about p{margin:14px 0 0;color:rgba(255,255,255,.9);line-height:1.6}
+.rf-foot-soc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rf-foot-soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:17px}
+.rf-foot-soc a:hover{background:#fff;color:#9F4D3B;text-decoration:none}
+.rf-foot-qr{display:flex;align-items:center;gap:12px}
+.rf-foot-qr img{width:88px;height:88px;background:#fff;border-radius:8px;padding:4px}
+.rf-foot-contact{display:flex;flex-wrap:wrap;gap:12px 40px;border-top:1px solid rgba(255,255,255,.2);margin-top:34px;padding-top:22px}
+.rf-foot-contact b{display:block;font-size:13px;color:#FFE2A6;font-weight:600}
+.rf-foot-ch{margin-top:14px}
+.rf-foot-ch a{display:flex;align-items:center;gap:8px;padding:6px 0}
+.rf-foot-ch i{color:#7CF0A6}
+.rf-foot-note{max-width:1000px;margin:26px auto 0;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.88);border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.rf-foot-note p.t{margin:0 0 8px;font-weight:600;color:#FFD54F}
+.rf-foot-note ul{list-style:disc;padding-left:18px}
+.rf-foot-note li{margin:0}
+.rf-foot-copy{text-align:center;margin-top:20px;color:rgba(255,255,255,.8);font-size:13.5px}
+@media(max-width:991px){.rf-foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:575px){.rf-foot-grid{grid-template-columns:1fr}.rf-foot{padding-bottom:96px}}
+
+/* 8. No floating "Join Us" box covering text; WhatsApp button stays small in the corner */
+.floating-join-us{display:none!important}
+@media(max-width:767px){.floating-whatsapp{right:14px!important;bottom:14px!important}.floating-whatsapp-btn{width:52px!important;height:52px!important;font-size:26px!important}}
+
+/* Join Us item in main menu */
+.rw-nl.rw-join-nl .e{color:#FFD54F}
+
+/* WhatsApp channels block (home + footer) */
+.rf-channels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.rf-channels a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EADFD2;border-radius:14px;padding:12px 14px;color:#2A211D;text-decoration:none}
+.rf-channels a:hover{border-color:#25D366}
+.rf-channels i{font-size:24px;color:#25D366}
+.rf-channels b{display:block;font-size:15px}
+.rf-channels small{display:block;font-size:13px;color:#9F4D3B}
+@media(max-width:767px){.rf-channels{grid-template-columns:1fr}}
+
+/* New compact "How we help in 3 steps" on home */
+.rw-how{padding:70px 0;background:#fff}
+.rw-how h2 .en{display:block;font-family:"Stack Sans Headline",Arial,sans-serif;font-weight:700;color:#2A211D;font-size:clamp(28px,3vw,42px)}
+.rw-how h2 .hi{display:block;color:#9F4D3B;font-weight:700;font-size:clamp(22px,2.4vw,32px)}
+.rw-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.rw-how-item{background:#FBF6EF;border-radius:18px;overflow:hidden}
+.rw-how-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rw-how-item .tx{padding:18px 20px 22px}
+.rw-how-item .n{display:inline-block;background:#9F4D3B;color:#fff;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.rw-how-item h3 .en{display:block;font-family:"Stack Sans Headline",Arial,sans-serif;font-size:21px;color:#2A211D;font-weight:700}
+.rw-how-item h3 .hi{display:block;font-size:18px;color:#9F4D3B;font-weight:700}
+.rw-how-item p{margin:8px 0 0;font-size:15.5px;color:#3F332D}
+.rw-how-item p .hi{display:block;color:#5C4F47;margin-top:4px}
+.rw-how-cta{text-align:center;margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:991px){.rw-how-grid{grid-template-columns:1fr}}
+
+/* Videos section on home: bilingual title */
+.rf-videos .bl .en{font-family:"Stack Sans Headline",Arial,sans-serif;color:#2A211D;font-weight:700}
+
+/* bilingual h2 in old-style sections: English dark, Hindi brand colour */
+.section-title h2.bl .en,.page-header-box h1.bl .en{color:inherit}
+.section-title h2.bl{color:#2A211D!important}
+.section-title h2.bl .hi{color:#9F4D3B}
+.dark-section .section-title h2.bl{color:#fff!important}
+.dark-section .section-title h2.bl .hi{color:#FFD54F}
+.page-header-box h1.bl .hi{color:#FFD54F}

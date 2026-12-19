@@ -56,5 +56,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/donate",
+      "destination": "/contribute",
+      "permanent": true
+    },
+    {
+      "source": "/donate.html",
+      "destination": "/contribute",
+      "permanent": true
+    },
+    {
+      "source": "/submit-case",
+      "destination": "/app/#reg-family",
+      "permanent": true
+    },
+    {
+      "source": "/submit-case.html",
+      "destination": "/app/#reg-family",
+      "permanent": true
+    }
   ]
 }

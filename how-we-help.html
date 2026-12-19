@@ -31,7 +31,7 @@
 	<meta property="og:site_name" content="Rihai Foundation">
 
 	<!-- Favicon Icon -->
-	<link rel="shortcut icon" type="image/x-icon" href="images/logo/favicon.ico">
+	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <!-- Google Fonts Css-->
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
@@ -65,6 +65,9 @@
         .contact-info-content ul li a:hover, .contact-info-item:hover .contact-info-content ul li a { color: #111111 !important; text-decoration: underline !important; }
         .why-choose-contact-content p a:hover, .why-choose-contact-box:hover .why-choose-contact-content p a { color: #111111 !important; text-decoration: underline !important; }
     </style>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&amp;display=swap" rel="stylesheet">
+	<link href="css/rf-world.css?v=11" rel="stylesheet">
+	<link href="css/rf-fixes.css?v=1" rel="stylesheet">
 </head>
 <body>
 
@@ -75,38 +78,27 @@
 		<div class="header-sticky">
 			<nav class="navbar navbar-expand-lg">
 				<div class="container">
-					<!-- Logo Start -->
-					<a class="navbar-brand" href="index.html">
-						<img src="images/logo/logo-round.png" alt="Rihai Foundation" class="logo">
+					<a class="navbar-brand" href="/">
+						<img src="images/logo/logo-160.png" alt="Rihai Foundation" class="logo" width="80" height="80">
 					</a>
-					<!-- Logo End -->
-
-                    <!-- Main Menu Start -->
                     <div class="collapse navbar-collapse main-menu">
                         <div class="nav-menu-wrapper">
                             <ul class="navbar-nav mr-auto" id="menu">
-                                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
-                                <li class="nav-item"><a class="nav-link" href="how-we-help.html">How We Help</a></li>
-                                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-                                <li class="nav-item"><a class="nav-link" href="/app/">App / ऐप</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="/app/#reg-family">Submit Your Case</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="#joinUsModal">Join Us</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="donate.html">Support Us</a></li>
-                                <li class="nav-item d-lg-none"><a class="nav-link" href="/contribute">Donate · दान करें</a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl" href="about.html"><span class="e">About Us</span><span class="h">हमारे बारे में</span></a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl" href="how-we-help.html"><span class="e">Our Work</span><span class="h">हमारा काम</span></a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl" href="gallery.html"><span class="e">Stories</span><span class="h">कहानियाँ</span></a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl" href="/contribute"><span class="e">Support Us</span><span class="h">सहयोग करें</span></a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl" href="contact.html"><span class="e">Contact Us</span><span class="h">संपर्क</span></a></li>
+                                <li class="nav-item"><a class="nav-link rw-nl rw-join-nl" href="#joinUsModal"><span class="e">Join Us</span><span class="h">हमसे जुड़ें</span></a></li>
+                                <li class="nav-item d-lg-none"><a class="nav-link" href="/app/#reg-family">Register a Case · मामला दर्ज करें</a></li>
+                                <li class="nav-item d-lg-none"><a class="nav-link" href="/contribute">Donate Now · अभी दान करें</a></li>
                             </ul>
                         </div>
-
-                        <!-- Header Btn Start -->
                         <div class="header-btn">
-                            <a href="/app/#reg-family" class="btn-default btn-join-us btn-submit-case">Submit Your Case</a>
-                            <a href="/contribute" class="btn-default btn-join-us">Donate Now · अभी दान करें</a>
-                            <a href="/contribute" class="btn-default btn-highlighted">Donate · दान करें</a>
+                            <a href="/app/#reg-family" class="btn-default btn-join-us btn-submit-case rw-hb"><span class="e">Register a Case</span><span class="h">मामला दर्ज करें</span></a>
+                            <a href="/contribute" class="btn-default btn-join-us btn-submit-case rw-hb"><span class="e">Donate Now</span><span class="h">अभी दान करें</span></a>
                         </div>
-                        <!-- Header Btn End -->
                     </div>
-					<!-- Main Menu End -->
 					<div class="navbar-toggle"></div>
 				</div>
 			</nav>
@@ -124,10 +116,10 @@
                 <div class="col-lg-12">
                     <!-- Page Header Box Start -->
                     <div class="page-header-box">
-                        <h1 class="text-anime-style-3" data-cursor="-opaque">How We Help</h1>
+                        <h1 class="bl" ><span class="en">Our Work</span><span class="hi">हमारा काम</span></h1>
                         <nav class="wow fadeInUp">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="index.html">home</a></li>
+                                <li class="breadcrumb-item"><a href="/">home</a></li>
                                 <li class="breadcrumb-item active" aria-current="page">How We Help</li>
                             </ol>
                         </nav>
@@ -182,7 +174,7 @@
                     <div class="service-item active wow fadeInUp">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-1.png" alt="">
+                                <img src="images/service/image-1.jpg" alt="Two people raising their arms in a field at sunrise" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -206,7 +198,7 @@
                     <div class="service-item wow fadeInUp" data-wow-delay="0.2s">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-2.png" alt="">
+                                <img src="images/service/image-2.jpg" alt="Scales of justice in front of law books" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -229,7 +221,7 @@
                     <div class="service-item wow fadeInUp" data-wow-delay="0.4s">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-3.png" alt="">
+                                <img src="images/service/image-3.jpg" alt="Two mothers and a child holding papers outside their home" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -252,7 +244,7 @@
                     <div class="service-item wow fadeInUp" data-wow-delay="0.6s">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-4.png" alt="">
+                                <img src="images/service/image-4.jpg" alt="Two village men smiling, sitting outside" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -275,7 +267,7 @@
                     <div class="service-item wow fadeInUp" data-wow-delay="0.8s">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-5.png" alt="">
+                                <img src="images/home/how-3-800.jpg" alt="Advocates of the Rihai Foundation network" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -298,7 +290,7 @@
                     <div class="service-item wow fadeInUp" data-wow-delay="1s">
                         <div class="service-item-image">
                             <figure>
-                                <img src="images/service/image-6.png" alt="">
+                                <img src="images/service/image-6.jpg" alt="Close-up of brass scales of justice" loading="lazy">
                             </figure>
                         </div>
                         <div class="service-item-body">
@@ -327,7 +319,7 @@
                 <div class="col-xl-7">
                     <!-- Section Title Start -->
                     <div class="section-title">
-                        <span class="section-sub-title wow fadeInUp">Our Benefits</span>
+                        <span class="section-sub-title wow fadeInUp">Our Benefits · हमारी ख़ासियत</span>
                         <h2 class="text-anime-style-3" data-cursor="-opaque">Thoughtful Actions with Real Impact</h2>
                     </div>
                     <!-- Section Title End -->
@@ -344,7 +336,7 @@
 
                         <!-- Section Button Start -->
                         <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a class="btn-default btn-highlighted" href="contact.html">Contact Us</a>
+                            <a class="btn-default btn-highlighted" href="contact.html">Contact Us · <span class="hi">संपर्क करें</span></a>
                         </div>
                         <!-- Section Button End -->
                     </div>
@@ -375,7 +367,7 @@
                     <!-- Our Benefit Image Box Start -->
                     <div class="benefit-image-box">
                         <figure class="image-anime reveal">
-                            <img src="images/home/image-9.png" alt="">
+                            <img src="images/home/volunteer-family-800.jpg" alt="A Rihai Foundation volunteer reading papers with an elderly couple" loading="lazy">
                         </figure>
                     </div>
                     <!-- Our Benefit Image Box End -->
@@ -387,7 +379,7 @@
                         <!-- Our Benefit Image Start -->
                         <div class="our-benefit-image">
                             <figure class="image-anime">
-                                <img src="images/home/image-10.png" alt="">
+                                <img src="images/home/image-10.jpg" alt="Birds flying free from a broken chain at sunset" loading="lazy">
                             </figure>
                         </div>
                         <!-- Our Benefit Image End -->
@@ -424,7 +416,7 @@
                     <div class="why-choose-us-content">
                         <!-- Section Title Start -->
                         <div class="section-title">
-                            <span class="section-sub-title wow fadeInUp">Why Choose Us</span>
+                            <span class="section-sub-title wow fadeInUp">Why Choose Us · हम पर भरोसा क्यों</span>
                             <h2 class="text-anime-style-3" data-cursor="-opaque">What Makes Our Work Trustworthy</h2>
                             <p class="wow fadeInUp" data-wow-delay="0.2s">We approach every family with compassion and honesty, and we share only accurate legal information.</p>
                         </div>
@@ -469,7 +461,7 @@
 
                         <!-- Why Choosse Buton Start -->
                         <div class="why-choose-btn wow fadeInUp" data-wow-delay="0.6s">
-                            <a href="contact.html" class="btn-default">Learn More</a>
+                            <a href="contact.html" class="btn-default">Learn More · <span class="hi">और जानें</span></a>
                         </div>
                         <!-- Why Choosse Buton End -->
                     </div>
@@ -484,7 +476,7 @@
                             <!-- Why Choosse Image Start -->
                             <div class="why-choose-image">
                                 <figure class="image-anime">
-                                    <img src="images/service/image-7.png" alt="">
+                                    <img src="images/service/image-7.jpg" alt="Judge's gavel with small figures of people" loading="lazy">
                                 </figure>
                             </div>
                             <!-- Why Choosse Image End -->
@@ -496,7 +488,7 @@
                             <!-- Why Choosse Image Start -->
                             <div class="why-choose-image">
                                 <figure class="image-anime">
-                                    <img src="images/service/image-8.png" alt="">
+                                    <img src="images/service/image-8.jpg" alt="A counsellor listening to a man" loading="lazy">
                                 </figure>
                             </div>
                             <!-- Why Choosse Image Start -->
@@ -529,7 +521,7 @@
                 <div class="col-xl-7">
                     <!-- Section Title Start -->
                     <div class="section-title">
-                        <span class="section-sub-title wow fadeInUp">Frequently Asked Questions</span>
+                        <span class="section-sub-title wow fadeInUp">Frequently Asked Questions · अक्सर पूछे जाने वाले सवाल</span>
                         <h2 class="text-anime-style-3" data-cursor="-opaque">Helping You Understand Our Work Better</h2>
                     </div>
                     <!-- Section Title End -->
@@ -546,7 +538,7 @@
 
                         <!-- Section Button Start -->
                         <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a class="btn-default" href="contact.html">Contact Us Now</a>
+                            <a class="btn-default" href="contact.html">Contact Us Now · <span class="hi">अभी संपर्क करें</span></a>
                         </div>
                         <!-- Section Button End -->
                     </div>
@@ -614,7 +606,7 @@
                                 </h2>
                                 <div id="collapse4" class="accordion-collapse collapse" role="region" aria-labelledby="heading4" data-bs-parent="#accordion">
                                     <div class="accordion-body">
-                                        <p>Our current service area is Mathura, Agra and Aligarh, and we are expanding across India. Our legal awareness videos reach people all over the country.</p>
+                                        <p>We work with families across India, and our network of advocates and volunteers is growing in every district. Our legal awareness videos reach people all over the country.</p>
                                     </div>
                                 </div>
                             </div>
@@ -695,148 +687,82 @@
 
        
     <!-- Main Footer Start -->
-    <footer class="main-footer dark-section">
+    <footer class="rf-foot">
         <div class="container">
-            <div class="row">
-                <div class="col-xl-4">
-                    <!-- About Footer Start -->
-                    <div class="about-footer">
-                        <div class="footer-logo">
-                            <img src="images/logo/logo-round.png" alt="">
-                        </div>
-                        <div class="about-footer-content">
-                            <p>Rihai Foundation is a registered trust working for legal awareness, bail guidance and access to justice for undertrial prisoners and their families.</p>
-                        </div>
-                    </div>
-                    <!-- About Footer End -->
+            <div class="rf-foot-grid">
+                <div class="rf-foot-about">
+                    <a class="rf-foot-logo" href="/"><img src="images/logo/logo-160.png" alt="Rihai Foundation logo" width="96" height="96" loading="lazy"></a>
+                    <p>Rihai Foundation is a registered trust working for legal awareness, bail guidance and access to justice for undertrial prisoners and their families.</p>
+                    <p>रिहाई फाउंडेशन एक पंजीकृत न्यास है, जो विचाराधीन बंदियों और उनके परिवारों के लिए कानूनी जागरूकता, ज़मानत मार्गदर्शन और न्याय तक पहुँच के लिए काम करता है।</p>
                 </div>
-
-                <div class="col-xl-8">
-                    <!-- Footer Links Box Start -->
-                    <div class="footer-links-box">
-                        <!-- Footer Links Start -->
-                        <div class="footer-links">
-                            <h2>Quick Links</h2>
-                            <ul>
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="about.html">About Us</a></li>
-                                <li><a href="how-we-help.html">How we help</a></li>
-                                <li><a href="gallery.html">Gallery</a></li>
-                                <li><a href="contact.html">Contact Us</a></li>
-                                <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
-                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                                <li><a href="transparency.html">पारदर्शिता / Transparency</a></li>
-                                <li><a href="/app/#team">Team Login / टीम लॉगिन</a></li>
-                            </ul>
-                        </div>
-                        <!-- Footer Links End -->
-
-                        <!-- Footer Links Start -->
-                        <div class="footer-links">
-                            <h2>Our Programs</h2>
-                            <ul>
-                                <li><a href="how-we-help.html">Bail Process Guidance</a></li>
-                                <li><a href="how-we-help.html">Advocate Network</a></li>
-                                <li><a href="how-we-help.html">Rehabilitation & Family Support</a></li>
-                                <li><a href="how-we-help.html">Legal Rights Awareness</a></li>
-                                <li><a href="how-we-help.html">Cyber Crime Awareness</a></li>
-                            </ul>
-                        </div>
-                        <!-- Footer Links End -->
-
-                        <!-- Footer Links Start -->
-                        <div class="footer-links footer-location-info">
-
-                            <!-- Footer Social Link Start -->
-                            <div class="footer-social-links">
-                                <h3>Follow Us On Socials:</h3>
-                                <ul>
-
-                                    <li><a href="https://x.com/RihaiFoundation" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
-                                    <li><a href="https://www.facebook.com/profile.php?id=61597019344131" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href="https://www.instagram.com/rihaifoundation" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-                                    <li><a href="https://www.youtube.com/@rihaifoundation" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>
-                                    <li><a href="https://www.linkedin.com/company/rihaifoundation/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                                    <li><a href="https://t.me/rihaifoundation" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a></li>
-                                    <li><a href="https://www.threads.com/@rihaifoundation" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a></li>
-                                    <li><a href="https://www.pinterest.com/rihaifoundation/" target="_blank" rel="noopener"><i class="fa-brands fa-pinterest-p"></i></a></li>
-                                    <li><a href="https://wa.me/917906996070" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>
-                                </ul>
-                                <a class="rf-footer-qr" href="links.html"><img src="images/qr-links.png" alt="Scan for all Rihai Foundation social links" width="96" height="96"><span>Scan for all our links</span></a>
-                            </div>
-                            <!-- Footer Social Link End -->
-                        </div>
-                        <!-- Footer Links End -->
-                    </div>
-                    <!-- Footer Links Box End -->
+                <div>
+                    <h2>Quick Links<span class="hi">ज़रूरी लिंक</span></h2>
+                    <ul>
+                        <li><a href="/">Home<span class="hi">होम</span></a></li>
+                        <li><a href="about.html">About Us<span class="hi">हमारे बारे में</span></a></li>
+                        <li><a href="how-we-help.html">Our Work<span class="hi">हमारा काम</span></a></li>
+                        <li><a href="gallery.html">Stories<span class="hi">कहानियाँ</span></a></li>
+                        <li><a href="/contribute">Support Us<span class="hi">सहयोग करें</span></a></li>
+                        <li><a href="contact.html">Contact Us<span class="hi">संपर्क</span></a></li>
+                    </ul>
                 </div>
-
-                <div class="col-lg-12">
-                    <!-- Footer Body Start -->
-                    <div class="footer-body">
-                        <!-- Footer Contact Items List Start -->
-                        <div class="footer-contact-items-list">
-                            <!-- Footer Contact Item Start -->
-                            <div class="footer-contact-item">
-                                <div class="icon-box">
-                                    <img src="images/icon-mail-primary.svg" alt="">
-                                </div>
-                                <div class="footer-contact-item-content">
-                                    <h3>Email Address</h3>
-                                    <p><a href="mailto:foundationrihai@gmail.com">foundationrihai@gmail.com</a></p>
-                                </div>
-                            </div>
-                            <!-- Footer Contact Item End -->
-
-                            <!-- Footer Contact Item Start -->
-                            <div class="footer-contact-item">
-                                <div class="icon-box">
-                                    <img src="images/icon-phone-primary.svg" alt="">
-                                </div>
-                                <div class="footer-contact-item-content">
-                                    <h3>Phone Number</h3>
-                                    <p><a href="tel:+917906996070">+91-7906996070</a></p>
-                                </div>
-                            </div>
-                            <!-- Footer Contact Item End -->
-                        </div>
-                        <!-- Footer Contact Items List End -->
-                    </div>
-                    <!-- Footer Body End -->
+                <div>
+                    <h2>Join &amp; Policies<span class="hi">जुड़ें और नीतियाँ</span></h2>
+                    <ul>
+                        <li><a href="/app/#reg-family">Register a Case<span class="hi">मामला दर्ज करें</span></a></li>
+                        <li><a href="/app/#reg-advocate">Advocates, Join Us<span class="hi">अधिवक्ता जुड़ें</span></a></li>
+                        <li><a href="/app/#reg-volunteer">Become a Volunteer<span class="hi">सेवा साथी बनें</span></a></li>
+                        <li><a href="/app/#reg-trainee">Law Interns (law students only)<span class="hi">लॉ इंटर्न (सिर्फ़ लॉ स्टूडेंट)</span></a></li>
+                        <li><a href="transparency.html">Transparency<span class="hi">पारदर्शिता</span></a></li>
+                        <li><a href="terms-and-conditions.html">Terms and Conditions<span class="hi">नियम और शर्तें</span></a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy<span class="hi">गोपनीयता नीति</span></a></li>
+                        <li><a href="/app/#team">Team Login<span class="hi">टीम लॉगिन</span></a></li>
+                    </ul>
                 </div>
-
-                <div class="col-lg-12">
-                    <!-- Footer Copyright Text Start -->
-                    <div class="footer-copyright-text">
-                        <p>Copyright &copy; 2026 Rihai Foundation. All Rights Reserved.</p>
-                        <div class="rf-foot-note" style="max-width:980px;margin:22px auto 0;text-align:left;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.85);border-top:1px solid rgba(255,255,255,.18);padding-top:18px">
-                            <p style="margin:0 0 8px;font-weight:600;color:#FFD54F">महत्वपूर्ण सूचना / Important Notice</p>
-                            <ul style="margin:0;padding-left:18px">
-                                <li>रिहाई फाउंडेशन एक पंजीकृत न्यास है (रजिस्ट्रेशन सं. 196/2026, उप-निबंधक कार्यालय, मथुरा; NITI Aayog NGO Darpan ID: UP/2026/1180037)।</li>
-                                <li>हम कोई लॉ फर्म नहीं हैं। हम परिवारों को कानूनी जानकारी और मार्गदर्शन देते हैं और उन्हें योग्य अधिवक्ताओं से जोड़ते हैं। केस की पैरवी पंजीकृत अधिवक्ता ही करते हैं।</li>
-                                <li>हम पूरी पैरवी और पूरा साथ देते हैं, पर किसी केस के नतीजे की गारंटी नहीं देते। अंतिम फ़ैसला हमेशा माननीय न्यायालय का होता है।</li>
-                                <li>इस वेबसाइट और हमारे वीडियो की जानकारी सिर्फ़ कानूनी जागरूकता के लिए है, इसे कानूनी सलाह न समझें।</li>
-                                <li>आपकी और आपके केस की हर जानकारी गोपनीय रखी जाती है। यौन हिंसा से जुड़े मामलों में पीड़ित की पहचान कभी सार्वजनिक नहीं की जाती।</li>
-                                <li>फाउंडेशन किसी भी काम के लिए नकद राशि नहीं लेता। हर भुगतान सिर्फ़ ट्रस्ट के आधिकारिक खाते में ऑनलाइन होता है और उसकी रसीद दी जाती है।</li>
-                                <li>अगर कोई व्यक्ति रिहाई फाउंडेशन के नाम पर नकद या निजी खाते में पैसे माँगे, तो तुरंत हमें 7906996070 पर बताएँ।</li>
-                                <li>हमारी सेवाएँ हर धर्म, जाति और वर्ग के लोगों के लिए बराबर हैं।</li>
-                                <li>संपर्क: 7906996070 | ईमेल: foundationrihai@gmail.com</li>
-                            </ul>
-                            <p style="margin:12px 0 0;color:rgba(255,255,255,.7);font-size:12.5px">Rihai Foundation is a registered trust, not a law firm. Information on this website is for legal awareness only and is not legal advice. Case representation is done by enrolled advocates; no outcome is guaranteed. The Foundation never accepts cash. Report anyone asking for money in our name on +91-7906996070.</p>
-                        </div>
+                <div>
+                    <h2>Follow Us<span class="hi">हमें फ़ॉलो करें</span></h2>
+                    <div class="rf-foot-soc">
+                        <a href="https://www.instagram.com/rihaifoundation" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@rihaifoundation" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61597019344131" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://x.com/RihaiFoundation" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/rihaifoundation/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.threads.com/@rihaifoundation" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+                        <a href="https://t.me/rihaifoundation" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://www.pinterest.com/rihaifoundation/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="https://wa.me/917906996070" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
-                    <!-- Footer Copyright Text End -->
+                    <a class="rf-foot-qr" href="links.html"><img src="images/qr-links-300.png" alt="QR code for all Rihai Foundation links" width="88" height="88" loading="lazy"><span>Scan for all our links<span class="hi" style="display:block;color:#FFE2A6">सारे लिंक के लिए स्कैन करें</span></span></a>
+                    <div class="rf-foot-ch">
+                        <h2 style="margin-top:16px">WhatsApp Channels<span class="hi">व्हाट्सऐप चैनल</span></h2>
+                        <a href="https://whatsapp.com/channel/0029Vb9O5toFcow9BM4lEl2T" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Advocates · अधिवक्ता</span></a>
+                        <a href="https://whatsapp.com/channel/0029VbEYAkOK0IBcMxLYWC1F" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Seva Sathi · सेवा साथी</span></a>
+                        <a href="https://whatsapp.com/channel/0029VbE0LZ4HwXbJbxUmTL0r" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Law Interns · लॉ इंटर्न</span></a>
+                    </div>
                 </div>
             </div>
+            <div class="rf-foot-contact">
+                <div><b>Email · ईमेल</b><a href="mailto:foundationrihai@gmail.com">foundationrihai@gmail.com</a></div>
+                <div><b>Phone · फ़ोन</b><a href="tel:+917906996070">+91-7906996070</a></div>
+            </div>
+            <div class="rf-foot-note">
+                <p class="t">Important Notice · महत्वपूर्ण सूचना</p>
+                <p style="margin:0 0 10px">Rihai Foundation is a registered trust, not a law firm. Information on this website is for legal awareness only and is not legal advice. Case representation is done by enrolled advocates; no outcome is guaranteed. The Foundation never accepts cash. Report anyone asking for money in our name on +91-7906996070.</p>
+                <ul>
+                    <li>रिहाई फाउंडेशन एक पंजीकृत न्यास है (रजिस्ट्रेशन सं. 196/2026; NITI Aayog NGO Darpan ID: UP/2026/1180037)।</li>
+                    <li>हम कोई लॉ फर्म नहीं हैं। हम परिवारों को कानूनी जानकारी और मार्गदर्शन देते हैं और उन्हें योग्य अधिवक्ताओं से जोड़ते हैं। केस की पैरवी पंजीकृत अधिवक्ता ही करते हैं।</li>
+                    <li>हम पूरी पैरवी और पूरा साथ देते हैं, पर किसी केस के नतीजे की गारंटी नहीं देते। अंतिम फ़ैसला हमेशा माननीय न्यायालय का होता है।</li>
+                    <li>इस वेबसाइट और हमारे वीडियो की जानकारी सिर्फ़ कानूनी जागरूकता के लिए है, इसे कानूनी सलाह न समझें।</li>
+                    <li>आपकी और आपके केस की हर जानकारी गोपनीय रखी जाती है। यौन हिंसा से जुड़े मामलों में पीड़ित की पहचान कभी सार्वजनिक नहीं की जाती।</li>
+                    <li>फाउंडेशन किसी भी काम के लिए नकद राशि नहीं लेता। हर भुगतान सिर्फ़ ट्रस्ट के आधिकारिक खाते में ऑनलाइन होता है और उसकी रसीद दी जाती है।</li>
+                    <li>अगर कोई व्यक्ति रिहाई फाउंडेशन के नाम पर नकद या निजी खाते में पैसे माँगे, तो तुरंत हमें 7906996070 पर बताएँ।</li>
+                    <li>हमारी सेवाएँ हर धर्म, जाति और वर्ग के लोगों के लिए बराबर हैं।</li>
+                </ul>
+            </div>
+            <p class="rf-foot-copy">Copyright &copy; 2026 Rihai Foundation. All Rights Reserved. · सर्वाधिकार सुरक्षित।</p>
         </div>
     </footer>
     <!-- Main Footer End -->
-
-    <!-- Floating Join Us Button Start -->
-    <div class="floating-join-us">
-        <a href="#joinUsModal" class="btn-default btn-join-us floating-join-us-btn" aria-label="Join Us">Join Us</a>
-    </div>
-    <!-- Floating Join Us Button End -->
 
     <!-- Floating WhatsApp Button Start -->
     <div class="floating-whatsapp">

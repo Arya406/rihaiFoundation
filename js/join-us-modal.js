@@ -5,8 +5,9 @@
     // (advocate / volunteer / family registration). The old form is no longer used.
     var OPTIONS = [
         { href: '/app/#reg-advocate', icon: '⚖️', en: 'Join as an Advocate', hi: 'अधिवक्ता के रूप में जुड़ें', sub: 'Bar Council ID verification · बार काउंसिल ID सत्यापन' },
-        { href: '/app/#reg-volunteer', icon: '🤝', en: 'Join as a Volunteer', hi: 'वॉलंटियर के रूप में जुड़ें', sub: 'Students, social workers, anyone who wants to help · जो भी मदद करना चाहे' },
-        { href: '/app/#reg-family', icon: '📝', en: 'Register a legal matter', hi: 'अपना मामला दर्ज करें', sub: 'For families — bail, FIR, cyber crime · परिवारों के लिए' }
+        { href: '/app/#reg-volunteer', icon: '🤝', en: 'Become a Seva Sathi (field volunteer)', hi: 'सेवा साथी (फ़ील्ड वॉलंटियर) बनें', sub: 'Social workers and anyone who wants to help · जो भी मदद करना चाहे' },
+        { href: '/app/#reg-trainee', icon: '🎓', en: 'Law Interns (law students only)', hi: 'लॉ इंटर्न (सिर्फ़ लॉ स्टूडेंट)', sub: 'Currently enrolled law students · अभी पढ़ रहे लॉ स्टूडेंट' },
+        { href: '/app/#reg-family', icon: '📝', en: 'Register a legal matter', hi: 'अपना मामला दर्ज करें', sub: 'For families — bail, FIR, court cases · परिवारों के लिए' }
     ];
 
     function createModal() {
