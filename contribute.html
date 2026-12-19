@@ -180,7 +180,7 @@ function checkShot(file,utr,amt){
     var toks=(t.replace(/,/g,'').replace(/[₹%]/g,' ').match(/\d+(?:\.\d{1,2})?/g)||[]);var A=String(amt);
     /* OCR often reads the ₹ sign as 2, 3, 7 or Z — accept that one extra leading character */
     var okAmt=toks.some(function(k){var n=Number(k);if(Math.abs(n-amt)<0.001)return true;var ip=k.split('.')[0];return ip.length===A.length+1&&/^[237]/.test(ip)&&ip.slice(1)===A})||new RegExp('[Z₹%]\\s?'+A+'(?:\\.00)?(?!\\d)').test(t);
-    var okSucc=/success|successful|completed|paid|received|sent|transferred|debited/.test(low);
+    var okSucc=/success|successful|completed|paid|received|sent|transferred|debited/.test(low)&&!/failed|declined|pending|processing|unsuccessful/.test(low);
     if(!okSucc)return {ok:false,msg:B('The screenshot does not show a successful payment.','स्क्रीनशॉट में सफल भुगतान नहीं दिख रहा।')};
     if(!okUtr)return {ok:false,msg:B('The UTR you entered is not in the screenshot. Please check the number.','आपका लिखा UTR नंबर स्क्रीनशॉट में नहीं मिला। कृपया नंबर जाँचें।')};
     if(!okAmt)return {ok:false,msg:B('The amount in the screenshot does not match ₹'+amt+'. Please go back and choose the amount you actually paid.','स्क्रीनशॉट की राशि ₹'+amt+' से मेल नहीं खाती। वापस जाकर वही राशि चुनें जो आपने भेजी है।')};
