@@ -152,7 +152,7 @@ input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
 var UPI_ID='rihaifoundation6070@aubiz';   // AU Small Finance Bank — trust account
 var UPI_NAME='RIHAI FOUNDATION';
 var BANK={name:'RIHAI FOUNDATION',ac:'2602421330216894',ifsc:'AUBL0004213',bank:'AU Small Finance Bank'};
-var AMOUNTS=[251,551,1111,2111];   // plus a custom amount
+var AMOUNTS=[51,111,211,511,1111];   // plus a custom amount
 var API='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec';
 var ORG={name:'RIHAI FOUNDATION',hi:'रिहाई फाउंडेशन',reg:'196/2026',darpan:'UP/2026/1180037',addr:'Mathura, Uttar Pradesh',addrHi:'मथुरा, उत्तर प्रदेश',phone:'7906996070',email:'foundationrihai@gmail.com'};
 var STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Outside India"];
@@ -192,7 +192,7 @@ function step1(){
   var h=steps(1)+'<div class="card"><h1>'+B('Support children of prisoners','बंदियों के बच्चों का सहारा बनें')+'</h1>'+
   '<p class="mut">'+B('Your gift helps children whose parent is in jail stay in school — books, uniforms, tuition and health care.','आपका सहयोग उन बच्चों को स्कूल में बनाए रखता है जिनके माता-पिता जेल में हैं — किताबें, ड्रेस, ट्यूशन और इलाज।')+'</p></div>'+
   '<div class="card"><h2>'+B('Choose an amount','राशि चुनें')+'</h2><div class="amts">'+AMOUNTS.map(function(a){return '<button type="button" class="amt'+(!S.cust&&S.amt===a?' on':'')+'" data-a="'+a+'">'+inr(a)+'</button>'}).join('')+'<button type="button" class="amt amtc'+(S.cust?' on':'')+'" data-a="c" style="font-size:18px">'+B('Other amount','अपनी इच्छा से राशि')+'</button></div>'+
-  '<div id="cbox" class="'+(S.cust?'':'hidden')+'"><label>'+BL('Enter amount (min ₹251)','राशि लिखें (कम से कम ₹251)',1)+'</label><input id="ca" type="tel" inputmode="numeric" maxlength="7" placeholder="₹251 +" value="'+(S.cust&&S.amt?S.amt:'')+'"></div>'+
+  '<p class="mut" style="margin:10px 0 4px">'+B('₹51 = one free application for a needy person. Give ₹111 every month and become a Nyay Mitra.','₹51 = किसी ज़रूरतमंद का एक प्रार्थना पत्र। हर महीने ₹111 देकर "न्याय मित्र" बनें।')+'</p>'+'<div id="cbox" class="'+(S.cust?'':'hidden')+'"><label>'+BL('Enter amount (min ₹51)','राशि लिखें (कम से कम ₹51)',1)+'</label><input id="ca" type="tel" inputmode="numeric" maxlength="7" placeholder="₹51 +" value="'+(S.cust&&S.amt?S.amt:'')+'"></div>'+
   '<label>'+BL('Full name','पूरा नाम',1)+'</label><input id="nm" maxlength="80" value="'+esc(S.name)+'" autocomplete="name">'+
   '<label>'+BL('Mobile number','मोबाइल नंबर',1)+'</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" value="'+esc(S.phone)+'" placeholder="98XXXXXXXX" autocomplete="tel">'+
   '<label>'+BL('State','राज्य',1)+'</label><select id="st"><option value="">— Select / चुनें —</option>'+STATES.map(function(s){return '<option'+(S.state===s?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>'+
@@ -204,7 +204,7 @@ function step1(){
   document.getElementById('find').onclick=findForm;
   document.getElementById('go').onclick=function(){
     S.name=document.getElementById('nm').value.trim();S.phone=document.getElementById('ph').value.replace(/\D/g,'').slice(-10);S.state=document.getElementById('st').value;S.email=document.getElementById('em').value.trim();
-    if(S.cust){S.amt=parseInt((document.getElementById('ca').value||'').replace(/\D/g,''),10)||0;if(S.amt<251)return err(B('Minimum amount is ₹251','कम से कम ₹251 की राशि लिखें'))}
+    if(S.cust){S.amt=parseInt((document.getElementById('ca').value||'').replace(/\D/g,''),10)||0;if(S.amt<51)return err(B('Minimum amount is ₹51','न्यूनतम सहयोग राशि ₹51 है'))}
     if(!S.amt)return err(B('Please choose an amount','कृपया राशि चुनें'));
     if(S.name.length<2)return err(B('Please enter your name','कृपया अपना नाम लिखें'));
     if(!/^[6-9]\d{9}$/.test(S.phone))return err(B('Please enter a valid 10-digit mobile number','कृपया सही 10 अंकों का मोबाइल नंबर लिखें'));
