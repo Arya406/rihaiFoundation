@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rihai Foundation App – New Design Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#9F4D3B;--brand2:#7E3A2C;--gold:#E0A43A;--soft:#FBF6EF;--ink:#2A211D;--mut:#7A6A62;--line:#EADFD3;--card:#fff;--ok:#527C65;--bad:#B85C5C;--wait:#BDA36B;--navy:#263E59}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans Devanagari",sans-serif;background:#EFE7DC;color:var(--ink);min-height:100vh}
+.wrap{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px 12px;flex-wrap:wrap}
+.side{max-width:300px;padding-top:10px}
+.side h1{font-size:20px;color:var(--brand2);line-height:1.3}
+.side h1 small{display:block;font-size:15px;color:var(--mut);font-weight:600;margin-top:2px}
+.side p{font-size:13px;color:var(--mut);margin:10px 0 14px;line-height:1.5}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px}
+.nav button b{display:block;font-size:13.5px}
+.nav button span{font-size:12px;color:var(--mut)}
+.nav button.on{border-color:var(--brand);box-shadow:0 0 0 2px #9F4D3B22}
+.note{margin-top:14px;font-size:11.5px;color:var(--mut);background:#fff8;border-radius:10px;padding:10px;line-height:1.5}
+.phone{width:375px;height:760px;background:var(--soft);border-radius:36px;border:10px solid #1d1714;overflow:hidden;position:relative;box-shadow:0 20px 50px #0003;display:flex;flex-direction:column}
+.scr{display:none;flex:1;flex-direction:column;overflow:hidden}
+.scr.on{display:flex}
+.body{flex:1;overflow-y:auto;padding:14px 16px 18px}
+.top{background:var(--brand);color:#fff;padding:14px 16px 16px;display:flex;align-items:center;gap:10px}
+.top img{width:40px;height:40px;border-radius:50%}
+.top .t b{font-size:16px;display:block}
+.top .t span{font-size:12px;opacity:.85}
+.top .bell{margin-left:auto;font-size:18px;position:relative}
+.top .bell i{position:absolute;top:-4px;right:-6px;background:var(--gold);color:var(--ink);font-style:normal;font-size:10px;border-radius:9px;padding:0 5px;font-weight:700}
+.en{font-weight:700}
+.hi{display:block;font-size:.86em;color:var(--mut);font-weight:600}
+.top .hi{color:#fff;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+.stat .n{font-size:24px;font-weight:700;color:var(--brand2)}
+.stat .l{font-size:12.5px;font-weight:600}
+.stat .lh{font-size:11.5px;color:var(--mut)}
+.stat.g .n{color:var(--ok)}.stat.r .n{color:var(--bad)}.stat.y .n{color:#9a7a2e}
+h3{font-size:14px;margin:6px 0 8px}
+h3 .hi{display:inline;margin-left:6px}
+.case{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer}
+.case .row{display:flex;justify-content:space-between;align-items:center}
+.case b{font-size:14px}
+.case .id{font-size:11.5px;color:var(--mut);margin-top:2px}
+.case .d{font-size:12.5px;margin-top:6px}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.p-new{background:#FDEBD0;color:#8a5a10}.p-ok{background:#E3EFE7;color:var(--ok)}.p-pend{background:#F3ECDD;color:#7d6526}.p-bad{background:#F6E3E3;color:var(--bad)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.b{all:unset;cursor:pointer;flex:1;text-align:center;border-radius:12px;padding:10px 0;font-weight:700;font-size:14px}
+.b small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.b1{background:var(--brand);color:#fff}.b2{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fff}
+.tabs div{flex:1;text-align:center;padding:7px 0 8px;font-size:10.5px;color:var(--mut)}
+.tabs div i{display:block;font-style:normal;font-size:18px}
+.tabs div.on{color:var(--brand);font-weight:700}
+.back{all:unset;cursor:pointer;font-size:20px;margin-right:4px}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:12px}
+.info span{color:var(--mut)}
+.lbl{font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.lbl .hi{display:inline;margin-left:4px;font-size:12px}
+.opt{display:flex;flex-direction:column;gap:7px}
+.opt label{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;cursor:pointer}
+.opt input{accent-color:var(--brand);width:18px;height:18px}
+.opt label:has(input:checked){border-color:var(--brand);background:#FBEFEA}
+input[type=date],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px;background:#fff}
+textarea{height:58px;resize:none}
+.up{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.up div{background:#fff;border:1.5px dashed var(--line);border-radius:12px;text-align:center;font-size:11px;padding:8px 2px;cursor:pointer}
+.up div i{display:block;font-style:normal;font-size:20px}
+.big{all:unset;cursor:pointer;display:block;text-align:center;background:var(--brand);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;margin-top:16px}
+.big small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.toast{display:none;background:var(--ok);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.login{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:linear-gradient(180deg,var(--soft),#F4E9DB)}
+.login img{width:118px;height:118px;border-radius:50%;box-shadow:0 8px 24px #0002}
+.login h2{margin-top:14px;font-size:22px;color:var(--brand2)}
+.login h2 .hi{font-size:16px}
+.login p{font-size:12.5px;color:var(--mut);margin:6px 0 18px}
+.ph{display:flex;width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.ph span{padding:12px;border-right:1px solid var(--line);font-weight:600}
+.ph input{border:0;flex:1;padding:12px;font:inherit;font-size:15px;outline:0}
+.lang{margin-top:14px;font-size:12.5px;color:var(--mut)}
+.lang b{color:var(--brand)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:6px}
+.roles div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;font-size:12.5px;font-weight:700;cursor:pointer}
+.roles div i{display:block;font-style:normal;font-size:20px}
+.roles div .hi{font-size:11px}
+.status{border-radius:16px;padding:14px;margin-bottom:12px;background:#fff;border:1px solid var(--line)}
+.status .big2{font-size:19px;font-weight:700;color:#7d6526}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+.tl div{position:relative;font-size:12.5px;margin-bottom:10px}
+.tl div:before{content:"";position:absolute;left:-18px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tl div span{display:block;color:var(--mut);font-size:11.5px}
+.task{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:13px}
+.task .id{font-size:11px;color:var(--mut)}
+.bar{height:8px;background:#F1E7DA;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.dist{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sample{font-size:10.5px;text-align:center;color:var(--mut);background:#F4E9DB;padding:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="side">
+  <h1>Rihai Foundation App<small>नया डिज़ाइन — प्रीव्यू</small></h1>
+  <p>मास्टर प्रॉम्प्ट के हिसाब से ऐप का नया रूप — वेबसाइट (rihaifoundation.com) के रंग, असली ब्लैक फ़ीनिक्स लोगो, ऊपर English और नीचे हिंदी। नीचे से स्क्रीन चुनिए, या फ़ोन के अंदर बटन दबाइए।</p>
+  <div class="nav" id="nav"></div>
+  <div class="note">यह सिर्फ़ दिखाने के लिए प्रीव्यू है — अंदर के नाम, केस और तारीखें <b>नमूना (sample)</b> हैं। असली ऐप (rihaifoundation.com/app) अभी बदला नहीं गया है। पैसे/फ़ीस वाला कोई मॉड्यूल नहीं रखा गया।</div>
+ </div>
+
+ <div class="phone">
+  <div class="sample">Sample data • नमूना</div>
+
+  <!-- LOGIN -->
+  <div class="scr on" id="s-login">
+   <div class="login">
+    <img src="/app/logo-app.png" alt="Rihai Foundation">
+    <h2>Rihai Foundation<span class="hi">रिहाई फाउंडेशन</span></h2>
+    <p>Registered Charitable Trust<br>पंजीकृत न्यास</p>
+    <div class="ph"><span>+91</span><input placeholder="Mobile number / मोबाइल नंबर" inputmode="numeric"></div>
+    <a class="big" style="width:100%" onclick="go('role')">Get OTP<small>OTP भेजें</small></a>
+    <div class="lang">Language / भाषा: <b>English + हिंदी</b></div>
+   </div>
+  </div>
+
+  <!-- ROLE -->
+  <div class="scr" id="s-role">
+   <div class="login" style="justify-content:flex-start;padding-top:40px">
+    <img src="/app/logo-app.png" style="width:70px;height:70px">
+    <h2 style="font-size:18px">Who are you?<span class="hi">आप कौन हैं?</span></h2>
+    <p>Each role sees only its own cases and tasks<br>हर व्यक्ति को सिर्फ़ उसका काम दिखेगा</p>
+    <div class="roles">
+     <div onclick="go('adv')"><i>⚖️</i>Advocate<span class="hi">अधिवक्ता</span></div>
+     <div onclick="go('fam')"><i>👪</i>Family / Applicant<span class="hi">परिवार / प्रार्थी</span></div>
+     <div onclick="go('vol')"><i>🤝</i>Volunteer<span class="hi">सेवा साथी</span></div>
+     <div onclick="go('int')"><i>🎓</i>Intern<span class="hi">इंटर्न</span></div>
+     <div onclick="go('dc')"><i>🗺️</i>District Coordinator<span class="hi">ज़िला समन्वयक</span></div>
+     <div onclick="go('dc')"><i>🏛️</i>Head Office<span class="hi">मुख्यालय</span></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- ADVOCATE HOME -->
+  <div class="scr" id="s-adv">
+   <div class="top"><img src="/app/logo-app.png"><div class="t"><b>Adv. Sharma</b><span>Panel Advocate • पैनल अधिवक्ता</span></div><div class="bell">🔔<i>1</i></div></div>
+   <div class="body">
+    <div class="grid">
+     <div class="stat"><div class="n">12</div><div class="l">Assigned</div><div class="lh">कुल मामले</div></div>
+     <div class="stat y"><div class="n">1</div><div class="l">New</div><div class="lh">नए मामले</div></div>
+     <div class="stat"><div class="n">8</div><div class="l">Active</div><div class="lh">चालू</div></div>
+     <div class="stat"><div class="n">2</div><div class="l">Today's hearing</div><div class="lh">आज सुनवाई</div></div>
+     <div class="stat g"><div class="n">3</div><div class="l">Bail granted</div><div class="lh">ज़मानत स्वीकृत</div></div>
+     <div class="stat r"><div class="n">1</div><div class="l">Bail rejected</div><div class="lh">ज़मानत अस्वीकृत</div></div>
+    </div>
+    <h3>New assignment<span class="hi">नया मामला</span></h3>
+    <div class="case">
+     <div class="row"><b>Ramesh Kumar</b><span class="pill p-new">NEW • नया</span></div>
+     <div class="id">RF-UP-MTR-2026-000041 • Sessions Court, Mathura</div>
+     <div class="btns"><a class="b b1">Accept<small>स्वीकार</small></a><a class="b b2">Decline<small>अस्वीकार</small></a></div>
+    </div>
+    <h3>Today's hearings<span class="hi">आज की सुनवाई</span></h3>
+    <div class="case" onclick="go('upd')">
+     <div class="row"><b>Sunil Yadav</b><span class="pill p-pend">Pending • जारी</span></div>
+     <div class="id">RF-UP-AGR-2026-000017 • CJM Court, Agra</div>
+     <div class="d">Tap to update in 15 seconds → <b style="color:var(--brand)">अपडेट करें</b></div>
+    </div>
+    <div class="case" onclick="go('upd')">
+     <div class="row"><b>Mohd. Arif</b><span class="pill p-pend">Pending • जारी</span></div>
+     <div class="id">RF-UP-ALG-2026-000009 • Sessions Court, Aligarh</div>
+    </div>
+   </div>
+   <div class="tabs"><div class="on"><i>🏠</i>Home</div><div><i>📁</i>My Cases</div><div><i>📅</i>Calendar</div><div><i>📄</i>Docs</div><div><i>💬</i>Messages</div></div>
+  </div>
+
+  <!-- CASE UPDATE -->
+  <div class="scr" id="s-upd">
+   <div class="top"><button class="back" onclick="go('adv')">←</button><div class="t"><b>Quick Update</b><span>15 सेकंड में अपडेट</span></div></div>
+   <div class="body">
+    <div class="info"><b>Sunil Yadav</b><br><span>Case ID:</span> RF-UP-AGR-2026-000017<br><span>Court:</span> CJM Court, Agra<br><span>Case No.:</span> 1123/2026<br><span>Next hearing:</span> 21 Dec 2026</div>
+    <div class="lbl">A. Next hearing date<span class="hi">अगली तारीख</span></div>
+    <input type="date" value="2027-01-08">
+    <div class="lbl">B. Bail status<span class="hi">ज़मानत की स्थिति</span></div>
+    <div class="opt">
+     <label><input type="radio" name="bs" checked> Pending — Proceedings ongoing • कार्यवाही जारी</label>
+     <label><input type="radio" name="bs"> Bail Granted • ज़मानत स्वीकृत</label>
+     <label><input type="radio" name="bs"> Bail Rejected • ज़मानत अस्वीकृत</label>
+    </div>
+    <div class="lbl">C. Short remark (optional)<span class="hi">छोटी टिप्पणी — ज़रूरी नहीं</span></div>
+    <textarea placeholder="e.g. Court asked for reply / कोर्ट ने जवाब माँगा"></textarea>
+    <div class="lbl">D. Court order (can add later)<span class="hi">आदेश — बाद में भी</span></div>
+    <div class="up"><div><i>📄</i>PDF</div><div><i>📷</i>Camera</div><div><i>🖼️</i>Gallery</div><div><i>🧾</i>Scan</div></div>
+    <a class="big" onclick="document.getElementById('ok').style.display='block'">Update<small>अपडेट करें</small></a>
+    <div class="toast" id="ok">✔ Saved • सेव हो गया — परिवार को सूचना चली गई। (अधिवक्ता द्वारा दी गई जानकारी; आदेश की जाँच बाद में)</div>
+   </div>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="scr" id="s-fam">
+   <div class="top"><img src="/app/logo-app.png"><div class="t"><b>My Case</b><span>मेरा मामला • RF-UP-AGR-2026-000017</span></div><div class="bell">🔔</div></div>
+   <div class="body">
+    <div class="status"><span class="hi" style="margin:0">Current status / अभी की स्थिति</span><div class="big2">कार्यवाही जारी — Pending</div>
+     <div style="font-size:13px;margin-top:8px">Next hearing • अगली सुनवाई: <b>08 Jan 2027</b></div>
+     <div style="font-size:13px">Advocate • अधिवक्ता: <b>Adv. Sharma</b></div></div>
+    <h3>Requested documents<span class="hi">माँगे गए काग़ज़</span></h3>
+    <div class="task" style="border-left-color:var(--bad)">FIR copy • FIR की कॉपी<div class="btns"><a class="b b1">📷 Photo<small>फ़ोटो खींचें</small></a><a class="b b2">📄 Upload<small>अपलोड</small></a></div></div>
+    <h3>Case updates<span class="hi">अब तक क्या हुआ</span></h3>
+    <div class="tl">
+     <div>Next date fixed — 08 Jan 2027<span>अगली तारीख तय • 21 Dec</span></div>
+     <div>Bail application filed<span>ज़मानत अर्ज़ी लगी • 12 Dec</span></div>
+     <div>Advocate assigned<span>अधिवक्ता तय • 05 Dec</span></div>
+    </div>
+    <div class="btns"><a class="b b2">🎤 Voice note<small>आवाज़ भेजें</small></a><a class="b b2">☎️ Support<small>सहायता</small></a></div>
+   </div>
+   <div class="tabs"><div class="on"><i>🏠</i>Home</div><div><i>📄</i>Orders</div><div><i>📤</i>Upload</div><div><i>💬</i>Help</div></div>
+  </div>
+
+  <!-- VOLUNTEER -->
+  <div class="scr" id="s-vol">
+   <div class="top"><img src="/app/logo-app.png"><div class="t"><b>Seva Sathi – Mathura</b><span>सेवा साथी • स्वयंसेवक</span></div><div class="bell">🔔<i>2</i></div></div>
+   <div class="body">
+    <div class="grid">
+     <div class="stat y"><div class="n">2</div><div class="l">New tasks</div><div class="lh">नए काम</div></div>
+     <div class="stat"><div class="n">3</div><div class="l">Today</div><div class="lh">आज</div></div>
+     <div class="stat r"><div class="n">1</div><div class="l">Pending</div><div class="lh">बाकी</div></div>
+     <div class="stat g"><div class="n">14</div><div class="l">Completed</div><div class="lh">पूरे</div></div>
+    </div>
+    <h3>Today's tasks<span class="hi">आज के काम</span></h3>
+    <div class="task"><div class="id">TASK-0213 • RF-UP-MTR-2026-000041</div><b>Family visit – collect FIR & ID</b><br>परिवार से मिलें – FIR व पहचान पत्र लें<div class="btns"><a class="b b1">📍 Start visit<small>विज़िट शुरू</small></a><a class="b b2">✔ Done<small>पूरा</small></a></div></div>
+    <div class="task"><div class="id">TASK-0209 • RF-UP-MTR-2026-000038</div><b>Get next hearing date from court</b><br>कोर्ट से अगली तारीख पता करें</div>
+   </div>
+   <div class="tabs"><div class="on"><i>🏠</i>Home</div><div><i>✅</i>Tasks</div><div><i>📍</i>Visits</div><div><i>💬</i>Messages</div></div>
+  </div>
+
+  <!-- INTERN -->
+  <div class="scr" id="s-int">
+   <div class="top"><img src="/app/logo-app.png"><div class="t"><b>Intern – RMLNLU</b><span>इंटर्न • डेस्क कार्य</span></div><div class="bell">🔔</div></div>
+   <div class="body">
+    <div class="grid">
+     <div class="stat"><div class="n">4</div><div class="l">Assigned reviews</div><div class="lh">पढ़ने को मामले</div></div>
+     <div class="stat g"><div class="n">9</div><div class="l">Briefs submitted</div><div class="lh">आख्या जमा</div></div>
+    </div>
+    <h3>Read & brief<span class="hi">पढ़ें और आख्या लिखें</span></h3>
+    <div class="task"><div class="id">RF-UP-ALG-2026-000009 • Due 23 Dec</div><b>Read FIR + bail order, write 1-page brief</b><br>FIR व आदेश पढ़कर 1 पेज आख्या<div class="bar"><i style="width:60%"></i></div><div class="btns"><a class="b b1">Open papers<small>काग़ज़ खोलें</small></a><a class="b b2">Submit brief<small>आख्या जमा</small></a></div></div>
+    <div class="info" style="font-size:12px">Supervisor feedback • पर्यवेक्षक की राय: "Good summary — add section details." <span>(sample)</span></div>
+   </div>
+   <div class="tabs"><div class="on"><i>🏠</i>Home</div><div><i>📚</i>Projects</div><div><i>📝</i>Briefs</div><div><i>🎓</i>Certificate</div></div>
+  </div>
+
+  <!-- DISTRICT COORDINATOR -->
+  <div class="scr" id="s-dc">
+   <div class="top"><img src="/app/logo-app.png"><div class="t"><b>District Coordinator – Mathura</b><span>ज़िला समन्वयक</span></div><div class="bell">🔔<i>3</i></div></div>
+   <div class="body">
+    <div class="grid">
+     <div class="stat"><div class="n">46</div><div class="l">Registered cases</div><div class="lh">दर्ज मामले</div></div>
+     <div class="stat y"><div class="n">5</div><div class="l">Unassigned</div><div class="lh">अभी तय नहीं</div></div>
+     <div class="stat"><div class="n">11</div><div class="l">Advocates</div><div class="lh">अधिवक्ता</div></div>
+     <div class="stat"><div class="n">17</div><div class="l">Volunteers</div><div class="lh">सेवा साथी</div></div>
+    </div>
+    <h3>Needs action<span class="hi">ध्यान दें</span></h3>
+    <div class="task" style="border-left-color:var(--bad)">3 cases – no update in 15 days<br><span style="color:var(--mut);font-size:12px">15 दिन से कोई अपडेट नहीं</span></div>
+    <div class="task">5 new cases waiting for advocate<br><span style="color:var(--mut);font-size:12px">अधिवक्ता तय करना बाकी</span><div class="btns"><a class="b b1">Assign<small>तय करें</small></a></div></div>
+    <h3>Area-wise<span class="hi">थाना/क्षेत्र अनुसार</span></h3>
+    <div class="dist"><span>Kotwali</span><b>14</b></div>
+    <div class="dist"><span>Vrindavan</span><b>9</b></div>
+    <div class="dist"><span>Highway</span><b>7</b></div>
+   </div>
+   <div class="tabs"><div class="on"><i>📊</i>Overview</div><div><i>📁</i>Cases</div><div><i>👥</i>Team</div><div><i>📋</i>Reports</div></div>
+  </div>
+ </div>
+</div>
+<script>
+const S=[['login','Login (OTP)','लॉगिन'],['role','Choose role','भूमिका चुनें'],['adv','Advocate dashboard','अधिवक्ता डैशबोर्ड'],['upd','15-sec case update','15 सेकंड अपडेट'],['fam','Family / Applicant','परिवार / प्रार्थी'],['vol','Volunteer','सेवा साथी'],['int','Intern','इंटर्न'],['dc','District Coordinator','ज़िला समन्वयक']];
+const nav=document.getElementById('nav');
+S.forEach(s=>{const b=document.createElement('button');b.innerHTML='<b>'+s[1]+'</b><span>'+s[2]+'</span>';b.onclick=()=>go(s[0]);b.id='n-'+s[0];nav.appendChild(b)});
+function go(id){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById('s-'+id).classList.add('on');document.querySelectorAll('.nav button').forEach(e=>e.classList.remove('on'));document.getElementById('n-'+id).classList.add('on')}
+go('login');
+</script>
+</body>
+</html>
