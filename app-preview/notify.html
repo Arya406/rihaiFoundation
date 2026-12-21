@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rihai Foundation – Notification Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"Noto Sans Devanagari",sans-serif;background:#FBF6EF;color:#2A211D;display:flex;justify-content:center}
+.box{max-width:420px;width:100%;padding:28px 20px;text-align:center}
+img{width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px #0002}
+h1{font-size:20px;color:#7E3A2C;margin:14px 0 2px}
+h1 small{display:block;font-size:15px;color:#7A6A62;font-weight:600}
+p{font-size:13.5px;color:#7A6A62;line-height:1.6}
+button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;background:#9F4D3B;color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;margin-top:14px}
+button small{display:block;font-size:12px;font-weight:600;opacity:.85}
+button.b2{background:#fff;color:#2A211D;border:1.5px solid #EADFD3}
+#st{margin-top:16px;background:#fff;border:1px solid #EADFD3;border-radius:12px;padding:12px;font-size:13px;text-align:left;line-height:1.6}
+#tok{font-size:10.5px;word-break:break-all;color:#7A6A62;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+ <img src="/app/logo-app.png" alt="Rihai Foundation">
+ <h1>Notification Test<small>सूचना (नोटिफ़िकेशन) टेस्ट</small></h1>
+ <p>यह सिर्फ़ टेस्ट पेज है। पहले सूचना चालू कीजिए, फिर नमूना सूचना देखिए।</p>
+ <button id="on">1. Enable notifications<small>सूचना चालू करें</small></button>
+ <button id="demo" class="b2">2. Show sample: new case<small>नमूना देखें: नया मामला</small></button>
+ <div id="st">Status / स्थिति: —</div>
+ <div id="tok"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script>
+const st=document.getElementById('st'), tok=document.getElementById('tok');
+function say(t){st.innerHTML='Status / स्थिति: '+t}
+firebase.initializeApp({apiKey:"AIzaSyBqGyMFBYOWiqePk-8AJMWwo7FQ0j8tiu0",authDomain:"rihai-app.firebaseapp.com",projectId:"rihai-app",storageBucket:"rihai-app.firebasestorage.app",messagingSenderId:"532032586718",appId:"1:532032586718:web:a90e64e5855b746d00934f"});
+const VAPID="BE5siUde6SJ3dmMqoWZxozCPhvUSk1wiBIILrLIRlYkubej38mcBjl1eGrWnvyMFU73KSqpYuZRewoB5Ffjg-Ng";
+let reg=null;
+async function sw(){ if(!reg) reg=await navigator.serviceWorker.register('/app-preview/push-sw.js',{scope:'/app-preview/'}); await navigator.serviceWorker.ready; return reg; }
+document.getElementById('on').onclick=async()=>{
+  try{
+    if(!('Notification' in window)||!('serviceWorker' in navigator)){say('इस ब्राउज़र में सूचना नहीं चलती। iPhone पर पहले "Add to Home Screen" करें।');return}
+    const p=await Notification.requestPermission();
+    if(p!=='granted'){say('अनुमति नहीं मिली (blocked)। ब्राउज़र की सेटिंग में Notifications → Allow करें।');return}
+    const r=await sw();
+    const t=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:r});
+    window.__fcmToken=t; tok.style.display='block'; tok.textContent='Device token: '+t;
+    say('✔ सूचना चालू है • Notifications ON');
+  }catch(e){say('गड़बड़: '+(e&&e.message||e))}
+};
+document.getElementById('demo').onclick=async()=>{
+  if(Notification.permission!=='granted'){say('पहले बटन 1 दबाकर सूचना चालू करें।');return}
+  const r=await sw();
+  (r.active||r.waiting||r.installing).postMessage({type:'demo',payload:{notification:{title:'नया मामला मिला • New case assigned',body:'RF-UP-MTR-2026-000041 • Mathura — खोलकर देखें (नमूना)'},data:{caseId:'demo',url:'/app-preview'}}});
+  say('✔ नमूना सूचना भेजी गई — स्क्रीन पर ऊपर/कोने में देखिए।');
+};
+</script>
+</body>
+</html>
