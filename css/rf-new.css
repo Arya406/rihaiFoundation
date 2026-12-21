@@ -37,3 +37,5 @@
 
 .btn-default.rfn-2l{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.25!important;padding-top:12px!important;padding-bottom:12px!important;white-space:normal}
 .btn-default.rfn-2l span{display:block}.btn-default.rfn-2l span:first-child{font-size:16px;font-weight:600}.btn-default.rfn-2l span+span{font-family:Mukta,sans-serif;font-size:14px;font-weight:500;margin-top:2px}
+
+.rfn-nav a.rfn-dl{flex-direction:row;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 14px;text-align:left;transition:background .2s,border-color .2s}.rfn-nav a.rfn-dl:hover{background:rgba(255,255,255,.1);border-color:#fff}.rfn-nav a.rfn-dl .dl-t{display:flex;flex-direction:column;line-height:1.2}.rfn-nav a.rfn-dl .dl-ic{flex:none}

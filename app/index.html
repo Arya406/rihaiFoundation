@@ -794,6 +794,9 @@ try{if(!sessionStorage.getItem('rf_v')){sessionStorage.setItem('rf_v','1');call(
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
 route();
 })();
+
+/* Website "Download App" button lands here with ?install=1: show one clear Install card (a real tap is needed to open the install prompt). */
+(function(){try{if(!/[?&]install=1/.test(location.search))return;if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)return;var b=document.getElementById('instTop');if(!b)return;var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML='<div style="background:#fff;border-radius:18px;padding:24px 22px;max-width:340px;width:100%;text-align:center"><img src="/app/logo-app.png" alt="" style="width:84px;height:84px;border-radius:50%"><h3 style="margin:12px 0 4px">Download App</h3><p style="margin:0 0 16px;color:#556966">Rihai Foundation ऐप अपने फ़ोन में इंस्टॉल करें</p><button id="dlGo" class="btn pri" type="button">Install<span class="hi" style="display:block;opacity:.85">इंस्टॉल करें</span></button><button id="dlNo" type="button" style="all:unset;cursor:pointer;display:block;margin:14px auto 0;color:#556966">Not now · अभी नहीं</button></div>';document.body.appendChild(o);o.querySelector('#dlNo').onclick=function(){o.remove()};o.querySelector('#dlGo').onclick=function(){o.remove();b.hidden=false;b.click()}}catch(e){}})();
 </script>
 </body>
 </html>
