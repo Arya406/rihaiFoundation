@@ -92,7 +92,7 @@ input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
 .bkd{background:#fff;border:1.5px dashed #D9D2C5}
 .dside .card h3{margin:0 0 4px;font-size:19px;font-weight:800}.dside .card h3 .hi{display:block;font-size:17px;font-weight:600}
 .dside ul{margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px}
-.dside .qrimg{width:100%;max-width:300px;display:block;margin:10px auto 0;border-radius:12px}
+.dside .cp{margin-left:6px;font-size:12px;padding:3px 8px;border:1px solid #0E6B63;border-radius:8px;background:#fff;color:#0E6B63;cursor:pointer}.dside .qrimg{width:100%;max-width:300px;display:block;margin:10px auto 0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -126,6 +126,7 @@ input:focus,select:focus{outline:2px solid #0E6B63;border-color:#0E6B63}
 <div class="dwrap">
 <main id="app"></main>
 <aside class="dside">
+ <div class="card" style="text-align:center"><h3>Scan &amp; pay by UPI<span class="hi">QR स्कैन करके UPI से भेजें</span></h3><img class="qrimg" src="/images/rihai-upi-qr.png" alt="Rihai Foundation UPI QR" width="300" height="300" loading="lazy"><p style="margin:10px 0 0;font-size:14px;color:#5B5B5B">UPI ID: <b id="upiid" style="color:#222">rihaifoundation6070@aubiz</b> <button type="button" class="cp" onclick="try{navigator.clipboard.writeText('rihaifoundation6070@aubiz');this.textContent='Copied ✓'}catch(e){}">Copy</button></p><p style="margin:4px 0 0;font-size:13px;color:#5B5B5B">Any UPI app · <span style="font-family:Mukta,sans-serif">किसी भी UPI ऐप से</span></p></div>
  <div class="card"><h3>Bank transfer<span class="hi">बैंक ट्रांसफ़र</span></h3><table style="width:100%;font-size:14px;border-collapse:collapse;margin-top:6px"><tr><td style="padding:6px 0;color:#5B5B5B">Account name</td><td><b>RIHAI FOUNDATION</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Account no.</td><td><b>2602421330216894</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">IFSC</td><td><b>AUBL0004213</b></td></tr><tr><td style="padding:6px 0;color:#5B5B5B">Bank</td><td>AU Small Finance Bank</td></tr></table></div>
  <div class="card"><h3>Where your support goes<span class="hi">आपका सहयोग कहाँ लगेगा</span></h3><ul><li>Online tuition · <span style="font-family:Mukta,sans-serif">ऑनलाइन ट्यूशन</span></li><li>Books, notebooks, uniforms · <span style="font-family:Mukta,sans-serif">किताबें, कॉपियाँ, ड्रेस</span></li><li>Health camps &amp; treatment · <span style="font-family:Mukta,sans-serif">हेल्थ कैंप और इलाज</span></li></ul></div>
 </aside>
