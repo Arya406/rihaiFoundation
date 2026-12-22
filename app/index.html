@@ -200,6 +200,8 @@ input,select,textarea{border-radius:12px;background:#fff}
 </nav>
 <script src="/app/districts.js"></script>
 <script src="/app/police.js" defer></script>
+<script src="/app/idcard/qrcode.js"></script>
+<script src="/app/idcard.js"></script>
 <script>
 (function(){
 'use strict';
@@ -415,7 +417,7 @@ function logout(){S.token=null;S.user=null;store.set('rf_token',null);store.set(
 /* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
 function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
   var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
-  var same=function(a,b){return a&&b&&a.role===b.role&&!!a.admin===!!b.admin&&a.approved===b.approved&&!!a.verified===!!b.verified&&!!a.hasId===!!b.hasId&&a.name===b.name};
+  var same=function(a,b){return a&&b&&a.role===b.role&&!!a.admin===!!b.admin&&a.approved===b.approved&&!!a.verified===!!b.verified&&!!a.hasId===!!b.hasId&&a.name===b.name&&!!(a.card&&a.card.done)===!!(b.card&&b.card.done)};
   if(cached){S.user=cached;next()}else page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
   call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}
     var old=S.user;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));
@@ -636,10 +638,10 @@ function advocate(){setNav('cases');needAuth(function(){
 function volunteer(){setNav('cases');needAuth(function(){
   if(S.user.role!=='volunteer')return go(homeOf(S.user.role));
   var ok=S.user.approved===true&&!!S.user.hasId;
-  page(verifyCard(S.user)+idBox()+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
+  page(verifyCard(S.user)+idBox()+(window.RFCard?RFCard.box(S.user):'')+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;wireIdBox();
+  document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
   if(!ok)return;var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p><p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b> — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a></p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){document.getElementById('vl').textContent=P(ERR.net)})})}
@@ -776,7 +778,7 @@ function prep(file){return new Promise(function(res,rej){
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
-  if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();
+  if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();if(h.indexOf('#id/')===0&&window.RFCard)return RFCard.verify(app,decodeURIComponent(h.slice(4)),call);
   home()}
 window.addEventListener('hashchange',route);
 /* "Continue" after registration: the inline handler could not reach S (it lives inside this closure), so it did nothing. */
