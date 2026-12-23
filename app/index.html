@@ -7,7 +7,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config','G-PBBYKTL2RD',{send_page_view:false});
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBBYKTL2RD"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rihai Foundation</title>
@@ -381,7 +383,7 @@ function regForm(role){setNav('');
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if(vol||(adv&&b.idCard))S.user.hasId=true;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if(vol||(adv&&b.idCard))S.user.hasId=true;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);try{gtag('event','sign_up',{method:role,state:b.state||'',district:b.district||''})}catch(e){}go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -593,6 +595,7 @@ function newCase(){setNav('cases');needAuth(function(){
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
     var fs=DOCS.slice(0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
+      try{gtag('event','generate_lead',{case_type:b.caseType,state:b.state,district:b.district})}catch(e){}
       page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a></div>')})
     .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };

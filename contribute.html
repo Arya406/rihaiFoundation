@@ -2,6 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBBYKTL2RD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PBBYKTL2RD');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donate | सहयोग करें — Rihai Foundation</title>
 <meta name="description" content="Support children of undertrial prisoners — donate to Rihai Foundation and get an instant receipt. बंदियों के बच्चों के लिए सहयोग करें।">
@@ -242,6 +244,7 @@ function step2(){
       st.textContent='✓ Screenshot matched · स्क्रीनशॉट मिल गया';
     call({action:'donate',name:S.name,phone:S.phone,state:S.state,email:S.email,amount:S.amt,utr:u}).then(function(r){btn.disabled=false;
       if(!r.ok)return err(r.error==='dup_utr'?B('A receipt already exists for this UTR. Use "Get your receipt".','इस UTR की रसीद पहले बन चुकी है। "अपनी रसीद देखें" से निकालें।'):B('Could not save. Please try again.','सेव नहीं हो पाया, दोबारा कोशिश करें।'));
+      try{gtag('event','purchase',{currency:'INR',value:S.amt,transaction_id:u,items:[{item_name:'Donation',price:S.amt,quantity:1}],state:S.state})}catch(e){}
       showReceipt(r.receipt)}).catch(function(){btn.disabled=false;err(B('Network problem — please try again','नेटवर्क दिक्कत — दोबारा कोशिश करें'))})
     })};
 }
