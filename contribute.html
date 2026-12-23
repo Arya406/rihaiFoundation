@@ -216,12 +216,13 @@ function step1(){
 
 /* Step 2: pay by UPI, then enter UTR */
 function step2(){
-  var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+S.amt+'.00&cu=INR&tn='+encodeURIComponent('Donation Rihai Foundation');
+  var link='upi://pay?ver=01&mode=01&pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&mc=8398&am='+S.amt+'.00&cu=INR';
+  var MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var h=steps(2)+'<div class="card"><h2>'+B('Pay '+inr(S.amt)+' by UPI','UPI से '+inr(S.amt)+' भेजें')+'</h2>';
   if(!UPI_ID){h+='<div class="note">'+B('Our donation account is opening soon. Please do not send money to anyone in the name of Rihai Foundation until this page shows our official UPI.','संस्था का दान खाता जल्द खुल रहा है। जब तक इस पेज पर हमारा आधिकारिक UPI न दिखे, रिहाई फाउंडेशन के नाम पर किसी को पैसे न भेजें।')+'</div>'+
     '<button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';app.innerHTML=h;document.getElementById('bk').onclick=step1;return}
-  h+='<div class="qr"><div id="qrbox"></div><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b></div></div>'+
-  '<a class="btn g upi" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a>'+
+  h+='<div class="qr"><img src="/images/rihai-upi-qr.png" alt="Rihai Foundation UPI QR" width="240" height="240" style="display:block;margin:0 auto"><div class="mut">UPI ID: <b>'+esc(UPI_ID)+'</b> <button type="button" class="cp" data-c="'+esc(UPI_ID)+'">Copy</button></div><div class="mut" style="margin-top:6px">'+B('Scan this QR with any UPI app (PhonePe, Google Pay, Paytm, BHIM) and enter '+inr(S.amt)+'.','इस QR को किसी भी UPI ऐप (PhonePe, Google Pay, Paytm, BHIM) से स्कैन करें और '+inr(S.amt)+' डालें।')+'</div></div>'+
+  (MOB?'<a class="btn g upi" href="'+esc(link)+'">'+B('Pay with any UPI app','किसी भी UPI ऐप से भुगतान करें')+'</a><p class="mut" style="margin:6px 0 0;font-size:13px">'+B('If the app does not open or the payment fails, take a screenshot of the QR above and pay by scanning it from your UPI app’s gallery option.','अगर ऐप न खुले या भुगतान न हो, तो ऊपर वाले QR का स्क्रीनशॉट लेकर अपने UPI ऐप में गैलरी से स्कैन करके भुगतान करें।')+'</p>':'')+
   '<div class="bkd"><b>'+B('Or pay by bank transfer (NEFT / IMPS / RTGS)','या बैंक ट्रांसफ़र से भेजें (NEFT / IMPS / RTGS)')+'</b>'+
   '<table><tr><td>Account name / खाते का नाम</td><td><b>'+BANK.name+'</b></td></tr><tr><td>Account no. / खाता संख्या</td><td><b id="acn">'+BANK.ac+'</b> <button type="button" class="cp" data-c="'+BANK.ac+'">Copy</button></td></tr><tr><td>IFSC</td><td><b>'+BANK.ifsc+'</b> <button type="button" class="cp" data-c="'+BANK.ifsc+'">Copy</button></td></tr><tr><td>Bank / बैंक</td><td>'+BANK.bank+'</td></tr></table></div>'+
   '<p class="mut" style="margin-top:12px">'+B('Pay exactly '+inr(S.amt)+'. After paying, enter the 12-digit UTR / Transaction ID (UPI) or bank reference number.','ठीक '+inr(S.amt)+' ही भेजें। भुगतान के बाद UPI ऐप में दिखा 12 अंकों का UTR नंबर या बैंक ट्रांसफ़र का रेफ़रेंस नंबर नीचे लिखें।')+'</p>'+
@@ -229,7 +230,6 @@ function step2(){
   '<label>'+BL('Payment success screenshot','सफल भुगतान का स्क्रीनशॉट',1)+'</label><input id="shot" type="file" accept="image/*"><p class="mut" style="margin:6px 0 0;font-size:13px">'+B('Upload the screenshot from your UPI / bank app showing the payment as successful, with the amount and UTR.','अपने UPI / बैंक ऐप का वह स्क्रीनशॉट डालें जिसमें भुगतान सफल, राशि और UTR नंबर दिख रहे हों।')+'</p><div id="ocrst" class="mut" style="margin-top:6px;font-size:13px"></div>'+
   '<div id="err" class="err hidden"></div><button class="btn" id="sb">'+B('Download Receipt','रसीद डाउनलोड करें')+'</button><button class="btn ghost" id="bk">'+B('Back','वापस')+'</button></div>';
   app.innerHTML=h;
-  try{new QRCode(document.getElementById('qrbox'),{text:link,width:220,height:220})}catch(e){}
   [].forEach.call(app.querySelectorAll('.cp'),function(b){b.onclick=function(){var v=b.getAttribute('data-c');try{navigator.clipboard.writeText(v);b.textContent='Copied ✓'}catch(e){}}});
   document.getElementById('bk').onclick=step1;
   document.getElementById('sb').onclick=function(){var u=document.getElementById('utr').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
