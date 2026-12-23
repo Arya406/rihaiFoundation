@@ -82,7 +82,15 @@
 .home-stats .st{background:#F6F3EE;border-radius:14px;padding:14px 20px;min-width:140px}
 .home-stats .st b{display:block;font-size:28px;line-height:1.2;margin-bottom:4px;color:var(--primary-color)}
 .home-stats .st span{display:block;font-size:14px}.home-stats .st .hi{font-family:Mukta,sans-serif}
-.home-join a.jl{color:#fff;font-weight:600;text-decoration:underline}
+.home-band{background:#141414;padding:34px 0}
+.hb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.hb{text-align:center;border-right:1px solid rgba(255,255,255,.12);padding:6px 8px}.hb:last-child{border-right:0}
+.hb b{display:block;font-size:40px;line-height:1.1;color:#F2C14E;font-weight:700}
+.hb span{display:block;color:#fff;font-size:15px;margin-top:6px}.hb .hi{font-family:Mukta,sans-serif;color:#cfcfcf;font-size:15px;margin-top:2px}
+@media(max-width:767px){.hb-grid{grid-template-columns:repeat(2,1fr)}.hb{border-right:0}.hb b{font-size:32px}}
+.home-steps .approach-item,.home-join .approach-item{min-height:auto;justify-content:flex-start;gap:18px;padding:32px}
+.home-join .approach-item a.jl{position:relative;z-index:1;color:var(--primary-color);font-weight:600;text-decoration:underline;display:inline-block;margin-top:10px}
+.home-join .approach-item:hover a.jl{color:#fff}
 @media(max-width:767px){.home-hero{padding:90px 0 80px}.home-hero .page-header-box h1{font-size:34px}.home-hero .hh-hi{font-size:22px}}
 </style>
 </head>
@@ -159,6 +167,19 @@
             </div>
         </div>
     </div>
+    <!-- Stats Band Start -->
+    <div class="home-band">
+        <div class="container">
+            <div class="hb-grid">
+                <div class="hb"><b>14</b><span>States we work in</span><span class="hi">राज्यों में काम</span></div>
+                <div class="hb" data-key="cases"><b>—</b><span>Matters registered</span><span class="hi">दर्ज हुए मामले</span></div>
+                <div class="hb" data-key="advocates"><b>—</b><span>Panel advocates</span><span class="hi">जुड़े अधिवक्ता साथी</span></div>
+                <div class="hb" data-key="volunteers"><b>—</b><span>Seva Sathi volunteers</span><span class="hi">जुड़े सेवा साथी</span></div>
+                <div class="hb" data-key="trainees"><b>—</b><span>Law interns</span><span class="hi">जुड़े लॉ इंटर्न</span></div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats Band End -->
     <!-- About Start -->
     <div class="home-about" style="padding:90px 0">
         <div class="container">
@@ -170,11 +191,6 @@
                         <h2>A registered trust for legal awareness and court-case guidance<span class="sec-hi">क़ानूनी जागरूकता और कोर्ट-केस में मार्गदर्शन के लिए पंजीकृत न्यास</span></h2>
                         <p>Many families do not know the law, the court process or whom to ask. Rihai Foundation brings families, advocates and volunteers together so that every family gets the right information at the right time.</p>
                         <p style="font-family:Mukta,sans-serif">बहुत से परिवार न क़ानून जानते हैं, न कोर्ट की प्रक्रिया, न यह कि किससे पूछें। रिहाई फाउंडेशन परिवारों, अधिवक्ताओं और स्वयंसेवकों को साथ लाता है, ताकि हर परिवार को सही समय पर सही जानकारी मिले।</p>
-                    </div>
-                    <div class="home-stats">
-                        <div class="st"><b>14</b><span>States we work in</span><span class="hi">राज्यों में काम</span></div>
-                        <div class="st" data-key="advocates" hidden><b>0</b><span>Panel advocates</span><span class="hi">जुड़े अधिवक्ता साथी</span></div>
-                        <div class="st" data-key="volunteers" hidden><b>0</b><span>Seva Sathi</span><span class="hi">जुड़े सेवा साथी</span></div>
                     </div>
                     <div style="margin-top:26px"><a href="about.html" class="btn-default">About Us · हमारे बारे में</a></div>
                 </div>
@@ -194,15 +210,15 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-1">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-1">
                     <div class="approach-item-header"><div class="icon-box"><img src="images/icon-our-approach-1.svg" alt="" style="filter:brightness(0) invert(1)"></div><div class="approach-item-title"><h3>1. Tell us your problem</h3></div></div>
                     <div class="approach-item-content"><p>Call, WhatsApp or register on our app and send your papers — FIR, notice or court papers.</p><p class="hi">फ़ोन, WhatsApp या ऐप से अपनी परेशानी बताइए और काग़ज़ भेजिए — FIR, नोटिस या कोर्ट के काग़ज़।</p></div>
                 </div></div>
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-2">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-2">
                     <div class="approach-item-header"><div class="icon-box"><img src="images/icon-our-approach-2.svg" alt="" style="filter:brightness(0) invert(1)"></div><div class="approach-item-title"><h3>2. We study the papers</h3></div></div>
                     <div class="approach-item-content"><p>Our team reads the papers and explains the way forward in simple words.</p><p class="hi">हमारी टीम काग़ज़ पढ़कर आसान शब्दों में आगे का रास्ता बताती है।</p></div>
                 </div></div>
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-3">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-3">
                     <div class="approach-item-header"><div class="icon-box"><img src="images/icon-our-approach-3.svg" alt="" style="filter:brightness(0) invert(1)"></div><div class="approach-item-title"><h3>3. Discussion with an advocate</h3></div></div>
                     <div class="approach-item-content"><p>We arrange a discussion with an advocate in your district, and a local Seva Sathi can visit you.</p><p class="hi">आपके ज़िले के अधिवक्ता से चर्चा करवाते हैं, और ज़रूरत हो तो स्थानीय सेवा साथी आपके पास आ सकता है।</p></div>
                 </div></div>
@@ -223,15 +239,15 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-1">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-1">
                     <div class="approach-item-header"><div class="approach-item-title"><h3>Panel Advocate</h3></div></div>
                     <div class="approach-item-content"><p>Guide families from your own district.</p><p class="hi">पैनल अधिवक्ता — अपने ज़िले के परिवारों का मार्गदर्शन।</p><a class="jl" href="/app/#reg-advocate">Register · रजिस्टर करें →</a></div>
                 </div></div>
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-2">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-2">
                     <div class="approach-item-header"><div class="approach-item-title"><h3>Seva Sathi</h3></div></div>
                     <div class="approach-item-content"><p>Reach families near you and help with awareness.</p><p class="hi">सेवा साथी — अपने आसपास के परिवारों तक पहुँचें।</p><a class="jl" href="/app/#reg-volunteer">Register · रजिस्टर करें →</a></div>
                 </div></div>
-                <div class="col-xl-4 col-md-6"><div class="approach-item box-3">
+                <div class="col-lg-4 col-md-6"><div class="approach-item box-3">
                     <div class="approach-item-header"><div class="approach-item-title"><h3>Law Intern</h3></div></div>
                     <div class="approach-item-content"><p>Law students learn under the guidance of experienced advocates.</p><p class="hi">लॉ इंटर्न — अनुभवी अधिवक्ताओं के मार्गदर्शन में सीखिए।</p><a class="jl" href="/app/#reg-trainee">Register · रजिस्टर करें →</a></div>
                 </div></div>
@@ -304,8 +320,8 @@
  var URL='https://script.google.com/macros/s/AKfycbz5Sgzamb1lkkcXZoPViWrJaxx-MA3v3HHyVtx_Oeanv5eZ5t_Z5O9mXSh0PuXkG5Hg/exec';
  var APP='https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec?action=counts';
  var get=function(u){return fetch(u).then(function(r){return r.json();}).catch(function(){return {};});};
- Promise.all([get(URL),get(APP)]).then(function(x){var d={};['advocates','volunteers'].forEach(function(k){d[k]=Number(x[0][k]||0)+Number(x[1][k]||0);});
-  document.querySelectorAll('.st[data-key]').forEach(function(el){var n=Number(d[el.getAttribute('data-key')]||0);if(n>0){el.hidden=false;el.querySelector('b').textContent=n.toLocaleString('en-IN');}});
+ Promise.all([get(URL),get(APP)]).then(function(x){var d={};['cases','advocates','volunteers','trainees'].forEach(function(k){d[k]=Number(x[0][k]||0)+Number(x[1][k]||0);});d.cases+=Number(x[0].families||0);
+  document.querySelectorAll('.hb[data-key]').forEach(function(el){var n=Number(d[el.getAttribute('data-key')]||0);el.querySelector('b').textContent=n.toLocaleString('en-IN');});
  }).catch(function(){});
 })();
 </script>
