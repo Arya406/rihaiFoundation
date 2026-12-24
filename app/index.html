@@ -348,13 +348,13 @@ function regForm(role){setNav('');
   '<label>'+B(k('phone'))+' *</label><input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98XXXXXXXX">'+distField()+
   (adv?'<details class="opt" style="margin-top:12px;background:#F2F7F6;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['Bar Council details (optional — you can add later)','बार काउंसिल जानकारी (वैकल्पिक — बाद में भी दे सकते हैं)'])+'</summary><label>'+B(k('barState'))+'</label><select id="barState">'+stateOpts()+'</select>'+
     '<div class="row"><div><label>'+B(k('enroll'))+'</label><input id="enroll" placeholder="e.g. UP/1234/2015"></div><div><label>'+B(k('batch'))+'</label><select id="batch">'+years+'</select></div></div>'+
-    '<label>'+B(k('idcard'))+'<small>'+esc(P(k('idH')))+'</small></label><input id="idcard" type="file" accept="image/*,application/pdf"></details>':'')+
+    '<label>'+B(k('idcard'))+'<small>'+esc(P(k('idH')))+'</small></label><input id="idcard" type="file" accept="image/*,application/pdf" multiple></details>':'')+
   (tr?'<label>'+B(['College / University','कॉलेज / विश्वविद्यालय'])+' *</label><input id="college" maxlength="120">'+
     '<label>'+B(['Course and year','कोर्स और वर्ष'])+' *</label><select id="course"><option value=""></option>'+['LLB 1st year','LLB 2nd year','LLB 3rd year','BA LLB / BBA LLB 1st year','BA LLB / BBA LLB 2nd year','BA LLB / BBA LLB 3rd year','BA LLB / BBA LLB 4th year','BA LLB / BBA LLB 5th year','LLM','Other'].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>':'')+
   (vol?'<details class="opt" style="margin-top:12px;background:#F2F7F6;border-radius:12px;padding:10px"><summary style="cursor:pointer;font-weight:600">'+B(['About you (optional)','आपके बारे में (वैकल्पिक)'])+'</summary><label>'+B(k('occ'))+'</label><select id="occ"><option value=""></option>'+OCC.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select>'+
     '<label>'+B(k('skills'))+'<small>'+esc(P(k('skillsH')))+'</small></label>'+SKILLS.map(function(o){return '<label class="chk" style="margin:6px 0"><input type="checkbox" name="sk" value="'+esc(o[0])+'"> <span>'+esc(o[0])+'<span class="hi" style="display:block;opacity:.8">'+esc(o[1])+'</span></span></label>'}).join('')+
     '<label>'+B(k('hours'))+'</label><select id="hours"><option value=""></option>'+HOURS.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(P(o))+'</option>'}).join('')+'</select></details>'+
-    '<label>🪪 '+B(['Photo of your Aadhaar card or Driving licence','आधार कार्ड या ड्राइविंग लाइसेंस की फ़ोटो'])+' *<small>'+esc(P(['Required — without it you cannot become a Seva Sathi','ज़रूरी — इसके बिना आप सेवा साथी नहीं बन सकते']))+'</small></label><input id="volId" type="file" accept="image/*,application/pdf">'+agrHtml('volAg'):'')+
+    '<label>🪪 '+B(['Photo of your Aadhaar card or Driving licence','आधार कार्ड या ड्राइविंग लाइसेंस की फ़ोटो'])+' *<small>'+esc(P(['Required — without it you cannot become a Seva Sathi','ज़रूरी — इसके बिना आप सेवा साथी नहीं बन सकते']))+'</small></label><div class="mut" style="margin:2px 0">'+B(['Front side (photo & name)','आगे का हिस्सा (फ़ोटो और नाम वाला)'])+'</div><input id="volId" type="file" accept="image/*,application/pdf"><div class="mut" style="margin:8px 0 2px">'+B(['Back side (address) — if any','पीछे का हिस्सा (पता वाला) — अगर हो'])+'</div><input id="volId2" type="file" accept="image/*,application/pdf">'+agrHtml('volAg'):'')+
   (1?'<label>🔒 '+B(['Set your PIN','अपना PIN बनाएँ'])+' *<small>'+esc(P(['4–6 digits of your own choice — you will log in with it, so pick one you will remember','अपनी पसंद के 4 से 6 अंक — इसी से लॉगिन होगा, ऐसा रखें जो याद रहे']))+'</small></label><input id="npin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">'+
     '<label>🔒 '+B(['Confirm your PIN','PIN दोबारा लिखें'])+' *</label><input id="npin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">':'')+
   '<p class="mut" style="margin:12px 0 0;font-size:13px">'+esc(k('consent')[0])+' <a href="/privacy-policy" target="_blank" style="color:var(--p)">'+esc(P(k('privacy')))+'</a><span class="hi" style="display:block;opacity:.8">'+esc(k('consent')[1])+'</span></p>'+'<div id="otpBox" hidden style="background:#E9F7F4;border-radius:14px;padding:12px;margin-top:12px"><p style="margin:0 0 6px">💬 '+B(['A code (OTP) is coming to your mobile number by SMS. Enter it here. If it does not come, press the button below to get it by phone call.','आपके मोबाइल नंबर पर SMS से एक कोड (OTP) आ रहा है। उसे यहाँ डालें। अगर न आए, तो नीचे का बटन दबाकर फ़ोन कॉल से कोड पाएँ।'])+'</p><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" style="letter-spacing:6px;font-size:22px;text-align:center"><button class="btn ghost" type="button" id="resend" disabled>'+esc(P(['Code not received? Get it by phone call','कोड नहीं आया? फ़ोन कॉल से कोड पाएँ']))+'</button></div>'+
@@ -371,11 +371,11 @@ function regForm(role){setNav('');
     if(!b.phone)return showErr(P(ERR.bad_phone));
     var btn=document.getElementById('sb'),p=Promise.resolve();
     if(adv){b.barState=val('barState');b.enrollment=val('enroll');b.batchYear=val('batch');
-      var f=document.getElementById('idcard').files[0];if(f)p=prep(f).then(function(x){b.idCard=x})}
+      var fs=[].slice.call(document.getElementById('idcard').files);if(fs.length)p=prepMany(fs).then(function(x){b.idCard=x})}
     if(vol){b.occupation=val('occ');b.skills=[].map.call(document.querySelectorAll('[name=sk]:checked'),function(x){return x.value}).join('; ');b.hours=val('hours');
       var vf=document.getElementById('volId').files[0];if(!vf)return showErr(P(['Please add a photo of your Aadhaar card or Driving licence','कृपया आधार कार्ड या ड्राइविंग लाइसेंस की फ़ोटो लगाएँ']));
       if(!document.getElementById('volAg').checked)return showErr(P(['Please tick the Seva Sathi agreement','कृपया सेवा साथी अनुबंध पर सहमति का निशान लगाएँ']));
-      b.agree=true;p=prep(vf).then(function(x){b.idCard=x});
+      b.agree=true;var vf2=document.getElementById('volId2').files[0];p=prepMany(vf2?[vf,vf2]:[vf]).then(function(x){b.idCard=x});
 }
     var sendOtp=function(){busy(btn,true);return call({action:'sendOtp',phone:b.phone,voice:!!OTP.voice}).then(function(r){busy(btn,false);if(!r.ok){showErr(errMsg(r.error));return false}if(r.otpOff){OTP.off=true;return true}
       try{call({action:'track',event:'otpsent',src:SRC})}catch(e){}OTP.s=r.session;var bx=document.getElementById('otpBox');bx.hidden=false;bx.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('otp').focus();btn.innerHTML=B(['Verify code & register','कोड जाँचें और रजिस्टर करें']);
@@ -615,17 +615,17 @@ function agrHtml(id){return '<details style="margin-top:12px;background:#F2F7F6;
 /* ID card photo — advocates and volunteers can add or replace it any time from their home page. */
 function idBox(){var u=S.user;if(!u||(u.role!=='advocate'&&u.role!=='volunteer'))return '';var adv=u.role==='advocate',has=!!u.hasId;
   var t=adv?['Bar Council ID card','बार काउंसिल ID कार्ड']:['Your photo ID card','आपका फ़ोटो पहचान पत्र'];
-  var h=adv?['Take a clear photo of your Bar Council ID card and upload it here. Your enrolment is completed only after this.','अपने बार काउंसिल ID कार्ड की साफ़ फ़ोटो खींचकर यहाँ अपलोड करें। इसके बाद ही आपका एनरोलमेंट पूरा होगा।']:['Upload a clear photo of your Aadhaar card or Driving licence. You become a Seva Sathi only after this.','अपने आधार कार्ड या ड्राइविंग लाइसेंस की साफ़ फ़ोटो अपलोड करें। इसके बिना आप सेवा साथी नहीं बन सकते।'];
+  var h=adv?['Take a clear photo of your Bar Council ID card and upload it here. Your enrolment is completed only after this.','अपने बार काउंसिल ID कार्ड की साफ़ फ़ोटो खींचकर यहाँ अपलोड करें। इसके बाद ही आपका एनरोलमेंट पूरा होगा।']:['Upload a clear photo of your Aadhaar card or Driving licence — you can pick both front and back photos together. You become a Seva Sathi only after this.','अपने आधार कार्ड या ड्राइविंग लाइसेंस की साफ़ फ़ोटो अपलोड करें — आगे और पीछे दोनों फ़ोटो एक साथ चुन सकते हैं। इसके बिना आप सेवा साथी नहीं बन सकते।'];
   return '<div class="card" id="idc" style="border:2px solid '+(has?'#9DBB6B;background:#F4F9EC':'#E8B04B;background:#FFF8EA')+'"><div class="lbl">🪪 '+esc(P(t))+'</div>'+
   (has?'<p style="margin:0 0 6px">✅ '+B(['ID card received. Thank you!','ID कार्ड मिल गया है। धन्यवाद!'])+'</p>':'<p style="margin:0 0 6px">'+B(h)+'</p>')+
   (adv?'<label>'+B(k('enroll'))+'</label><input id="idEn" placeholder="e.g. UP/1234/2015">':(has?'':agrHtml('idAg')))+
-  '<label class="btn pri" style="display:block;text-align:center;cursor:pointer;margin-top:10px">📷 '+B(has?['Upload a new photo','नई फ़ोटो अपलोड करें']:['Take / choose photo and upload','फ़ोटो खींचें / चुनें और अपलोड करें'])+'<input id="idF" type="file" accept="image/*,application/pdf" hidden></label>'+
+  '<label class="btn pri" style="display:block;text-align:center;cursor:pointer;margin-top:10px">📷 '+B(has?['Upload a new photo','नई फ़ोटो अपलोड करें']:['Take / choose photo and upload','फ़ोटो खींचें / चुनें और अपलोड करें'])+'<input id="idF" type="file" accept="image/*,application/pdf" multiple hidden></label>'+
   '<div class="err" id="idErr" hidden></div></div>'}
-function wireIdBox(){var f=document.getElementById('idF');if(!f)return;f.onchange=function(){var x=f.files[0];if(!x)return;var box=document.getElementById('idc'),er=document.getElementById('idErr');er.hidden=true;
+function wireIdBox(){var f=document.getElementById('idF');if(!f)return;f.onchange=function(){var xs=[].slice.call(f.files);var x=xs[0];if(!x)return;var box=document.getElementById('idc'),er=document.getElementById('idErr');er.hidden=true;
   var ag=document.getElementById('idAg');if(ag&&!ag.checked){f.value='';er.textContent=P(['Please tick the agreement first','पहले अनुबंध पर सहमति का निशान लगाएँ']);er.hidden=false;return}
   var lb=f.parentNode;lb.style.opacity='.6';lb.firstChild.textContent='⏳ ';
   var b={action:'uploadId',token:S.token,agree:!!ag};var en=document.getElementById('idEn');if(en&&en.value.trim())b.enrollment=en.value.trim();
-  prep(x).then(function(d){b.idCard=d;return call(b)}).then(function(r){if(!r.ok){lb.style.opacity='1';er.textContent=errMsg(r.error);er.hidden=false;return}
+  prepMany(xs).then(function(d){b.idCard=d;return call(b)}).then(function(r){if(!r.ok){lb.style.opacity='1';er.textContent=errMsg(r.error);er.hidden=false;return}
     S.user.hasId=true;store.set('rf_user',JSON.stringify(S.user));box.outerHTML=idBox();wireIdBox()}).catch(function(e){lb.style.opacity='1';er.textContent=e&&e.message==='big'?P(ERR.big):P(ERR.net);er.hidden=false})}}
 function advocate(){setNav('cases');needAuth(function(){
   if(S.user.role!=='advocate')return go('#cases');
@@ -778,6 +778,15 @@ function prep(file){return new Promise(function(res,rej){
   if(!/^image\//.test(file.type))return rej(new Error('big'));
   var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,w=img.width,h=img.height,s=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res({name:(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)})};
   img.onerror=function(){rej(new Error('big'))};img.src=u})}
+
+/* ID card: several photos (front + back) are joined one below the other into a single image, so both sides reach the team. */
+function prepMany(files){files=files.filter(Boolean);if(files.length<2)return prep(files[0]);
+  var imgs=files.filter(function(f){return /^image\//.test(f.type)});if(imgs.length<2)return prep(imgs[0]||files[0]);
+  return Promise.all(imgs.slice(0,3).map(function(f){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){res(im)};im.onerror=function(){rej(new Error('big'))};im.src=u})})).then(function(list){
+    var W=1400,hs=list.map(function(im){var s=Math.min(1,W/im.width);return {im:im,w:Math.round(im.width*s),h:Math.round(im.height*s)}});
+    var H=hs.reduce(function(a,x){return a+x.h+12},0);var sc=Math.min(1,2600/H);var c=document.createElement('canvas');c.width=Math.round(Math.max.apply(null,hs.map(function(x){return x.w}))*sc);c.height=Math.round(H*sc);
+    var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);var y=0;hs.forEach(function(x){g.drawImage(x.im,0,y,Math.round(x.w*sc),Math.round(x.h*sc));y+=Math.round((x.h+12)*sc);try{URL.revokeObjectURL(x.im.src)}catch(e){}});
+    return {name:'id-front-back.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)}})}
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
