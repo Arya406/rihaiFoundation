@@ -58,8 +58,11 @@ var U={
  listen:['सुन रहे हैं… बोलिए','Listening… please speak','સાંભળી રહ્યા છીએ… બોલો'],
  novoice:['इस ब्राउज़र में बोलने की सुविधा नहीं है। अपने फ़ोन के कीबोर्ड का माइक दबाकर बोलें या लिख दें।','This browser does not support speaking. Use the mic on your phone keyboard, or type.','આ બ્રાઉઝરમાં બોલવાની સુવિધા નથી. તમારા ફોનના કીબોર્ડનું માઇક દબાવીને બોલો અથવા લખો.'],
  nomic:['आवाज़ नहीं मिल पाई। माइक की अनुमति देखें और फिर बोलें, या लिख दें।','No voice was received. Check microphone permission and try again, or type.','અવાજ મળ્યો નહીં. માઇકની પરવાનગી તપાસીને ફરી બોલો, અથવા લખો.'],
+ c_s:['आपकी आवाज़ को लिखने का काम आपका ब्राउज़र करेगा। इसमें आवाज़ गूगल या ऐपल जैसी कंपनी की सेवा को जा सकती है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या ओटीपी बोलकर न दें। शुरू करने के लिए हरा बटन दबाइए।','Your browser will turn your voice into text. The audio may go to the service of a company such as Google or Apple. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs. Press the green button to start.',''],
+ noread:['इस भाषा में पढ़कर सुनाने की आवाज़ आपके फ़ोन में नहीं है।','Your phone has no voice for reading this language aloud.',''],hear:['सुनें / रोकें','Listen / stop',''],hear2:['सवाल फिर सुनें','Hear the question again',''],gok:['सही है, आगे','Correct, next',''],gagain:['फिर से बोलें','Speak again',''],gskip:['छोड़ें','Skip',''],gquit:['बंद करें','Close',''],
+ sp_sub:['पढ़ना-लिखना ज़रूरी नहीं। पेज सवाल पूछेगा, आप बोलकर जवाब दीजिए।','No reading or writing needed. The page asks, you answer by speaking.',''],
  c_t:['बोलने से पहले','Before you speak','બોલતાં પહેલાં'],
- c_b:['आपकी आवाज़ को लिखावट में बदलने का काम आपका ब्राउज़र करता है। इसके लिए ब्राउज़र आवाज़ अपनी कंपनी (जैसे Google या Apple) की सेवा को भेज सकता है। रिहाई फाउंडेशन को आपकी आवाज़ नहीं मिलती। आधार नंबर, बैंक खाता नंबर, पासवर्ड या OTP बोलकर न दें।','Your browser turns your voice into text. To do this it may send the audio to its own company\'s service (such as Google or Apple). Rihai Foundation does not receive your voice. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs.','તમારા અવાજને લખાણમાં બદલવાનું કામ તમારું બ્રાઉઝર કરે છે. આ માટે બ્રાઉઝર અવાજ પોતાની કંપની (જેમ કે Google અથવા Apple)ની સેવાને મોકલી શકે છે. રિહાઈ ફાઉન્ડેશનને તમારો અવાજ મળતો નથી. આધાર નંબર, બૅંક ખાતા નંબર, પાસવર્ડ કે OTP બોલીને ન આપો.'],
+ c_b:['आपकी आवाज़ को लिखावट में बदलने का काम आपका ब्राउज़र करता है। इसके लिए ब्राउज़र आवाज़ अपनी कंपनी (जैसे Google या Apple) की सेवा को भेज सकता है। रिहाई फाउंडेशन को आपकी आवाज़ नहीं मिलती। सवाल और आवेदन पढ़कर सुनाने का काम भी ब्राउज़र करता है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या OTP बोलकर न दें।','Your browser turns your voice into text. To do this it may send the audio to its own company\'s service (such as Google or Apple). Rihai Foundation does not receive your voice. Reading questions and the application aloud is also done by the browser. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs.','તમારા અવાજને લખાણમાં બદલવાનું કામ તમારું બ્રાઉઝર કરે છે. આ માટે બ્રાઉઝર અવાજ પોતાની કંપની (જેમ કે Google અથવા Apple)ની સેવાને મોકલી શકે છે. રિહાઈ ફાઉન્ડેશનને તમારો અવાજ મળતો નથી. આધાર નંબર, બૅંક ખાતા નંબર, પાસવર્ડ કે OTP બોલીને ન આપો.'],
  yes:['ठीक है, बोलना शुरू करें','I agree, start speaking','બરાબર, બોલવાનું શરૂ કરો'],
  no:['नहीं, मैं लिखूँगा/लिखूँगी','No, I will type','ના, હું લખીશ'],
  mix:['आपकी लिखी बात वैसी ही जाएगी जैसी आपने लिखी है, उसका अनुवाद नहीं होता। चाहें तो वह हिस्सा आवेदन की भाषा में लिखें।','What you typed goes in as you typed it; it is not translated. You may rewrite that part in the language of the application.','તમે લખેલી વાત જેમ છે તેમ જ જશે, તેનું ભાષાંતર થતું નથી. ઇચ્છો તો તે ભાગ અરજીની ભાષામાં લખો.'],
@@ -80,7 +83,7 @@ function two(a){ // English on top, local language below
 function put(e,a){e.textContent='';e.appendChild(two(a));}
 function say(k,where){var m=$(where||'msg');m.textContent=k?(U[k]?u(k):k):'';m.hidden=!k;}
 function stateT(){var i=$('state').value;return i===''?null:R.ST[+i];}
-function show(id){['s1','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
+function show(id){['s1','g','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});document.body.classList.toggle('gm',id==='g');var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
 
 /* ---------- screen text ---------- */
 function paint(){
@@ -323,6 +326,103 @@ function talk(i,b,m){
  try{r.start();}catch(e){rec=null;say('nomic',m);}
 }
 
+
+/* ---------- guided voice mode: the page asks one question at a time, aloud, and writes down the spoken answer ---------- */
+var GP={"bn": ["আপনার কী কাজ, বলুন", "আপনি কি এই আবেদনটি চান", "আপনার রাজ্যের নাম বলুন", "আপনার জেলার নাম বলুন", "আপনার আবেদন তৈরি হয়েছে"], "as": ["আপোনাক কি কামৰ বাবে আবেদন লাগে, কওক", "আপোনাক এই আবেদনখন লাগে নেকি", "আপোনাৰ ৰাজ্যৰ নাম কওক", "আপোনাৰ জিলাৰ নাম কওক", "আপোনাৰ আবেদন সাজু হৈছে"], "mr": ["तुमचे काय काम आहे ते सांगा", "तुम्हाला हाच अर्ज हवा आहे का", "तुमच्या राज्याचे नाव सांगा", "तुमच्या जिल्ह्याचे नाव सांगा", "तुमचा अर्ज तयार आहे"], "ne": ["तपाईंलाई के काम छ, भन्नुहोस्", "के तपाईंलाई यही निवेदन चाहिएको हो", "आफ्नो राज्यको नाम भन्नुहोस्", "आफ्नो जिल्लाको नाम भन्नुहोस्", "तपाईंको निवेदन तयार भयो"], "pa": ["ਤੁਹਾਨੂੰ ਕੀ ਕੰਮ ਹੈ, ਦੱਸੋ", "ਕੀ ਤੁਹਾਨੂੰ ਇਹੀ ਅਰਜ਼ੀ ਚਾਹੀਦੀ ਹੈ", "ਆਪਣੇ ਰਾਜ ਦਾ ਨਾਮ ਦੱਸੋ", "ਆਪਣੇ ਜ਼ਿਲ੍ਹੇ ਦਾ ਨਾਮ ਦੱਸੋ", "ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਤਿਆਰ ਹੈ"], "or": ["ଆପଣଙ୍କର କ'ଣ କାମ ଅଛି, କୁହନ୍ତୁ", "ଆପଣଙ୍କୁ ଏହି ଆବେଦନ ଦରକାର କି", "ଆପଣଙ୍କ ରାଜ୍ୟର ନାମ କୁହନ୍ତୁ", "ଆପଣଙ୍କ ଜିଲ୍ଲାର ନାମ କୁହନ୍ତୁ", "ଆପଣଙ୍କ ଆବେଦନ ପ୍ରସ୍ତୁତ ହୋଇଗଲା"], "ta": ["உங்களுக்கு என்ன வேண்டும், சொல்லுங்கள்", "இந்த விண்ணப்பம்தான் வேண்டுமா", "உங்கள் மாநிலத்தின் பெயரைச் சொல்லுங்கள்", "உங்கள் மாவட்டத்தின் பெயரைச் சொல்லுங்கள்", "உங்கள் விண்ணப்பம் தயார்"], "te": ["మీకు ఏ పని కావాలో చెప్పండి", "మీకు ఈ దరఖాస్తే కావాలా", "మీ రాష్ట్రం పేరు చెప్పండి", "మీ జిల్లా పేరు చెప్పండి", "మీ దరఖాస్తు సిద్ధంగా ఉంది"], "kn": ["ನಿಮಗೆ ಏನು ಬೇಕು ಹೇಳಿ", "ನಿಮಗೆ ಇದೇ ಅರ್ಜಿ ಬೇಕೇ", "ನಿಮ್ಮ ರಾಜ್ಯದ ಹೆಸರು ಹೇಳಿ", "ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಹೆಸರು ಹೇಳಿ", "ನಿಮ್ಮ ಅರ್ಜಿ ಸಿದ್ಧವಾಗಿದೆ"], "ml": ["നിങ്ങൾക്ക് എന്താണ് വേണ്ടതെന്ന് പറയൂ", "ഈ അപേക്ഷയാണോ വേണ്ടത്", "നിങ്ങളുടെ സംസ്ഥാനത്തിന്റെ പേര് പറയൂ", "നിങ്ങളുടെ ജില്ലയുടെ പേര് പറയൂ", "നിങ്ങളുടെ അപേക്ഷ തയ്യാറായി"], "ur": ["آپ کو کیا کام ہے، بتائیے", "کیا آپ کو یہی درخواست چاہیے", "اپنی ریاست کا نام بتائیے", "اپنے ضلع کا نام بتائیے", "آپ کی درخواست تیار ہے"], "mai": ["अहाँकेँ की काज अछि, कहू", "की अहाँकेँ यैह आवेदन चाही", "अपन राज्यक नाम कहू", "अपन जिलाक नाम कहू", "अहाँक आवेदन तैयार अछि"], "kok": ["तुमकां कितें काम आसा तें सांगात", "तुमकां होच अर्ज जाय काय", "तुमच्या राज्याचें नांव सांगात", "तुमच्या जिल्ल्याचें नांव सांगात", "तुमचो अर्ज तयार जाला"], "sa": ["भवतः किं कार्यम् अस्ति, वदतु", "किम् इदमेव आवेदनम् आवश्यकम्", "स्वराज्यस्य नाम वदतु", "स्वजनपदस्य नाम वदतु", "भवतः आवेदनं सिद्धम्"], "sd": ["توهان کي ڪهڙو ڪم آهي، ٻڌايو", "ڇا توهان کي هيءَ درخواست گهرجي", "پنهنجي رياست جو نالو ٻڌايو", "پنهنجي ضلعي جو نالو ٻڌايو", "توهان جي درخواست تيار آهي"], "doi": ["तुसेंगी केह् कम्म ऐ, दस्सो", "के तुसेंगी इ'यै अर्जी चाहिदी ऐ", "अपने राज दा नां दस्सो", "अपने जिले दा नां दस्सो", "तुंदी अर्जी त्यार ऐ"]};
+var GQ={need:['आपको क्या काम है? बोलकर बताइए','What do you need? Please say it','તમારે શું કામ છે? બોલીને જણાવો'],pick:['क्या आपको यही आवेदन चाहिए?','Is this the application you need?','શું તમારે આ જ અરજી જોઈએ છે?'],
+ state:['आप किस राज्य से हैं?','Which state are you from?','તમે કયા રાજ્યના છો?'],district:['आपका ज़िला कौन सा है?','Which is your district?','તમારો જિલ્લો કયો છે?'],
+ name:['आपका पूरा नाम क्या है?','What is your full name?','તમારું પૂરું નામ શું છે?'],father:['आपके पिता या पति का नाम क्या है?','What is your father\'s or husband\'s name?','તમારા પિતા અથવા પતિનું નામ શું છે?'],
+ address:['आपका पूरा पता क्या है?','What is your full address?','તમારું પૂરું સરનામું શું છે?'],mobile:['आपका मोबाइल नंबर क्या है?','What is your mobile number?','તમારો મોબાઇલ નંબર શું છે?'],
+ age:['आपकी उम्र कितने साल है?','How old are you?','તમારી ઉંમર કેટલા વર્ષ છે?'],income:['आपके परिवार की साल भर की कमाई कितनी है?','What is your family\'s yearly income?','તમારા કુટુંબની વાર્ષિક આવક કેટલી છે?'],
+ detail:['पूरी बात बताइए, क्या हुआ?','Please tell the full details','આખી વાત જણાવો, શું થયું?'],request:['आप अधिकारी से क्या चाहते हैं?','What do you want the officer to do?','તમે અધિકારી પાસે શું ઇચ્છો છો?'],
+ toany:['किस अधिकारी या दफ़्तर को लिखना है?','Which officer or office is it for?','કયા અધિકારી અથવા કચેરીને લખવાનું છે?'],subject:['एक लाइन में बताइए, किस बारे में है?','In one line, what is it about?','એક લીટીમાં જણાવો, શેના વિશે છે?'],
+ enc:['कौन से काग़ज़ साथ लगाएँगे? उन पर छूइए','Which papers will you attach? Tap them','કયા કાગળો જોડશો? તેના પર અડો']};
+var GU={listen:['सुन रहे हैं… बोलिए','Listening… please speak'],tap:['माइक दबाकर बोलिए','Tap the mic and speak'],more:['और बोलना हो तो माइक फिर दबाइए','Tap the mic again to add more'],
+ ten:['मोबाइल नंबर 10 अंकों का होना चाहिए। फिर से बोलिए।','The mobile number must have 10 digits. Please say it again.'],date:['तारीख़ समझ नहीं आई। नीचे छूकर चुनिए।','The date was not clear. Please pick it below.'],
+ st:['राज्य समझ नहीं आया। फिर से बोलिए या नीचे से चुनिए।','The state was not clear. Say it again or pick it below.'],opt:['नीचे से एक चुनिए','Choose one below'],nohear:['आवाज़ नहीं आई। माइक दबाकर फिर से बोलिए।','No voice was heard. Tap the mic and speak again.']};
+var gs=[],gi=0,gtok=0,DG=[0x966,0x9e6,0xa66,0xae6,0xb66,0xbe6,0xc66,0xce6,0xd66,0x660,0x6f0,0x1c50,0xabf0],AND=/Android/i.test(navigator.userAgent);
+function digits(s){return s.replace(/\p{Nd}/gu,function(c){var n=c.codePointAt(0);for(var i=0;i<DG.length;i++)if(n>=DG[i]&&n<DG[i]+10)return String(n-DG[i]);return c;});}
+function voice(l){if(!window.speechSynthesis)return null;var p=LG[l][3].slice(0,l==='kok'||l==='mai'||l==='doi'||l==='brx'||l==='mni'||l==='sat'?3:2).toLowerCase(),v=speechSynthesis.getVoices().filter(function(x){var a=x.lang.toLowerCase().replace('_','-').split('-')[0];return a===p;});
+ v.sort(function(a,b){return (b.localService?1:0)-(a.localService?1:0)+((/in$/i.test(b.lang)?.5:0)-(/in$/i.test(a.lang)?.5:0));});return v[0]||null;}
+function hush(){if(window.speechSynthesis)speechSynthesis.cancel();}
+function utter(t,l){return new Promise(function(ok){var v=voice(l);if(!v||!t){ok(false);return;}var x=new SpeechSynthesisUtterance(t.replace(/[()\/_]+/g,' ')),done=false;x.voice=v;x.lang=v.lang.replace('_','-');x.rate=.92;
+ function e(){if(!done){done=true;ok(true);}}x.onend=e;x.onerror=e;setTimeout(e,2500+t.length*130);speechSynthesis.speak(x);});}
+function gq(k){if(GQ[k])return GQ[k];var d=R.F[k];return [d[1]+' बताइए','Please tell: '+d[2],d[3]+' જણાવો'];}
+function spoken(k){ // [text, language]; Hindi is used where the phone has no voice for the chosen language
+ if(spk in IX){return [gq(k)[IX[spk]],spk];}
+ if(voice(spk)&&TL[spk]&&GP[spk]){var i=['need','pick','state','district'].indexOf(k),P=TL[spk];if(i>=0)return [GP[spk][i],spk];var x=P[(typeof LB!=='undefined'&&LB[k])||k];if(x)return [x+'?',spk];}
+ return [gq(k)[0],'hi'];}
+function gsay(a){$('gMsg').textContent='';if(a)$('gMsg').appendChild(two([a[0],a[1],a[0]]));}
+function gstart(){need(spk).catch(function(){}).then(function(){setDoc(spk);picked=false;vals={};typed='';cur=null;blocks=null;gs=['need'];gi=0;show('g');gask();});}
+function gopt(b){$('gOpts').appendChild(b);}
+function bigbtn(a,c,f){var b=el('button','go '+c);b.type='button';b.appendChild(two(a));b.onclick=f;return b;}
+function gtype(k){return k==='need'?'area':k==='pick'||k==='enc'||k==='state'?k:k==='district'?'text':R.F[k][0];}
+function gask(){
+ window.scrollTo({top:0});
+ var k=gs[gi],t=gtype(k),me=++gtok;if(rec)rec.abort();hush();
+ $('gNo').textContent=cur&&gs.length>3?(gi+1)+' / '+gs.length:'';put($('gQ'),gq(k));$('gOpts').textContent='';gsay(null);
+ var a=$('gAns'),d=$('gDate'),mult=t==='area';
+ a.hidden=!(t==='text'||t==='area'||t==='num'||t==='tel');d.hidden=t!=='date';a.rows=mult?3:1;a.value=k==='need'?typed:(vals[k]||'');d.value=vals[k]||'';
+ $('gMic').hidden=t==='enc'||t==='pick'||k==='acno';$('gBack').hidden=gi===0;$('gSkip').hidden=k==='need'||k==='pick'||k==='state';$('gOk').hidden=t==='pick';$('gAgain').hidden=t==='pick'||t==='enc';
+ if(k==='pick'){var m=match(typed).slice(0,2),gen=R.T[R.T.length-1];if(!m.length)m=[gen];else if(m.indexOf(gen)<0)m.push(gen);m.forEach(function(x,i){gopt(bigbtn(x.n,i?'alt':'gold',function(){gpick(x);}));});}
+ if(t==='state'){var s=el('select');s.id='gState';s.setAttribute('aria-label','State / राज्य');Array.prototype.forEach.call($('state').options,function(o){s.appendChild(o.cloneNode(true));});s.value=$('state').value;s.onchange=function(){$('state').value=s.value;};gopt(s);}
+ if(t==='select')R.F[k][4].forEach(function(o,i){gopt(bigbtn(o,String(vals[k])===String(i)?'gold':'alt',function(){vals[k]=String(i);gnext();}));});
+ if(k==='enc'){vals.enc=vals.enc||{};cur.d.split(' ').forEach(function(e){var b=bigbtn(R.D[e],vals.enc[e]?'gold':'alt',function(){vals.enc[e]=!vals.enc[e];b.className='go '+(vals.enc[e]?'gold':'alt');b.setAttribute('aria-pressed',!!vals.enc[e]);});gopt(b);});}
+ var s2=spoken(k),line=s2[0];
+ if(k==='pick'){var f=match(typed)[0]||R.T[R.T.length-1];line=((s2[1] in IX)?f.n[IX[s2[1]]]:(TL[spk][f.id]||''))+'. '+line;}
+ utter(line,s2[1]).then(function(){if(me!==gtok)return;var has=k==='need'?typed:vals[k];if(!$('gMic').hidden&&!has)glisten();else if(!$('gMic').hidden)gsay(mult?GU.more:GU.tap);});
+}
+function glisten(){
+ var k=gs[gi],t=gtype(k),me=gtok,a=$('gAns'),b=$('gMic');hush();
+ if(!SR){gsay([U.novoice[0],U.novoice[1]]);a.focus();return;}
+ if(rec){rec.stop();return;}
+ var add=t==='area'&&a.value.trim(),r=rec=new SR(),got='',err='';r.lang=LG[spk][3];r.interimResults=true;r.maxAlternatives=1;r.continuous=t==='area'&&!AND;
+ r.onstart=function(){b.classList.add('on');gsay(GU.listen);};
+ r.onresult=function(e){if(me!==gtok)return;got='';for(var q=0;q<e.results.length;q++)got+=(got?' ':'')+e.results[q][0].transcript.trim();if(!a.hidden){a.value=(add?add+' ':'')+got;gkeep();}else gsay([got,got]);};
+ r.onerror=function(e){err=e.error;};
+ r.onend=function(){rec=null;b.classList.remove('on');if(me!==gtok)return;
+  if(!got){gsay(err==='language-not-supported'?[U.nolang[0],U.nolang[1]]:GU.nohear);return;}
+  gheard(k,t,got);};
+ try{r.start();}catch(e){rec=null;gsay(GU.tap);}
+}
+function gkeep(){var k=gs[gi],v=$('gAns').value;if(k==='need')typed=v;else vals[k]=v;}
+function fdate(s){ // understands 5/12/2025 and "5 December 2025" with month names of the chosen language
+ s=digits(s);var m=/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4})/.exec(s),y,mo,d;
+ if(m){d=+m[1];mo=+m[2];y=+m[3];}else{var yy=/(19|20)\d\d/.exec(s),dd=/(?:^|\D)(\d{1,2})(?!\d)/.exec(s);if(!yy||!dd)return '';y=+yy[0];d=+dd[1];var n=norm(s);
+  [spk,'hi','en'].some(function(l){for(var i=0;i<12;i++){var w='';try{w=norm(new Intl.DateTimeFormat(l,{month:'long'}).format(new Date(2024,i,15)));}catch(e){}if(w&&!/\d/.test(w)&&(n.indexOf(w)>=0||(w.length>4&&n.indexOf(w.slice(0,4))>=0))){mo=i+1;return true;}}});}
+ if(!mo||mo>12||d<1||d>31)return '';var x=new Date(y,mo-1,d);return x.getMonth()===mo-1?y+'-'+('0'+mo).slice(-2)+'-'+('0'+d).slice(-2):'';
+}
+function fstate(s){var n=' '+norm(s)+' ',al={'यूपी':25,'up':25,'u p':25,'एमपी':12,'mp':12,'m p':12,'uttaranchal':26,'orissa':18,'उड़ीसा':18,'bengal':27,'बंगाल':27,'pondicherry':35,'kashmir':32,'कश्मीर':32,'तमिल नाडु':22,'tamilnadu':22},best=-1,len=0;
+ R.ST.forEach(function(t,i){var c=t.slice();if(TL[spk]&&TL[spk].states)c.push(TL[spk].states[i]);c.forEach(function(w){w=norm(w);if(n.indexOf(w)>=0&&w.length>len){best=i;len=w.length;}});});
+ if(best<0)Object.keys(al).some(function(w){if(n.indexOf(' '+norm(w)+' ')>=0){best=al[w];return true;}});return best;}
+function gheard(k,t,got){
+ var a=$('gAns');
+ if(t==='tel'){var x=digits(a.value).replace(/\D/g,'');if(x.length>10)x=x.replace(/^(91|0)/,'');a.value=x;gkeep();if(!/^[6-9]\d{9}$/.test(x)){gsay(GU.ten);utter(GU.ten[spk==='en'?1:0],spk==='en'?'en':'hi');return;}}
+ else if(t==='num'){var n=digits(got).replace(/(\d)[ ,](?=\d)/g,'$1').match(/\d+/);if(n){a.value=n[0];gkeep();}}
+ else if(t==='date'){var f=fdate(got);if(!f){gsay(GU.date);utter(GU.date[spk==='en'?1:0],spk==='en'?'en':'hi');return;}$('gDate').value=f;vals[k]=f;}
+ else if(t==='state'){var i=fstate(got);if(i<0){gsay(GU.st);utter(GU.st[spk==='en'?1:0],spk==='en'?'en':'hi');return;}$('state').value=i;$('gState').value=i;gsay([R.ST[i][0],R.ST[i][1]]);}
+ else if(t==='select'){var tk=norm(got).split(' '),bi=-1,bs=0;R.F[k][4].forEach(function(o,i){var w=[o[0],o[1],o[2]];var c=TL[spk]&&OP[k]&&TL[spk][OP[k]+i];if(c)w.push(c);var sc=0;norm(w.join(' ')).split(' ').forEach(function(y){if(y.length>2&&tk.indexOf(y)>=0)sc++;});if(sc>bs){bs=sc;bi=i;}});
+  if(bi<0){gsay(GU.opt);return;}vals[k]=String(bi);Array.prototype.forEach.call($('gOpts').children,function(b,i){b.className='go '+(i===bi?'gold':'alt');});}
+ else if(t==='area')gsay(GU.more);
+ $('gOk').focus({preventScroll:true});
+ var back=a.hidden?'':a.value;if(back&&t!=='area')utter(t==='tel'?back.split('').join(' '):back,spk);
+}
+function gpick(t){cur=t;prefill(t);var f=['need','pick','state','district'];t.f.split(' ').forEach(function(x){var k=x.replace('*','');if(k==='rel'){if(doc in IX)f.push(k);}else if(/\*$/.test(x)||k==='mobile')f.push(k);});if(t.d)f.push('enc');
+ vals.today=new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2)+'-'+('0'+new Date().getDate()).slice(-2);gs=f;gi=2;gask();}
+function gnext(){
+ var k=gs[gi];if(rec)rec.abort();
+ if(k==='need'){typed=$('gAns').value.trim();if(!typed){gsay(GU.tap);return;}gs=['need','pick'];}
+ if(k==='state'&&$('state').value===''){gsay(GU.st);return;}
+ if(k==='mobile'&&vals.mobile&&!/^[6-9]\d{9}$/.test(digits(vals.mobile).replace(/\D/g,''))){gsay(GU.ten);return;}
+ if(gi<gs.length-1){gi++;gask();return;}
+ gtok++;hush();go(true);var ok=!(spk in IX)&&voice(spk)&&GP[spk];utter(ok?GP[spk][4]:['आपका आवेदन तैयार है। सुनने के लिए सुनें वाला बटन दबाइए।','Your application is ready. Press Listen to hear it.','તમારી અરજી તૈયાર છે.'][spk in IX?IX[spk]:0],ok?spk:(spk in IX?spk:'hi'));
+}
+function readout(){ // reads the finished application aloud, line by line
+ if(window.speechSynthesis&&speechSynthesis.speaking){gtok++;hush();return;}
+ if(!voice(doc)){say('noread');return;}
+ var me=++gtok,l=read().map(function(b){return b.t;}).filter(Boolean),i=0;say('');(function n(){if(me!==gtok||i>=l.length)return;utter(l[i++].replace(/_{3,}/g,' '),doc).then(n);})();
+}
+
 /* ---------- wiring ---------- */
 function langs(e,v){Object.keys(LG).forEach(function(k){var g=LG[k],o=el('option','',g[0]+' · '+g[1]+(g[2]&&g[2]!==g[1]?' · '+g[2]:''));o.value=k;e.appendChild(o);});e.value=v;}
 var picked=false;
@@ -333,7 +433,13 @@ document.addEventListener('DOMContentLoaded',function(){
  $('slang').onchange=function(){spk=this.value;need(spk).catch(function(){});if(!picked)setDoc(spk);};
  $('dlang').onchange=function(){picked=true;setDoc(this.value);};$('dlang2').onchange=function(){picked=true;setDoc(this.value);form();};
  $('state').onchange=function(){say('','msg1');};
- $('bSpeak').onclick=function(){talk($('need'),this,'msg1');};$('bWrite').onclick=function(){$('need').focus();$('need').scrollIntoView({block:'center'});};
+ $('bSpeak').onclick=function(){if(agreed){gstart();return;}pend=null;$('consent').showModal();utter(U.c_s[spk==='en'?1:0],spk==='en'?'en':'hi');};
+ $('bWrite').onclick=function(){$('byHand').hidden=false;$('byHand').scrollIntoView({block:'start'});};
+ $('needMic').onclick=function(){talk($('need'),this,'msg1');};
+ $('gMic').onclick=glisten;$('gOk').onclick=gnext;$('gSkip').onclick=function(){var k=gs[gi];vals[k]=k==='enc'?{}:'';$('gAns').value='';gnext();};$('gAgain').onclick=function(){var k=gs[gi];$('gAns').value='';$('gDate').value='';if(k==='need')typed='';else if(k!=='state')vals[k]='';if(rec)rec.abort();setTimeout(glisten,250);};
+ $('gBack').onclick=function(){if(gi>0){gi--;gask();}};$('gHear').onclick=function(){gtok++;if(rec)rec.abort();var x=spoken(gs[gi]);hush();utter(x[0],x[1]);};$('gQuit').onclick=function(){gtok++;if(rec)rec.abort();hush();show('s1');};
+ $('gAns').oninput=gkeep;$('gDate').onchange=function(){vals[gs[gi]]=this.value;};$('bHear').onclick=readout;
+ if(window.speechSynthesis){speechSynthesis.getVoices();window.addEventListener('pagehide',hush);}
  $('bFind').onclick=find;$('need').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();find();}});
  $('bOther').onclick=function(){typed=$('need').value.trim();open('general-application');};
  $('form').addEventListener('submit',function(e){e.preventDefault();go(false);});$('bAny').onclick=function(){go(true);};$('bBack').onclick=function(){show('s1');};
@@ -341,9 +447,9 @@ document.addEventListener('DOMContentLoaded',function(){
  $('bWa').onclick=function(){busy(this,wa);};$('bPrint').onclick=print;$('bWord').onclick=function(){busy(this,word);};
  $('bCopy').onclick=function(){busy(this,async function(){await copy(plain());say('ok_copy');});};
  $('bChange').onclick=function(){form();show('s3');};
- $('bNew').onclick=function(){vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
+ $('bNew').onclick=function(){gtok++;hush();$('gAns').value='';$('gDate').value='';vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
  $('paper').addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));});
- $('cYes').onclick=function(){agreed=true;$('consent').close();if(pend)talk.apply(null,pend);};$('cNo').onclick=function(){$('consent').close();if(pend)pend[0].focus();};
+ $('cYes').onclick=function(){agreed=true;hush();$('consent').close();if(pend)talk.apply(null,pend);else gstart();};$('cNo').onclick=function(){hush();$('consent').close();if(pend)pend[0].focus();else $('bWrite').onclick();};
  paint();$('tool').hidden=false;
 });
 })();

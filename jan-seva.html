@@ -22,7 +22,7 @@
 	<link href="css/all.min.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link href="css/rf-new.css?v=5" rel="stylesheet">
-	<link href="css/jan-seva.css?v=2" rel="stylesheet">
+	<link href="css/jan-seva.css?v=4" rel="stylesheet">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rihai Jan Seva","alternateName":"रिहाई जन सेवा","url":"https://www.rihaifoundation.com/jan-seva","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","as","bn","brx","doi","gu","kn","ks","kok","mai","ml","mni","mr","ne","or","pa","sa","sat","sd","ta","te","ur"],"areaServed":"IN","provider":{"@type":"NGO","name":"Rihai Foundation","url":"https://www.rihaifoundation.com/"}}</script>
 </head>
 <body>
@@ -59,26 +59,44 @@
 
 <div class="js-w js-tool" id="tool" hidden>
  <section id="s1">
+  <div class="panel start">
+   <div class="f"><label for="slang" data-u="scr"></label><select id="slang" autocomplete="off"></select></div>
+   <button type="button" class="go huge" id="bSpeak"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span data-u="speak"></span></button>
+   <div class="substart" data-u="sp_sub"></div>
+   <button type="button" class="go alt" id="bWrite" data-u="write"></button>
+  </div>
+  <div id="byHand" hidden>
   <div class="panel">
    <h2 data-u="step1"></h2>
    <div class="grid">
-    <div class="f"><label for="slang" data-u="scr"></label><select id="slang" autocomplete="off"></select></div>
     <div class="f"><label for="dlang" data-u="dl"></label><select id="dlang" autocomplete="off"></select></div>
-    <div class="f wide"><label for="state" data-u="state"></label><select id="state" autocomplete="off"></select></div>
+    <div class="f"><label for="state" data-u="state"></label><select id="state" autocomplete="off"></select></div>
    </div>
   </div>
   <div class="panel">
    <h2 data-u="step2"></h2>
-   <div class="duo">
-    <button type="button" class="go big" id="bSpeak"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span data-u="speak"></span></button>
-    <button type="button" class="go big alt" id="bWrite"><i class="fa-solid fa-pen" aria-hidden="true"></i><span data-u="write"></span></button>
-   </div>
-   <textarea id="need" rows="3" maxlength="4000" autocomplete="off" aria-label="What do you need? आपको क्या काम है?"></textarea>
+   <div class="in"><textarea id="need" rows="3" maxlength="4000" autocomplete="off" aria-label="What do you need? आपको क्या काम है?"></textarea><button type="button" class="mic" id="needMic" aria-label="Speak · बोलें"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button></div>
    <p class="msg err" id="msg1" role="status" hidden></p>
    <div class="btns"><button type="button" class="go gold" id="bFind" data-u="find"></button><button type="button" class="go alt" id="bOther" data-u="other"></button></div>
    <div id="hits" aria-live="polite" hidden></div>
   </div>
   <div class="panel"><h2 data-u="list"></h2><div id="cats"></div></div>
+  </div>
+ </section>
+
+ <section id="g" hidden>
+  <div class="panel guide">
+   <div class="gtop"><button type="button" class="lnk" id="gBack"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-u="back"></span></button><b id="gNo"></b><button type="button" class="lnk" id="gQuit"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span data-u="gquit"></span></button></div>
+   <h2 id="gQ" aria-live="polite"></h2>
+   <button type="button" class="lnk" id="gHear"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> <span data-u="hear2"></span></button>
+   <button type="button" class="bigmic" id="gMic" aria-label="Speak · बोलें"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+   <div id="gMsg" class="msg" role="status"></div>
+   <textarea id="gAns" maxlength="4000" autocomplete="off" aria-label="Your answer · आपका जवाब"></textarea>
+   <input type="date" id="gDate" aria-label="Date · तारीख़">
+   <div id="gOpts"></div>
+   <button type="button" class="go gold gok" id="gOk"><i class="fa-solid fa-check" aria-hidden="true"></i><span data-u="gok"></span></button>
+   <div class="duo2"><button type="button" class="go alt" id="gAgain"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-u="gagain"></span></button><button type="button" class="go alt" id="gSkip"><i class="fa-solid fa-forward" aria-hidden="true"></i><span data-u="gskip"></span></button></div>
+  </div>
  </section>
 
  <section id="s3" hidden>
@@ -104,6 +122,7 @@
   <div class="desk">
    <div class="sheet"><div id="paper" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Your application"></div></div>
    <div class="acts">
+    <button type="button" class="go alt" id="bHear"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> <span data-u="hear"></span></button>
     <button type="button" class="go gold" id="bPdf" data-u="pdf"></button>
     <button type="button" class="go" id="bWa" data-u="wa"></button>
     <button type="button" class="go alt" id="bPrint" data-u="print"></button>
@@ -151,6 +170,6 @@
 <div id="printArea"></div>
 <script src="app/districts.js"></script>
 <script src="js/jan-seva-data.js?v=3"></script>
-<script src="js/jan-seva.js?v=2"></script>
+<script src="js/jan-seva.js?v=4"></script>
 </body>
 </html>
