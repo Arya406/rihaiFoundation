@@ -17,10 +17,10 @@ function draw(){
   var i=el('img');i.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';i.alt='';i.loading='lazy';
   b.append(i,el('i','fa-solid fa-play'));
   b.onclick=function(){var p=el('iframe');p.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1';p.title=v.en;p.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';p.referrerPolicy='strict-origin-when-cross-origin';f.textContent='';f.append(p)};
-  f.append(b);var t=two('h3','',v.en,v.hi),r=two('a','ask','Request in my language','यह वीडियो मेरी भाषा में चाहिए');
+  f.append(b);var t=two('h3','',v.en,v.hi),r=two('a','ask','Request in your language','अपनी भाषा में अनुरोध करें');
   r.href='https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे यह वीडियो अपनी भाषा में चाहिए: '+v.hi+'\nमेरी भाषा: ');r.target='_blank';r.rel='noopener';
   a.append(f,t,r);$('vl').append(a)});
- $('vn').hidden=n>0;$('vn').textContent=n?'':'इस विषय का वीडियो अभी नहीं है। हम नए वीडियो जोड़ते जा रहे हैं।';
+ $('vn').hidden=n>0;$('vn').textContent=n?'':'यह विषय शीघ्र प्रकाशित होगा।';
 }
 $('vq').addEventListener('input',draw);draw();
 /* internship levels */
@@ -36,7 +36,7 @@ function list(){
   if(L){b.type='button';b.disabled=!open;b.onclick=function(){show(i)}}
   b.append(el('i','n',done?'✓':String(i+1)),two('span','',d[0],d[1]));li.append(b);$('dl').append(li)});
  if(L){var ok=P.d>=16,li=el('li',P.f?'done':ok?'open':'lock'),b=el('button','dy');b.type='button';b.disabled=!ok;b.onclick=function(){quiz(null)};b.append(el('i','n',P.f?'✓':'★'),two('span','','Final test, 50 questions','अंतिम परीक्षा, 50 सवाल'));li.append(b);$('dl').append(li)}
- $('tn').textContent=L?'आपकी प्रगति अभी इसी फ़ोन में सेव होती है।':'ट्रेनिंग 1 से 5 जनवरी के बीच शुरू होगी। शुरू होते ही हर दिन का पाठ और परीक्षा यहीं खुलेंगे।';
+ $('tn').textContent=L?'आपकी प्रगति अभी इसी फ़ोन में सेव होती है।':'प्रथम सत्र: जनवरी 2027 का प्रथम सप्ताह';
 }
 function box(){var x=$('day');x.hidden=false;document.body.classList.add('study');x.textContent='';x.scrollIntoView({block:'start'});return x}
 function btn(en,hi,f,c){var b=two('button','go '+(c||''),en,hi);b.type='button';b.onclick=f;return b}

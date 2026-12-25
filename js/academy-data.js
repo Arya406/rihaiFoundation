@@ -8,193 +8,193 @@ window.RFA={
 ],
 [
 "law",
-"Sections of law",
-"कानून की धाराएँ"
+"Criminal Law",
+"आपराधिक विधि"
 ],
 [
 "cyber",
-"Cyber safety",
-"साइबर सुरक्षा"
+"Cyber Law",
+"साइबर विधि"
 ],
 [
 "family",
-"For families",
-"परिवारों के लिए"
+"Families and Justice",
+"परिवार और न्याय"
 ],
 [
 "about",
-"Our work",
-"हमारा काम"
+"The Foundation",
+"संस्था"
 ]
 ],
 "videos": [
 {
 "id": "k88P8obTgW4",
-"en": "IPC 420 is now BNS 318(4)",
-"hi": "IPC 420 अब BNS 318(4): धोखाधड़ी की नई धारा",
+"en": "Cheating: IPC 420 to BNS 318(4)",
+"hi": "धोखाधड़ी: IPC 420 से BNS 318(4) तक",
 "cat": "law",
-"k": "धारा 420 318 ठगी fraud cheating"
+"k": "धारा 420 318 ठगी fraud cheating IPC 420 is now BNS 318(4) IPC 420 अब BNS 318(4): धोखाधड़ी की नई धारा"
 },
 {
 "id": "EfM7hv_BqyM",
-"en": "Never lend your bank account",
-"hi": "बस एक खाता ही तो दिया था: साइबर ठगी से सावधान",
+"en": "Mule Accounts and Cyber Fraud",
+"hi": "बैंक खाते का दुरुपयोग और साइबर ठगी",
 "cat": "cyber",
-"k": "साइबर खाता ठगी cyber bank fraud"
+"k": "साइबर खाता ठगी cyber bank fraud Never lend your bank account बस एक खाता ही तो दिया था: साइबर ठगी से सावधान"
 },
 {
 "id": "EOFUKsDf4wY",
-"en": "When a husband is caught in a case",
-"hi": "पति केस में फँसे हों, तो पूरा घर इंतज़ार में जीता है",
+"en": "A Family in Waiting",
+"hi": "प्रतीक्षा में एक परिवार",
 "cat": "family",
-"k": "परिवार केस जेल"
+"k": "परिवार केस जेल When a husband is caught in a case पति केस में फँसे हों, तो पूरा घर इंतज़ार में जीता है"
 },
 {
 "id": "PMYrN5xXvXA",
-"en": "Does your family need legal help?",
-"hi": "क्या आपके अपनों को कानूनी सहायता की आवश्यकता है?",
+"en": "Legal Support for Families",
+"hi": "परिवारों के लिए विधिक सहयोग",
 "cat": "family",
-"k": "परिवार ज़मानत जेल bail"
+"k": "परिवार ज़मानत जेल bail Does your family need legal help? क्या आपके अपनों को कानूनी सहायता की आवश्यकता है?"
 },
 {
 "id": "XWnpnLNXVB0",
-"en": "Everyone has a right to justice",
-"hi": "हर इंसान को न्याय का अधिकार है",
+"en": "The Right to Justice",
+"hi": "न्याय का अधिकार",
 "cat": "family",
-"k": "न्याय अधिकार rights"
+"k": "न्याय अधिकार rights Everyone has a right to justice हर इंसान को न्याय का अधिकार है"
 },
 {
 "id": "L5lzcjLGK-k",
-"en": "With you in hard times",
-"hi": "मुश्किल समय में हम आपके साथ हैं",
+"en": "Guidance in Difficult Times",
+"hi": "कठिन समय में मार्गदर्शन",
 "cat": "family",
-"k": "मार्गदर्शन परिवार"
+"k": "मार्गदर्शन परिवार With you in hard times मुश्किल समय में हम आपके साथ हैं"
 },
 {
 "id": "T-l73UNxdK8",
-"en": "Our purpose",
-"hi": "रिहाई फाउंडेशन का उद्देश्य",
+"en": "Our Purpose",
+"hi": "हमारा उद्देश्य",
 "cat": "about",
-"k": "संस्था उद्देश्य"
+"k": "संस्था उद्देश्य Our purpose रिहाई फाउंडेशन का उद्देश्य"
 },
 {
 "id": "zMSnDhOTUzI",
-"en": "Helping a father in need",
-"hi": "एक बेसहारा पिता की मदद",
+"en": "Standing by a Father",
+"hi": "एक पिता के साथ",
 "cat": "about",
-"k": "संस्था मदद"
+"k": "संस्था मदद Helping a father in need एक बेसहारा पिता की मदद"
 },
 {
 "id": "5c2mRg8LYxo",
-"en": "Become a Seva Sathi",
-"hi": "मानवता का साथी बनिए",
+"en": "The Seva Sathi Calling",
+"hi": "मानवता के साथी",
 "cat": "about",
-"k": "सेवा साथी वॉलंटियर volunteer"
+"k": "सेवा साथी वॉलंटियर volunteer Become a Seva Sathi मानवता का साथी बनिए"
 },
 {
 "id": "vFNHhB1fAs4",
-"en": "A call to advocates",
-"hi": "आपका ज्ञान, किसी की उम्मीद",
+"en": "An Appeal to Advocates",
+"hi": "अधिवक्ताओं से निवेदन",
 "cat": "about",
-"k": "अधिवक्ता advocate"
+"k": "अधिवक्ता advocate A call to advocates आपका ज्ञान, किसी की उम्मीद"
 }
 ],
 "days": [
 [
-"Introduction and your role",
-"परिचय, भूमिका और सीमाएँ"
+"Foundation, Role and Conduct",
+"संस्था, भूमिका और आचरण"
 ],
 [
-"Constitution and citizens' rights",
-"संविधान और नागरिक अधिकार"
+"The Constitution and Fundamental Rights",
+"संविधान और मौलिक अधिकार"
 ],
 [
-"Old and new criminal laws",
-"पुराने और नए आपराधिक कानून"
+"The New Criminal Laws",
+"नए आपराधिक कानून"
 ],
 [
-"FIR and police complaint",
-"FIR, ज़ीरो FIR और पुलिस शिकायत"
+"FIR and Police Procedure",
+"प्राथमिकी और पुलिस प्रक्रिया"
 ],
 [
-"Arrest and rights",
-"गिरफ़्तारी और अधिकार"
+"Arrest and Safeguards",
+"गिरफ़्तारी और विधिक संरक्षण"
 ],
 [
-"Custody, remand and jail",
-"हिरासत, रिमांड और जेल"
+"Custody, Remand and Prison",
+"अभिरक्षा, रिमांड और कारागार"
 ],
 [
-"Types of bail",
-"ज़मानत के प्रकार"
+"The Law of Bail",
+"ज़मानत विधि"
 ],
 [
-"Surety, bond and release",
-"ज़मानतदार, बंधपत्र और रिहाई"
+"Sureties, Bonds and Release",
+"प्रतिभू, बंधपत्र और रिहाई"
 ],
 [
-"The advocate's role",
-"अधिवक्ता की भूमिका"
+"The Advocate and the Client",
+"अधिवक्ता और पक्षकार"
 ],
 [
-"Evidence and documents",
-"साक्ष्य और दस्तावेज़ सँभालना"
+"Evidence and Records",
+"साक्ष्य और अभिलेख"
 ],
 [
-"Court process and orders",
-"अदालत की प्रक्रिया और आदेश"
+"Courts and Case Status",
+"न्यायालय और वाद की स्थिति"
 ],
 [
-"Common criminal matters",
-"सामान्य आपराधिक मामले"
+"Understanding Criminal Matters",
+"आपराधिक मामलों की समझ"
 ],
 [
-"Women, children and senior citizens",
-"महिला, बच्चे और वरिष्ठ नागरिक"
+"Women, Children and Senior Citizens",
+"महिला, बाल एवं वरिष्ठ नागरिक अधिकार"
 ],
 [
-"Cyber crime and digital arrest",
-"साइबर अपराध और डिजिटल अरेस्ट"
+"Cyber Crime and Financial Fraud",
+"साइबर अपराध और वित्तीय धोखाधड़ी"
 ],
 [
-"Practical field work",
-"फ़ील्ड का व्यावहारिक काम"
+"Field Practice",
+"क्षेत्रीय अभ्यास"
 ],
 [
-"Case studies and revision",
-"केस स्टडी और पूरा दोहराव"
+"Case Studies and Final Review",
+"प्रकरण अध्ययन और समग्र पुनरावलोकन"
 ]
 ],
 "levels": [
 [
-"Level 1",
-"5-year course, 1st year",
-"पाँच वर्षीय कोर्स, पहला साल",
-"संविधान, कानूनी शब्द, रिसर्च और न्याय व्यवस्था की बुनियाद"
+"Level I",
+"Five-year course, first year",
+"पंचवर्षीय पाठ्यक्रम, प्रथम वर्ष",
+"संविधान, विधिक शब्दावली, विधिक शोध और न्याय व्यवस्था"
 ],
 [
-"Level 2",
-"5-year course, 2nd year",
-"पाँच वर्षीय कोर्स, दूसरा साल",
-"पुलिस और अदालत की प्रक्रिया, नागरिक अधिकार, आपराधिक कानून"
+"Level II",
+"Five-year course, second year",
+"पंचवर्षीय पाठ्यक्रम, द्वितीय वर्ष",
+"पुलिस एवं न्यायिक प्रक्रिया, नागरिक अधिकार, आपराधिक विधि"
 ],
 [
-"Level 3",
-"5-year, 3rd year or LL.B. 1st year",
-"पाँच वर्षीय का तीसरा या LL.B. का पहला साल",
-"आपराधिक, दीवानी और विशेष कानून, केस रिसर्च, शुरुआती ड्राफ्टिंग"
+"Level III",
+"Five-year, third year or LL.B. first year",
+"पंचवर्षीय तृतीय अथवा LL.B. प्रथम वर्ष",
+"आपराधिक, दीवानी एवं विशेष विधि, प्रकरण शोध, प्रारूपण"
 ],
 [
-"Level 4",
-"5-year, 4th year or LL.B. 2nd year",
-"पाँच वर्षीय का चौथा या LL.B. का दूसरा साल",
-"ड्राफ्टिंग, साक्ष्य, अदालत की प्रक्रिया, केस फ़ाइल"
+"Level IV",
+"Five-year, fourth year or LL.B. second year",
+"पंचवर्षीय चतुर्थ अथवा LL.B. द्वितीय वर्ष",
+"विधिक प्रारूपण, साक्ष्य, न्यायालय प्रक्रिया, केस फ़ाइल"
 ],
 [
-"Level 5",
+"Level V",
 "Final year",
-"अंतिम साल",
-"वकालतनामा, ज़मानत, अपील, आचार संहिता, मूट कोर्ट"
+"अंतिम वर्ष",
+"वकालतनामा, ज़मानत, अपील, व्यावसायिक आचार, मूट कोर्ट"
 ]
 ]
 };
