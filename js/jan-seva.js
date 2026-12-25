@@ -58,9 +58,19 @@ var U={
  listen:['सुन रहे हैं… बोलिए','Listening… please speak','સાંભળી રહ્યા છીએ… બોલો'],
  novoice:['इस ब्राउज़र में बोलने की सुविधा नहीं है। अपने फ़ोन के कीबोर्ड का माइक दबाकर बोलें या लिख दें।','This browser does not support speaking. Use the mic on your phone keyboard, or type.','આ બ્રાઉઝરમાં બોલવાની સુવિધા નથી. તમારા ફોનના કીબોર્ડનું માઇક દબાવીને બોલો અથવા લખો.'],
  nomic:['आवाज़ नहीं मिल पाई। माइक की अनुमति देखें और फिर बोलें, या लिख दें।','No voice was received. Check microphone permission and try again, or type.','અવાજ મળ્યો નહીં. માઇકની પરવાનગી તપાસીને ફરી બોલો, અથવા લખો.'],
+ photo:['लिखे हुए काग़ज़ की फ़ोटो डालें','Upload a photo of a written note',''],
+ p_t:['काग़ज़ पर लिखिए, फ़ोटो डालिए','Write on paper, add a photo',''],
+ p_tip:['काग़ज़ पर साफ़ और बड़े अक्षरों में, हर बात अलग लाइन में लिखिए या किसी से लिखवाइए, जैसे:','On paper, write clearly in large letters, each thing on its own line, like this:',''],
+ p_cam:['फ़ोटो खींचें','Take a photo',''],p_gal:['फ़ोन से फ़ोटो चुनें','Choose from phone',''],
+ p_priv:['फ़ोटो आपके फ़ोन में ही पढ़ी जाती है, कहीं भेजी नहीं जाती।','The photo is read on your own device and is not sent anywhere.',''],
+ p_load:['फ़ोटो खुल रही है…','Opening the photo…',''],p_read:['फ़ोटो पढ़ी जा रही है…','Reading the photo…',''],
+ p_bad:['यह फ़ोटो नहीं खुली। दूसरी फ़ोटो डालिए।','This photo did not open. Please try another one.',''],
+ p_check:['फ़ोटो में यह पढ़ा गया। ग़लती हो तो यहीं ठीक कर लीजिए।','This was read from the photo. Correct any mistakes here.',''],
+ p_weak:['लिखाई साफ़ नहीं पढ़ी गई। दोबारा फ़ोटो खींचिए, नीचे ठीक कर दीजिए, या फ़ोटो हमारी टीम को भेज दीजिए। आगे बढ़ने पर भी फ़ोटो सामने रहेगी।','The writing could not be read clearly. Retake the photo, correct it below, or send the photo to our team. If you go on, the photo stays in view.',''],
+ p_again:['दूसरी फ़ोटो','Another photo',''],p_ok:['सही है, आगे','Correct, next',''],p_team:['फ़ोटो टीम को WhatsApp करें','WhatsApp the photo to our team',''],p_show:['आपकी फ़ोटो देखें','See your photo',''],
  c_s:['आपकी आवाज़ को लिखने का काम आपका ब्राउज़र करेगा। इसमें आवाज़ गूगल या ऐपल जैसी कंपनी की सेवा को जा सकती है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या ओटीपी बोलकर न दें। शुरू करने के लिए पीला बटन दबाइए।','Your browser will turn your voice into text. The audio may go to the service of a company such as Google or Apple. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs. Press the yellow button to start.',''],
  noread:['इस भाषा में पढ़कर सुनाने की आवाज़ आपके फ़ोन में नहीं है।','Your phone has no voice for reading this language aloud.',''],hear:['सुनें / रोकें','Listen / stop',''],hear2:['सवाल फिर सुनें','Hear the question again',''],gok:['सही है, आगे','Correct, next',''],gagain:['फिर से बोलें','Speak again',''],gskip:['छोड़ें','Skip',''],gquit:['बंद करें','Close',''],
- sp_sub:['पढ़ना-लिखना ज़रूरी नहीं। पेज सवाल पूछेगा, आप बोलकर जवाब दीजिए।','No reading or writing needed. The page asks, you answer by speaking.',''],
+ sp_sub:['बोलने में पढ़ना-लिखना ज़रूरी नहीं। पेज सवाल पूछेगा, आप बोलकर जवाब दीजिए।','No reading or writing needed. The page asks, you answer by speaking.',''],
  c_t:['बोलने से पहले','Before you speak','બોલતાં પહેલાં'],
  c_b:['आपकी आवाज़ को लिखावट में बदलने का काम आपका ब्राउज़र करता है। इसके लिए ब्राउज़र आवाज़ अपनी कंपनी (जैसे Google या Apple) की सेवा को भेज सकता है। रिहाई फाउंडेशन को आपकी आवाज़ नहीं मिलती। सवाल और आवेदन पढ़कर सुनाने का काम भी ब्राउज़र करता है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या OTP बोलकर न दें।','Your browser turns your voice into text. To do this it may send the audio to its own company\'s service (such as Google or Apple). Rihai Foundation does not receive your voice. Reading questions and the application aloud is also done by the browser. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs.','તમારા અવાજને લખાણમાં બદલવાનું કામ તમારું બ્રાઉઝર કરે છે. આ માટે બ્રાઉઝર અવાજ પોતાની કંપની (જેમ કે Google અથવા Apple)ની સેવાને મોકલી શકે છે. રિહાઈ ફાઉન્ડેશનને તમારો અવાજ મળતો નથી. આધાર નંબર, બૅંક ખાતા નંબર, પાસવર્ડ કે OTP બોલીને ન આપો.'],
  yes:['ठीक है, बोलना शुरू करें','I agree, start speaking','બરાબર, બોલવાનું શરૂ કરો'],
@@ -83,7 +93,7 @@ function two(a){ // English on top, local language below
 function put(e,a){e.textContent='';e.appendChild(two(a));}
 function say(k,where){var m=$(where||'msg');m.textContent=k?(U[k]?u(k):k):'';m.hidden=!k;}
 function stateT(){var i=$('state').value;return i===''?null:R.ST[+i];}
-function show(id){['s1','g','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});document.body.classList.toggle('gm',id==='g');document.body.classList.toggle('wk',id!=='s1');var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
+function show(id){['s1','ph','g','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});document.body.classList.toggle('gm',id==='g'||id==='ph');document.body.classList.toggle('wk',id!=='s1');var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
 
 /* ---------- screen text ---------- */
 function paint(){
@@ -353,7 +363,7 @@ function spoken(k){ // [text, language]; Hindi is used where the phone has no vo
  if(voice(spk)&&TL[spk]&&GP[spk]){var i=['need','pick','state','district'].indexOf(k),P=TL[spk];if(i>=0)return [GP[spk][i],spk];var x=P[(typeof LB!=='undefined'&&LB[k])||k];if(x)return [x+'?',spk];}
  return [gq(k)[0],'hi'];}
 function gsay(a){$('gMsg').textContent='';if(a)$('gMsg').appendChild(two([a[0],a[1],a[0]]));}
-function gstart(){need(spk).catch(function(){}).then(function(){setDoc(spk);picked=false;vals={};typed='';cur=null;blocks=null;gs=['need'];gi=0;show('g');gask();});}
+function gstart(){$('gPicBox').hidden=true;$('gPic').textContent='';pic=null;need(spk).catch(function(){}).then(function(){setDoc(spk);picked=false;vals={};typed='';cur=null;blocks=null;gs=['need'];gi=0;show('g');gask();});}
 function gopt(b){$('gOpts').appendChild(b);}
 function bigbtn(a,c,f){var b=el('button','go '+c);b.type='button';b.appendChild(two(a));b.onclick=f;return b;}
 function gtype(k){return k==='need'?'area':k==='pick'||k==='enc'||k==='state'?k:k==='district'?'text':R.F[k][0];}
@@ -361,7 +371,7 @@ function gask(){
  window.scrollTo({top:0});
  var k=gs[gi],t=gtype(k),me=++gtok;if(rec)rec.abort();hush();
  $('gNo').textContent=cur&&gs.length>3?(gi+1)+' / '+gs.length:'';put($('gQ'),gq(k));$('gOpts').textContent='';gsay(null);
- var a=$('gAns'),d=$('gDate'),mult=t==='area';
+ var a=$('gAns'),d=$('gDate'),mult=t==='area';if(pic)$('gPicBox').open=t==='tel'||t==='num'||t==='date'||!(k==='need'?typed:vals[k]);
  a.hidden=!(t==='text'||t==='area'||t==='num'||t==='tel');d.hidden=t!=='date';a.rows=mult?3:1;a.value=k==='need'?typed:(vals[k]||'');d.value=vals[k]||'';
  $('gMic').hidden=t==='enc'||t==='pick'||k==='acno';$('gBack').hidden=gi===0;$('gSkip').hidden=k==='need'||k==='pick'||k==='state';$('gOk').hidden=t==='pick';$('gAgain').hidden=t==='pick'||t==='enc';
  if(k==='pick'){var m=match(typed).slice(0,2),gen=R.T[R.T.length-1];if(!m.length)m=[gen];else if(m.indexOf(gen)<0)m.push(gen);m.forEach(function(x,i){gopt(bigbtn(x.n,i?'alt':'gold',function(){gpick(x);}));});}
@@ -370,7 +380,7 @@ function gask(){
  if(k==='enc'){vals.enc=vals.enc||{};cur.d.split(' ').forEach(function(e){var b=bigbtn(R.D[e],vals.enc[e]?'gold':'alt',function(){vals.enc[e]=!vals.enc[e];b.className='go '+(vals.enc[e]?'gold':'alt');b.setAttribute('aria-pressed',!!vals.enc[e]);});gopt(b);});}
  var s2=spoken(k),line=s2[0];
  if(k==='pick'){var f=match(typed)[0]||R.T[R.T.length-1];line=((s2[1] in IX)?f.n[IX[s2[1]]]:(TL[spk][f.id]||''))+'. '+line;}
- utter(line,s2[1]).then(function(){if(me!==gtok)return;var has=k==='need'?typed:vals[k];if(!$('gMic').hidden&&!has)glisten();else if(!$('gMic').hidden)gsay(mult?GU.more:GU.tap);});
+ utter(line,s2[1]).then(function(){if(me!==gtok)return;var has=k==='need'?typed:vals[k];if(!$('gMic').hidden&&!has)glisten();else if(!$('gMic').hidden){if(has&&!mult){gsay(GU.ok);utter(String(has),spk);}else gsay(mult?GU.more:GU.tap);}});
 }
 function glisten(){
  var k=gs[gi],t=gtype(k),me=gtok,a=$('gAns'),b=$('gMic');hush();
@@ -424,6 +434,48 @@ function readout(){ // reads the finished application aloud, line by line
  var me=++gtok,l=read().map(function(b){return b.t;}).filter(Boolean),i=0;say('');(function n(){if(me!==gtok||i>=l.length)return;utter(l[i++].replace(/_{3,}/g,' '),doc).then(n);})();
 }
 
+/* ---------- photo of a written note: read on this device with the open-source Tesseract engine (files served from this site) ---------- */
+var OL={hi:'hin',en:'eng',gu:'guj',mr:'mar',ne:'nep',bn:'ben',as:'asm',pa:'pan',or:'ori',ta:'tam',te:'tel',kn:'kan',ml:'mal',ur:'urd',ks:'urd',sd:'snd',sa:'san',mai:'hin',doi:'hin',kok:'mar',brx:'hin'},pjob=0,pic=null;
+function pmsg(k){$('pMsg').textContent='';if(k)$('pMsg').appendChild(two(U[k]||k));}
+function popen(){pjob++;need(spk).catch(function(){});setDoc(spk);picked=false;pic=null;$('pView').textContent='';$('pText').value='';$('pDone').hidden=true;$('pPick').hidden=false;pmsg(null);show('ph');}
+function clean(cv){ // evens out shadows so that ink stands out
+ var w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true}),b=document.createElement('canvas'),bw=Math.max(8,Math.round(w/24)),bh=Math.max(8,Math.round(h/24));b.width=bw;b.height=bh;var bx=b.getContext('2d');bx.imageSmoothingQuality='high';bx.drawImage(cv,0,0,bw,bh);
+ var o=document.createElement('canvas');o.width=w;o.height=h;var ox=o.getContext('2d',{willReadFrequently:true});ox.filter='blur(12px)';ox.imageSmoothingQuality='high';ox.drawImage(b,0,0,w,h);
+ var a=x.getImageData(0,0,w,h),g=ox.getImageData(0,0,w,h),d=a.data,q=g.data;for(var i=0;i<d.length;i+=4){var l=.3*d[i]+.59*d[i+1]+.11*d[i+2],m=.3*q[i]+.59*q[i+1]+.11*q[i+2],v=l/(m||1);v=(v-.5)/.42;v=v<0?0:v>1?255:v*255;d[i]=d[i+1]=d[i+2]=v;}
+ ox.filter='none';ox.putImageData(a,0,0);return o;}
+function lib(){return window.Tesseract?Promise.resolve():new Promise(function(ok,no){var e=document.createElement('script');e.src='js/ocr/tesseract.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
+async function pread(file){
+ var me=++pjob,w=null;$('pPick').hidden=true;$('pDone').hidden=true;pmsg('p_load');
+ try{
+  var im=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,2000/Math.max(im.width,im.height));
+  var cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);im.close();
+  if(me!==pjob)return;pic=cv;$('pView').textContent='';$('pView').appendChild(cv);
+ }catch(e){if(me===pjob){pmsg('p_bad');$('pPick').hidden=false;}return;}
+ var text='',conf=0;
+ if(OL[spk]){try{
+  await lib();var base=new URL('js/ocr/',document.baseURI).href;
+  w=await Tesseract.createWorker(OL[spk],1,{workerPath:base+'worker.min.js',corePath:base,langPath:base+'lang',workerBlobURL:false,logger:function(m){if(me===pjob&&m.status==='recognizing text'){var p=Math.round(m.progress*100);pmsg([U.p_read[0]+' '+p+'%',U.p_read[1]+' '+p+'%']);}}});
+  var out=await w.recognize(clean(cv));text=(out.data.text||'').split('\n').map(function(l){return l.trim();}).filter(function(l){return (l.match(/[\p{L}\p{N}]/gu)||[]).length>1;}).join('\n');conf=out.data.confidence||0;
+ }catch(e){text='';console.warn('photo reader',e);}finally{if(w)w.terminate().catch(function(){});}}
+ if(me!==pjob)return;$('pDone').hidden=false;$('pText').value=text;
+ pmsg(!text||conf<45?'p_weak':'p_check');if(!text)$('pText').rows=3;$('pDone').scrollIntoView({block:'nearest'});
+}
+// "Name: ..." style lines go straight to the matching question; every answer is still shown for confirmation
+var PK={name:'नाम|मेरा नाम|आवेदक का नाम|name|my name',father:'पिता|पिता का नाम|पति|पति का नाम|पिता/पति|पिता / पति|पिता या पति|father|husband|father/husband|father\'s name|husband\'s name',address:'पता|पूरा पता|address',district:'ज़िला|जिला|district',mobile:'मोबाइल|मोबाइल नंबर|फ़ोन|फोन|mobile|phone|mobile number',age:'उम्र|आयु|age',income:'आय|सालाना आय|income',consumer:'उपभोक्ता संख्या|उपभोक्ता नंबर|कनेक्शन नंबर|consumer number',need:'काम|विषय|क्या चाहिए|work|need|subject',state:'राज्य|state'};
+function near(w,map){ // tolerates one misread letter in a label
+ w=norm(w);if(map[w])return map[w];if(w.length<4)return null;var best=null;Object.keys(map).some(function(q){if(Math.abs(q.length-w.length)>1||q.length<4)return false;var p=[],i,j;for(j=0;j<=q.length;j++)p[j]=j;for(i=1;i<=w.length;i++){var d=p[0];p[0]=i;for(j=1;j<=q.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(w[i-1]===q[j-1]?0:1));d=t;}}if(p[q.length]<=1){best=map[q];return true;}return false;});return best;}
+function sort1(text){
+ var P=TL[spk]||{},map={},res={},rest=[];Object.keys(PK).forEach(function(k){PK[k].split('|').concat(P[k]?[P[k]]:[]).forEach(function(w){map[norm(w)]=k;});});if(P.sub)map[norm(P.sub)]='need';if(P.pl)map[norm(P.pl)]=map[norm(P.pl)]||'district';
+ if(spk==='gu')[['name','નામ'],['father','પિતા'],['father','પિતાનું નામ'],['address','સરનામું'],['district','જિલ્લો'],['mobile','મોબાઇલ'],['age','ઉંમર'],['need','કામ'],['state','રાજ્ય']].forEach(function(z){map[norm(z[1])]=z[0];});
+ text.split('\n').forEach(function(l){var m=/^(.{2,40}?)\s*(?:[:;：=?!]|ः(?=\s))\s*[-–]?\s*(.+)$/.exec(l)||/^(.{2,30}?)\s+[-–]\s+(.+)$/.exec(l),k=m&&near(m[1],map);if(!m&&/\p{Nd}{4}/u.test(l)&&near(l.replace(/[\p{Nd}\s\p{P}\p{S}].*$/u,''),map))return;if(k&&!res[k])res[k]=m[2].trim();else rest.push(l);});
+ return [res,rest.join('\n')];}
+function pgo(){
+ var t=$('pText').value.trim(),a=sort1(t);pjob++;vals={};cur=null;blocks=null;typed=a[0].need?(a[0].need+(a[1]?'\n'+a[1]:'')):(a[1]||'');
+ Object.keys(a[0]).forEach(function(k){var v=a[0][k];if(k==='need')return;if(k==='state'){var i=fstate(v);if(i>=0)$('state').value=i;return;}if(/^(mobile|age|income|consumer)$/.test(k))return; /* digits read from a photo can be silently wrong, so numbers are always asked */ vals[k]=v;});
+ if(pic){$('gPic').textContent='';$('gPic').appendChild(pic);$('gPicBox').hidden=false;}
+ gs=typed?['need','pick']:['need'];gi=0;show('g');gask();
+}
+
 /* ---------- wiring ---------- */
 function langs(e,v){Object.keys(LG).forEach(function(k){var g=LG[k],o=el('option','',g[0]+' · '+g[1]+(g[2]&&g[2]!==g[1]?' · '+g[2]:''));o.value=k;e.appendChild(o);});e.value=v;}
 var picked=false;
@@ -437,6 +489,8 @@ document.addEventListener('DOMContentLoaded',function(){
  $('bSpeak').onclick=function(){if(agreed){gstart();return;}pend=null;$('consent').showModal();utter(U.c_s[spk==='en'?1:0],spk==='en'?'en':'hi');};
  $('bWrite').onclick=function(){$('byHand').hidden=false;$('byHand').scrollIntoView({block:'start'});};
  $('needMic').onclick=function(){talk($('need'),this,'msg1');};
+ $('bPhoto').onclick=popen;$('pCam').onchange=$('pGal').onchange=function(){var f=this.files[0];this.value='';if(f)pread(f);};$('pBtnCam').onclick=function(){$('pCam').click();};$('pBtnGal').onclick=function(){$('pGal').click();};
+ $('pAgain').onclick=popen;$('pOk').onclick=pgo;$('pQuit').onclick=function(){pjob++;pic=null;$('pView').textContent='';show('s1');};
  $('gMic').onclick=glisten;$('gOk').onclick=gnext;$('gSkip').onclick=function(){var k=gs[gi];vals[k]=k==='enc'?{}:'';$('gAns').value='';gnext();};$('gAgain').onclick=function(){var k=gs[gi];$('gAns').value='';$('gDate').value='';if(k==='need')typed='';else if(k!=='state')vals[k]='';if(rec)rec.abort();setTimeout(glisten,250);};
  $('gBack').onclick=function(){if(gi>0){gi--;gask();}};$('gHear').onclick=function(){gtok++;if(rec)rec.abort();var x=spoken(gs[gi]);hush();utter(x[0],x[1]);};$('gQuit').onclick=function(){gtok++;if(rec)rec.abort();hush();show('s1');};
  $('gAns').oninput=gkeep;$('gDate').onchange=function(){vals[gs[gi]]=this.value;};$('bHear').onclick=readout;
@@ -448,7 +502,7 @@ document.addEventListener('DOMContentLoaded',function(){
  $('bWa').onclick=function(){busy(this,wa);};$('bPrint').onclick=print;$('bWord').onclick=function(){busy(this,word);};
  $('bCopy').onclick=function(){busy(this,async function(){await copy(plain());say('ok_copy');});};
  $('bChange').onclick=function(){form();show('s3');};
- $('bNew').onclick=function(){told=0;gtok++;hush();$('gAns').value='';$('gDate').value='';vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
+ $('bNew').onclick=function(){told=0;pjob++;pic=null;$('gPic').textContent='';$('gPicBox').hidden=true;$('pView').textContent='';$('pText').value='';gtok++;hush();$('gAns').value='';$('gDate').value='';vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
  $('paper').addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));});
  $('cYes').onclick=function(){agreed=true;hush();$('consent').close();if(pend)talk.apply(null,pend);else gstart();};$('cNo').onclick=function(){hush();$('consent').close();if(pend)pend[0].focus();else $('bWrite').onclick();};
  paint();$('tool').hidden=false;
