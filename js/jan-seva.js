@@ -58,7 +58,7 @@ var U={
  listen:['सुन रहे हैं… बोलिए','Listening… please speak','સાંભળી રહ્યા છીએ… બોલો'],
  novoice:['इस ब्राउज़र में बोलने की सुविधा नहीं है। अपने फ़ोन के कीबोर्ड का माइक दबाकर बोलें या लिख दें।','This browser does not support speaking. Use the mic on your phone keyboard, or type.','આ બ્રાઉઝરમાં બોલવાની સુવિધા નથી. તમારા ફોનના કીબોર્ડનું માઇક દબાવીને બોલો અથવા લખો.'],
  nomic:['आवाज़ नहीं मिल पाई। माइक की अनुमति देखें और फिर बोलें, या लिख दें।','No voice was received. Check microphone permission and try again, or type.','અવાજ મળ્યો નહીં. માઇકની પરવાનગી તપાસીને ફરી બોલો, અથવા લખો.'],
- c_s:['आपकी आवाज़ को लिखने का काम आपका ब्राउज़र करेगा। इसमें आवाज़ गूगल या ऐपल जैसी कंपनी की सेवा को जा सकती है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या ओटीपी बोलकर न दें। शुरू करने के लिए हरा बटन दबाइए।','Your browser will turn your voice into text. The audio may go to the service of a company such as Google or Apple. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs. Press the green button to start.',''],
+ c_s:['आपकी आवाज़ को लिखने का काम आपका ब्राउज़र करेगा। इसमें आवाज़ गूगल या ऐपल जैसी कंपनी की सेवा को जा सकती है। आधार नंबर, बैंक खाता नंबर, पासवर्ड या ओटीपी बोलकर न दें। शुरू करने के लिए पीला बटन दबाइए।','Your browser will turn your voice into text. The audio may go to the service of a company such as Google or Apple. Do not speak Aadhaar numbers, bank account numbers, passwords or OTPs. Press the yellow button to start.',''],
  noread:['इस भाषा में पढ़कर सुनाने की आवाज़ आपके फ़ोन में नहीं है।','Your phone has no voice for reading this language aloud.',''],hear:['सुनें / रोकें','Listen / stop',''],hear2:['सवाल फिर सुनें','Hear the question again',''],gok:['सही है, आगे','Correct, next',''],gagain:['फिर से बोलें','Speak again',''],gskip:['छोड़ें','Skip',''],gquit:['बंद करें','Close',''],
  sp_sub:['पढ़ना-लिखना ज़रूरी नहीं। पेज सवाल पूछेगा, आप बोलकर जवाब दीजिए।','No reading or writing needed. The page asks, you answer by speaking.',''],
  c_t:['बोलने से पहले','Before you speak','બોલતાં પહેલાં'],
@@ -83,7 +83,7 @@ function two(a){ // English on top, local language below
 function put(e,a){e.textContent='';e.appendChild(two(a));}
 function say(k,where){var m=$(where||'msg');m.textContent=k?(U[k]?u(k):k):'';m.hidden=!k;}
 function stateT(){var i=$('state').value;return i===''?null:R.ST[+i];}
-function show(id){['s1','g','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});document.body.classList.toggle('gm',id==='g');var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
+function show(id){['s1','g','s3','s4'].forEach(function(x){$(x).hidden=(x!==id);});document.body.classList.toggle('gm',id==='g');document.body.classList.toggle('wk',id!=='s1');var y=$(id).getBoundingClientRect().top+window.scrollY-document.querySelector('.rfn-top').offsetHeight-20;window.scrollTo({top:Math.max(0,y)});}
 
 /* ---------- screen text ---------- */
 function paint(){
@@ -337,7 +337,7 @@ var GQ={need:['आपको क्या काम है? बोलकर ब�
  detail:['पूरी बात बताइए, क्या हुआ?','Please tell the full details','આખી વાત જણાવો, શું થયું?'],request:['आप अधिकारी से क्या चाहते हैं?','What do you want the officer to do?','તમે અધિકારી પાસે શું ઇચ્છો છો?'],
  toany:['किस अधिकारी या दफ़्तर को लिखना है?','Which officer or office is it for?','કયા અધિકારી અથવા કચેરીને લખવાનું છે?'],subject:['एक लाइन में बताइए, किस बारे में है?','In one line, what is it about?','એક લીટીમાં જણાવો, શેના વિશે છે?'],
  enc:['कौन से काग़ज़ साथ लगाएँगे? उन पर छूइए','Which papers will you attach? Tap them','કયા કાગળો જોડશો? તેના પર અડો']};
-var GU={listen:['सुन रहे हैं… बोलिए','Listening… please speak'],tap:['माइक दबाकर बोलिए','Tap the mic and speak'],more:['और बोलना हो तो माइक फिर दबाइए','Tap the mic again to add more'],
+var GU={ok:['सही है तो पीला बटन दबाइए','If this is correct, press the yellow button'],listen:['सुन रहे हैं… बोलिए','Listening… please speak'],tap:['माइक दबाकर बोलिए','Tap the mic and speak'],more:['और बोलना हो तो माइक फिर दबाइए','Tap the mic again to add more'],
  ten:['मोबाइल नंबर 10 अंकों का होना चाहिए। फिर से बोलिए।','The mobile number must have 10 digits. Please say it again.'],date:['तारीख़ समझ नहीं आई। नीचे छूकर चुनिए।','The date was not clear. Please pick it below.'],
  st:['राज्य समझ नहीं आया। फिर से बोलिए या नीचे से चुनिए।','The state was not clear. Say it again or pick it below.'],opt:['नीचे से एक चुनिए','Choose one below'],nohear:['आवाज़ नहीं आई। माइक दबाकर फिर से बोलिए।','No voice was heard. Tap the mic and speak again.']};
 var gs=[],gi=0,gtok=0,DG=[0x966,0x9e6,0xa66,0xae6,0xb66,0xbe6,0xc66,0xce6,0xd66,0x660,0x6f0,0x1c50,0xabf0],AND=/Android/i.test(navigator.userAgent);
@@ -395,8 +395,9 @@ function fdate(s){ // understands 5/12/2025 and "5 December 2025" with month nam
 function fstate(s){var n=' '+norm(s)+' ',al={'यूपी':25,'up':25,'u p':25,'एमपी':12,'mp':12,'m p':12,'uttaranchal':26,'orissa':18,'उड़ीसा':18,'bengal':27,'बंगाल':27,'pondicherry':35,'kashmir':32,'कश्मीर':32,'तमिल नाडु':22,'tamilnadu':22},best=-1,len=0;
  R.ST.forEach(function(t,i){var c=t.slice();if(TL[spk]&&TL[spk].states)c.push(TL[spk].states[i]);c.forEach(function(w){w=norm(w);if(n.indexOf(w)>=0&&w.length>len){best=i;len=w.length;}});});
  if(best<0)Object.keys(al).some(function(w){if(n.indexOf(' '+norm(w)+' ')>=0){best=al[w];return true;}});return best;}
+var told=0;
 function gheard(k,t,got){
- var a=$('gAns');
+ var a=$('gAns'),me=gtok;if(t!=='state')gsay(GU.ok);
  if(t==='tel'){var x=digits(a.value).replace(/\D/g,'');if(x.length>10)x=x.replace(/^(91|0)/,'');a.value=x;gkeep();if(!/^[6-9]\d{9}$/.test(x)){gsay(GU.ten);utter(GU.ten[spk==='en'?1:0],spk==='en'?'en':'hi');return;}}
  else if(t==='num'){var n=digits(got).replace(/(\d)[ ,](?=\d)/g,'$1').match(/\d+/);if(n){a.value=n[0];gkeep();}}
  else if(t==='date'){var f=fdate(got);if(!f){gsay(GU.date);utter(GU.date[spk==='en'?1:0],spk==='en'?'en':'hi');return;}$('gDate').value=f;vals[k]=f;}
@@ -405,7 +406,7 @@ function gheard(k,t,got){
   if(bi<0){gsay(GU.opt);return;}vals[k]=String(bi);Array.prototype.forEach.call($('gOpts').children,function(b,i){b.className='go '+(i===bi?'gold':'alt');});}
  else if(t==='area')gsay(GU.more);
  $('gOk').focus({preventScroll:true});
- var back=a.hidden?'':a.value;if(back&&t!=='area')utter(t==='tel'?back.split('').join(' '):back,spk);
+ var back=a.hidden?'':a.value;Promise.resolve(back&&t!=='area'?utter(t==='tel'?back.split('').join(' '):back,spk):0).then(function(){if(me===gtok&&!rec&&told<2){told++;utter(GU.ok[spk==='en'?1:0],spk==='en'?'en':'hi');}});
 }
 function gpick(t){cur=t;prefill(t);var f=['need','pick','state','district'];t.f.split(' ').forEach(function(x){var k=x.replace('*','');if(k==='rel'){if(doc in IX)f.push(k);}else if(/\*$/.test(x)||k==='mobile')f.push(k);});if(t.d)f.push('enc');
  vals.today=new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2)+'-'+('0'+new Date().getDate()).slice(-2);gs=f;gi=2;gask();}
@@ -447,7 +448,7 @@ document.addEventListener('DOMContentLoaded',function(){
  $('bWa').onclick=function(){busy(this,wa);};$('bPrint').onclick=print;$('bWord').onclick=function(){busy(this,word);};
  $('bCopy').onclick=function(){busy(this,async function(){await copy(plain());say('ok_copy');});};
  $('bChange').onclick=function(){form();show('s3');};
- $('bNew').onclick=function(){gtok++;hush();$('gAns').value='';$('gDate').value='';vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
+ $('bNew').onclick=function(){told=0;gtok++;hush();$('gAns').value='';$('gDate').value='';vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
  $('paper').addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));});
  $('cYes').onclick=function(){agreed=true;hush();$('consent').close();if(pend)talk.apply(null,pend);else gstart();};$('cNo').onclick=function(){hush();$('consent').close();if(pend)pend[0].focus();else $('bWrite').onclick();};
  paint();$('tool').hidden=false;
