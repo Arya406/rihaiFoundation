@@ -1,5 +1,9 @@
+/* Hindi type, 25 Dec 2026: Nirmala UI on Windows, Noto Sans Devanagari on phones and other systems */
+@font-face{font-family:RFHindi;font-weight:100 500;font-display:swap;src:local("Nirmala UI"),local("NirmalaUI"),url(../fonts/jan-seva/deva-400.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:RFHindi;font-weight:600 900;font-display:swap;src:local("Nirmala UI Bold"),local("NirmalaUI-Bold"),url(../fonts/jan-seva/deva-700.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+:root{--default-font:RFHindi,"Stack Sans Headline",sans-serif}
 /* Shared new header/footer (19 Dec 2026) */
-.rfn-top,.rfn-foot{font-family:Inter,Mukta,system-ui,sans-serif}
+.rfn-top,.rfn-foot{font-family:Inter,RFHindi,system-ui,sans-serif}
 .rfn-top{background:#141414;color:#fff;position:sticky;top:0;z-index:999}
 .rfn-w{max-width:1240px;margin:0 auto;padding:0 24px}
 .rfn-top .rfn-w{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
@@ -7,7 +11,7 @@
 .rfn-brand img{width:72px;height:72px;border-radius:50%}
 .rfn-brand b{display:block;font-size:19px;letter-spacing:.4px;color:#fff;line-height:1.2}
 .rfn-brand .rfn-hi{display:block;font-size:17px;font-weight:700;color:#F2C14E;line-height:1.2}
-.rfn-hi{font-family:Mukta,sans-serif}
+.rfn-hi{font-family:RFHindi,sans-serif}
 .rfn-nav{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:wrap}
 .rfn-nav a{color:#fff!important;text-decoration:none!important;display:flex;flex-direction:column;line-height:1.2;text-align:center}
 .rfn-nav a .rfn-en{font-size:16.5px;font-weight:600}.rfn-nav a .rfn-hi{font-size:14px;color:#F2C14E;font-weight:500}
@@ -36,7 +40,7 @@
 .rf-support-card.rfn-bgc h3,.rf-support-card.rfn-bgc p{color:#fff}
 
 .btn-default.rfn-2l{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.25!important;padding-top:12px!important;padding-bottom:12px!important;white-space:normal}
-.btn-default.rfn-2l span{display:block}.btn-default.rfn-2l span:first-child{font-size:16px;font-weight:600}.btn-default.rfn-2l span+span{font-family:Mukta,sans-serif;font-size:14px;font-weight:500;margin-top:2px}
+.btn-default.rfn-2l span{display:block}.btn-default.rfn-2l span:first-child{font-size:16px;font-weight:600}.btn-default.rfn-2l span+span{font-family:RFHindi,sans-serif;font-size:14px;font-weight:500;margin-top:2px}
 
 .rfn-nav a.rfn-dl{flex-direction:row;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 14px;text-align:left;transition:background .2s,border-color .2s}.rfn-nav a.rfn-dl:hover{background:rgba(255,255,255,.1);border-color:#fff}.rfn-nav a.rfn-dl .dl-t{display:flex;flex-direction:column;line-height:1.2}.rfn-nav a.rfn-dl .dl-ic{flex:none}
 
@@ -64,9 +68,13 @@
 .page-header:not(.home-hero) .container{max-width:none;padding:0 28px;position:relative;z-index:1}
 .page-header:not(.home-hero) .page-header-box{text-align:right}
 .page-header:not(.home-hero) .page-header-box h1{font-size:26px;line-height:1.25;font-weight:600;margin:0;color:#fff;letter-spacing:0;text-transform:none}
-.page-header:not(.home-hero) .page-header-box h1 .hh{display:block;font-family:Mukta,sans-serif;font-size:20px;line-height:1.35;font-weight:500;color:#F2C14E;margin-top:2px}
+.page-header:not(.home-hero) .page-header-box h1 .hh{display:block;font-family:RFHindi,sans-serif;font-size:20px;line-height:1.35;font-weight:500;color:#F2C14E;margin-top:2px}
 @media (max-width:600px){.page-header:not(.home-hero){padding-top:14px!important;height:250px}.page-header:not(.home-hero):before{background:radial-gradient(ellipse 330px 170px at 100% 0,rgba(14,16,16,.85),rgba(14,16,16,.45) 55%,rgba(14,16,16,0))}.page-header:not(.home-hero) .container{padding:0 16px}.page-header:not(.home-hero) .page-header-box h1{font-size:18px}.page-header:not(.home-hero) .page-header-box h1 .hh{font-size:15px}}
 /* Moving line: calmer size, scales-of-justice mark in the brand gold */
 .our-scrolling-ticker{padding:13px 0}.scrolling-ticker-box{--gap:30px}
 .scrolling-content span{font-size:19px;font-weight:500}.scrolling-content span img{width:26px;max-width:26px;height:26px;filter:none}
 @media (max-width:600px){.our-scrolling-ticker{padding:9px 0}.scrolling-ticker-box{--gap:20px}.scrolling-content span{font-size:16px}.scrolling-content span img{width:21px;max-width:21px;height:21px}}
+/* Hindi lines need room for matras when they wrap */
+.home-hero .hh-hi{line-height:1.45!important}
+table td,table th{line-height:1.5}
+.h1h,.js-lead .lo{line-height:1.35!important}
