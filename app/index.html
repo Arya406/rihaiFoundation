@@ -288,9 +288,13 @@ function errMsg(c){return P(ERR[c]||ERR.net)}
 function busy(btn,on){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+esc(P(k('wait')));btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
 var STATE_HI={"Andhra Pradesh": "आंध्र प्रदेश", "Arunachal Pradesh": "अरुणाचल प्रदेश", "Assam": "असम", "Bihar": "बिहार", "Chhattisgarh": "छत्तीसगढ़", "Goa": "गोवा", "Gujarat": "गुजरात", "Haryana": "हरियाणा", "Himachal Pradesh": "हिमाचल प्रदेश", "Jharkhand": "झारखंड", "Karnataka": "कर्नाटक", "Kerala": "केरल", "Madhya Pradesh": "मध्य प्रदेश", "Maharashtra": "महाराष्ट्र", "Manipur": "मणिपुर", "Meghalaya": "मेघालय", "Mizoram": "मिज़ोरम", "Nagaland": "नागालैंड", "Odisha": "ओडिशा", "Punjab": "पंजाब", "Rajasthan": "राजस्थान", "Sikkim": "सिक्किम", "Tamil Nadu": "तमिलनाडु", "Telangana": "तेलंगाना", "Tripura": "त्रिपुरा", "Uttar Pradesh": "उत्तर प्रदेश", "Uttarakhand": "उत्तराखंड", "West Bengal": "पश्चिम बंगाल", "Andaman and Nicobar Islands": "अंडमान और निकोबार", "Chandigarh": "चंडीगढ़", "Dadra and Nagar Haveli and Daman and Diu": "दादरा नगर हवेली और दमन दीव", "Delhi": "दिल्ली", "Jammu and Kashmir": "जम्मू और कश्मीर", "Ladakh": "लद्दाख", "Lakshadweep": "लक्षद्वीप", "Puducherry": "पुडुचेरी"};
 function stateOpts(){return '<option value="">'+esc(P(k('selState')))+'</option>'+Object.keys(window.RF_DISTRICTS||{}).sort().map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+(STATE_HI[s]?' / '+esc(STATE_HI[s]):'')+'</option>'}).join('')}
+var STATE_FIRST=['Choose your state first','पहले राज्य चुनें'];
 function wireDistricts(sid,did,oid){var s=document.getElementById(sid),d=document.getElementById(did),o=document.getElementById(oid);
-  s.onchange=function(){var l=((window.RF_DISTRICTS||{})[s.value]||[]).slice().sort();d.innerHTML='<option value="">'+esc(P(k('selDist')))+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'<option value="__other">'+esc(P(k('otherDist')))+'</option>';o.hidden=true};
+  s.onchange=function(){var l=((window.RF_DISTRICTS||{})[s.value]||[]).slice().sort();d.innerHTML='<option value="">'+esc(P(s.value?k('selDist'):STATE_FIRST))+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+(s.value?'<option value="__other">'+esc(P(k('otherDist')))+'</option>':'');o.hidden=true;var h=document.getElementById('stHint');if(h)h.hidden=true;s.style.boxShadow=''};
   d.onchange=function(){o.hidden=d.value!=='__other';if(!o.hidden)o.focus();psFill(s.value,d.value)};
+  /* The district list is empty until a state is chosen: people who tap District first are told so, and the State box is marked. */
+  var need=function(){if(s.value)return;var h=document.getElementById('stHint');if(!h){h=document.createElement('div');h.id='stHint';h.className='err';h.style.marginTop='8px';h.textContent=P(['Please choose your state first. The district list opens after that.','पहले अपना राज्य चुनिए। उसके बाद ज़िले की सूची खुलेगी।']);var row=d.closest('.row')||d.parentNode;row.parentNode.insertBefore(h,row.nextSibling)}h.hidden=false;s.style.boxShadow='0 0 0 3px #E8B04B'};
+  d.addEventListener('mousedown',need);d.addEventListener('touchstart',need,{passive:true});d.addEventListener('focus',need);
   var so=s.onchange;s.onchange=function(){so();psFill('','')}}
 /* Police stations: searchable suggestions for the chosen district; people can still type any name. */
 function psNorm(x){return String(x||'').toLowerCase().replace(/[^a-z]/g,'')}
@@ -303,7 +307,7 @@ function psFill(st,di){var inp=document.getElementById('ps');if(!inp)return;
   var l=psList(st,di);dl.innerHTML=l.map(function(x){return '<option value="'+esc(x)+'">'}).join('');
   inp.placeholder=l.length?P(['Type to search police station','थाने का नाम लिखें, सूची से चुनें']):P(['Type your police station','अपने थाने का नाम लिखें'])}
 function distVal(did,oid){var d=document.getElementById(did).value;return d==='__other'?document.getElementById(oid).value.trim():d}
-function distField(){return '<div class="row"><div><label>'+B(k('state'))+' *</label><select id="state">'+stateOpts()+'</select></div><div><label>'+B(k('district'))+' *</label><select id="district"><option value="">'+esc(P(k('selDist')))+'</option></select></div></div><input id="distOther" placeholder="'+esc(P(k('typeDist')))+'" hidden style="margin-top:8px">'}
+function distField(){return '<div class="row"><div><label>'+B(k('state'))+' *</label><select id="state">'+stateOpts()+'</select></div><div><label>'+B(k('district'))+' *</label><select id="district"><option value="">'+esc(P(STATE_FIRST))+'</option></select></div></div><input id="distOther" placeholder="'+esc(P(k('typeDist')))+'" hidden style="margin-top:8px">'}
 /* Mobile number as 10 digits, however it is typed or autofilled (+91 94667 96823, 0946…, 91946…). '' if it is not a full Indian mobile number. */
 function phNum(v){var t=String(v||'').trim(),d=t.replace(/\D/g,'').replace(/^00/,'');
   if(t[0]==='+'||d.length===12){if(!/^91\d{10}$/.test(d))return '';d=d.slice(2)}else if(d.length===11&&d[0]==='0')d=d.slice(1);
@@ -387,7 +391,7 @@ function regForm(role){setNav('');
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if(vol||(adv&&b.idCard))S.user.hasId=true;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);try{gtag('event','sign_up',{method:role,state:b.state||'',district:b.district||''})}catch(e){}go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if((vol||adv)&&b.idCard)S.user.hasId=true;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);try{gtag('event','sign_up',{method:role,state:b.state||'',district:b.district||''})}catch(e){}go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -631,7 +635,7 @@ function idBox(){var u=S.user;if(!u||(u.role!=='advocate'&&u.role!=='volunteer')
 function wireIdBox(){var f=document.getElementById('idF');if(!f)return;f.onchange=function(){var xs=[].slice.call(f.files);var x=xs[0];if(!x)return;var box=document.getElementById('idc'),er=document.getElementById('idErr');er.hidden=true;
   var ag=document.getElementById('idAg');if(ag&&!ag.checked){f.value='';er.textContent=P(['Please tick the agreement first','पहले अनुबंध पर सहमति का निशान लगाएँ']);er.hidden=false;return}
   var lb=f.parentNode;lb.style.opacity='.6';lb.firstChild.textContent='⏳ ';
-  var b={action:'uploadId',token:S.token,agree:!!ag};var en=document.getElementById('idEn');if(en&&en.value.trim())b.enrollment=en.value.trim();
+  /* A Seva Sathi who replaces a photo accepted the agreement with the first upload, so the tick box is not shown again. */var b={action:'uploadId',token:S.token,agree:!!ag||(S.user.role==='volunteer'&&!!S.user.hasId)};var en=document.getElementById('idEn');if(en&&en.value.trim())b.enrollment=en.value.trim();
   prepMany(xs).then(function(d){b.idCard=d;return call(b)}).then(function(r){if(!r.ok){lb.style.opacity='1';er.textContent=errMsg(r.error);er.hidden=false;return}
     S.user.hasId=true;store.set('rf_user',JSON.stringify(S.user));box.outerHTML=idBox();wireIdBox()}).catch(function(e){lb.style.opacity='1';er.textContent=e&&e.message==='big'?P(ERR.big):P(ERR.net);er.hidden=false})}}
 function advocate(){setNav('cases');needAuth(function(){
