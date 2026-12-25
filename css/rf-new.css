@@ -39,3 +39,8 @@
 .btn-default.rfn-2l span{display:block}.btn-default.rfn-2l span:first-child{font-size:16px;font-weight:600}.btn-default.rfn-2l span+span{font-family:Mukta,sans-serif;font-size:14px;font-weight:500;margin-top:2px}
 
 .rfn-nav a.rfn-dl{flex-direction:row;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;padding:8px 14px;text-align:left;transition:background .2s,border-color .2s}.rfn-nav a.rfn-dl:hover{background:rgba(255,255,255,.1);border-color:#fff}.rfn-nav a.rfn-dl .dl-t{display:flex;flex-direction:column;line-height:1.2}.rfn-nav a.rfn-dl .dl-ic{flex:none}
+
+/* 25 Dec 2026: room for the Rihai Jan Seva menu item */
+.rfn-top .rfn-w{max-width:1400px;gap:16px}
+@media (min-width:1241px) and (max-width:1420px){.rfn-nav{gap:14px;flex-wrap:nowrap}.rfn-nav a{white-space:nowrap}.rfn-nav a .rfn-en{font-size:15px}.rfn-nav a .rfn-hi{font-size:13px}.rfn-nav a.rfn-nb{padding:9px 12px}.rfn-nav a.rfn-dl{padding:8px 10px}.rfn-brand img{width:60px;height:60px}.rfn-brand b{font-size:17px}.rfn-top .rfn-w{padding-left:18px;padding-right:18px}}
+@media (min-width:901px) and (max-width:1240px){.rfn-menu{display:block}.rfn-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:12px;margin:0}.rfn-nav.open{display:flex}.rfn-nav a{text-align:left}}
