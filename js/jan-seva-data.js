@@ -238,7 +238,7 @@ var T=[
  'My consumer number is {consumer}. The bill for {bmonth} is Rs. {bamount}, which does not appear correct. The details are:\n{detail}\nI therefore request you to kindly check the meter reading, correct the bill, and not disconnect the supply until the check is complete.',
  'મારો ગ્રાહક નંબર {consumer} છે. {bmonth}નું બિલ {bamount} રૂપિયાનું આવ્યું છે, જે સાચું લાગતું નથી. વિગત નીચે મુજબ છે:\n{detail}\nઆથી આપને વિનંતી છે કે મીટર રીડિંગની તપાસ કરાવી બિલ સુધારવા કૃપા કરશો અને તપાસ પૂરી થાય ત્યાં સુધી કનેક્શન કાપવામાં ન આવે.']},
 {id:'electricity-meter',c:'power',s:'all',n:['बिजली मीटर बदलने का आवेदन','Electricity meter replacement','વીજ મીટર બદલવાની અરજી'],f:B+' consumer* meter fault* days',d:'bill photos',
- k:'मीटर meter મીટર',to:['सहायक अभियंता / उपखंड अधिकारी, विद्युत विभाग','The Assistant Engineer, Electricity Department','નાયબ ઇજનેર, વીજ કંપની'],
+ k:'मीटर बिजली~मीटर मीटर~बंद मीटर~जल मीटर~तेज meter bijli~meter electricity~meter મીટર વીજ~મીટર લાઇટ~મીટર',to:['सहायक अभियंता / उपखंड अधिकारी, विद्युत विभाग','The Assistant Engineer, Electricity Department','નાયબ ઇજનેર, વીજ કંપની'],
  b:['बिजली मीटर बदलने हेतु आवेदन','Application for replacement of electricity meter','વીજ મીટર બદલવા બાબત'],
  t:['मेरी उपभोक्ता संख्या {consumer} है।[[ मीटर नंबर {meter} है।]] मीटर की समस्या यह है: {fault}।[[ यह समस्या {days} से है।]]\nअतः आपसे निवेदन है कि मीटर की जाँच कराकर उसे बदलने की कृपा करें, ताकि बिल सही रीडिंग पर बने।',
  'My consumer number is {consumer}.[[ The meter number is {meter}.]] The problem is that {fault}.[[ This has been so since {days}.]]\nI therefore request you to kindly have the meter checked and replaced so that bills are made on the correct reading.',

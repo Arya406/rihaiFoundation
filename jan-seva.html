@@ -22,8 +22,8 @@
 	<link href="css/all.min.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link href="css/rf-new.css?v=5" rel="stylesheet">
-	<link href="css/jan-seva.css?v=1" rel="stylesheet">
-	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rihai Jan Seva","alternateName":"रिहाई जन सेवा","url":"https://www.rihaifoundation.com/jan-seva","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","gu"],"areaServed":"IN","provider":{"@type":"NGO","name":"Rihai Foundation","url":"https://www.rihaifoundation.com/"}}</script>
+	<link href="css/jan-seva.css?v=2" rel="stylesheet">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rihai Jan Seva","alternateName":"रिहाई जन सेवा","url":"https://www.rihaifoundation.com/jan-seva","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","as","bn","brx","doi","gu","kn","ks","kok","mai","ml","mni","mr","ne","or","pa","sa","sat","sd","ta","te","ur"],"areaServed":"IN","provider":{"@type":"NGO","name":"Rihai Foundation","url":"https://www.rihaifoundation.com/"}}</script>
 </head>
 <body>
 <header class="rfn-top">
@@ -62,9 +62,8 @@
   <div class="panel">
    <h2 data-u="step1"></h2>
    <div class="grid">
-    <div class="f"><span class="lab" data-u="scr"></span><fieldset class="seg"><legend class="visually-hidden">Language</legend>
-     <label><input type="radio" name="ui" value="hi" checked><span lang="hi">हिन्दी</span></label><label><input type="radio" name="ui" value="en"><span>English</span></label><label><input type="radio" name="ui" value="gu"><span lang="gu">ગુજરાતી</span></label></fieldset></div>
-    <div class="f"><label for="dlang" data-u="dl"></label><select id="dlang"><option value="hi">हिन्दी</option><option value="en">English</option><option value="gu">ગુજરાતી</option></select></div>
+    <div class="f"><label for="slang" data-u="scr"></label><select id="slang" autocomplete="off"></select></div>
+    <div class="f"><label for="dlang" data-u="dl"></label><select id="dlang" autocomplete="off"></select></div>
     <div class="f wide"><label for="state" data-u="state"></label><select id="state" autocomplete="off"></select></div>
    </div>
   </div>
@@ -87,7 +86,8 @@
    <h2 data-u="step3" style="font-size:18px;margin-bottom:6px"></h2>
    <h2 id="formTitle" tabindex="-1" style="outline:0"></h2>
    <div class="note" id="formNote" hidden></div>
-   <div class="f" style="max-width:420px;margin-bottom:18px"><label for="dlang2" data-u="dl"></label><select id="dlang2"><option value="hi">हिन्दी</option><option value="en">English</option><option value="gu">ગુજરાતી</option></select></div>
+   <div class="f" style="max-width:420px;margin-bottom:18px"><label for="dlang2" data-u="dl"></label><select id="dlang2" autocomplete="off"></select></div>
+   <p class="hint" data-p="own"></p>
    <p class="hint" data-p="req"></p>
    <div class="grid" id="fields"></div><datalist id="dists"></datalist>
    <p class="msg err" id="msg3" role="status" hidden></p>
@@ -150,7 +150,7 @@
 <dialog id="consent" aria-labelledby="cT"><h2 id="cT" data-u="c_t"></h2><p data-p="c_b"></p><button type="button" class="go" id="cYes" data-u="yes"></button><button type="button" class="go alt" id="cNo" data-u="no"></button></dialog>
 <div id="printArea"></div>
 <script src="app/districts.js"></script>
-<script src="js/jan-seva-data.js?v=1"></script>
-<script src="js/jan-seva.js?v=1"></script>
+<script src="js/jan-seva-data.js?v=3"></script>
+<script src="js/jan-seva.js?v=2"></script>
 </body>
 </html>

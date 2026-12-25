@@ -3,13 +3,20 @@
 (function(){
 'use strict';
 var R=window.RJS,$=function(i){return document.getElementById(i);};
-var IX={hi:0,en:1,gu:2},ui='hi',doc='hi',cur=null,vals={},blocks=null,typed='';
+var IX={hi:0,en:1,gu:2},ui='hi',doc='hi',spk='hi',cur=null,vals={},blocks=null,typed='';
 var BLANK='____________________';
+// code: [English, Hindi, own name, speech code, pattern for "text in another script"]
+var LG={hi:['Hindi','हिन्दी','हिन्दी','hi-IN','D'],en:['English','अंग्रेज़ी','','en-IN','E'],as:['Assamese','असमिया','অসমীয়া','as-IN','B'],bn:['Bengali','बंगाली','বাংলা','bn-IN','B'],brx:['Bodo','बोडो','बर\'','brx-IN','D'],doi:['Dogri','डोगरी','डोगरी','doi-IN','D'],gu:['Gujarati','गुजराती','ગુજરાતી','gu-IN','G'],kn:['Kannada','कन्नड़','ಕನ್ನಡ','kn-IN','K'],ks:['Kashmiri','कश्मीरी','کٲشُر','ks-IN','A'],kok:['Konkani','कोंकणी','कोंकणी','kok-IN','D'],mai:['Maithili','मैथिली','मैथिली','mai-IN','D'],ml:['Malayalam','मलयालम','മലയാളം','ml-IN','M'],mni:['Manipuri','मणिपुरी','ꯃꯤꯇꯩ ꯂꯣꯟ','mni-IN','Y'],mr:['Marathi','मराठी','मराठी','mr-IN','D'],ne:['Nepali','नेपाली','नेपाली','ne-NP','D'],or:['Odia','ओड़िया','ଓଡ଼ିଆ','or-IN','O'],pa:['Punjabi','पंजाबी','ਪੰਜਾਬੀ','pa-Guru-IN','P'],sa:['Sanskrit','संस्कृत','संस्कृतम्','sa-IN','D'],sat:['Santali','संताली','ᱥᱟᱱᱛᱟᱲᱤ','sat-IN','S'],sd:['Sindhi','सिंधी','سنڌي','sd-IN','A'],ta:['Tamil','तमिल','தமிழ்','ta-IN','T'],te:['Telugu','तेलुगु','తెలుగు','te-IN','L'],ur:['Urdu','उर्दू','اردو','ur-IN','A']};
+var SC={D:/[\u0904-\u0939]/,E:/[A-Za-z]{3,}/,B:/[\u0985-\u09b9]/,G:/[\u0a85-\u0ab9]/,K:/[\u0c85-\u0cb9]/,A:/[\u0620-\u06d3]/,M:/[\u0d05-\u0d39]/,Y:/[\uabc0-\uabe2]/,O:/[\u0b05-\u0b39]/,P:/[\u0a05-\u0a39]/,S:/[\u1c50-\u1c7f]/,T:/[\u0b85-\u0bb9]/,L:/[\u0c05-\u0c39]/};
+var RTL={ur:1,ks:1,sd:1},TL=window.RJSL=window.RJSL||{};
+function need(l){ // fetch one language's phrase file from this same site, only when chosen
+ if(l in IX||TL[l])return Promise.resolve();
+ return new Promise(function(ok,no){var s=document.createElement('script');s.src='js/jan-seva-lang/'+l+'.js?v=1';s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
 var U={
  step1:['अपना राज्य और भाषा चुनें','Choose your state and language','તમારું રાજ્ય અને ભાષા પસંદ કરો'],
  state:['राज्य / केंद्रशासित प्रदेश','State / Union Territory','રાજ્ય / કેન્દ્રશાસિત પ્રદેશ'],
  pick:['चुनें','Select','પસંદ કરો'],
- scr:['बोलने और स्क्रीन की भाषा','Language for speaking and screen','બોલવાની અને સ્ક્રીનની ભાષા'],
+ scr:['आप किस भाषा में बोलेंगे या लिखेंगे','Language you will speak or type in','બોલવાની અને સ્ક્રીનની ભાષા'],
  dl:['आवेदन किस भाषा में चाहिए','Language of the application','અરજી કઈ ભાષામાં જોઈએ'],
  step2:['आपको क्या काम है?','What do you need?','તમારે શું કામ છે?'],
  speak:['बोलकर आवेदन बनाएं','Speak your application','બોલીને અરજી બનાવો'],
@@ -44,6 +51,10 @@ var U={
  next:['इसे छापें, दस्तख़त करें, चुने हुए काग़ज़ लगाएँ और कार्यालय में देकर अपनी प्रति पर प्राप्ति की मुहर लें। यह पेज आवेदन अपने आप कहीं जमा नहीं करता।','Print it, sign it, attach the papers you ticked, submit it at the office and get a receipt stamp on your copy. This page does not submit it anywhere for you.','તેને છાપો, સહી કરો, પસંદ કરેલા કાગળો જોડો અને કચેરીમાં આપીને તમારી નકલ પર મળ્યાની મહોર લો. આ પેજ અરજી પોતાની જાતે ક્યાંય જમા કરતું નથી.'],
  sup:['यह सेवा रिहाई फाउंडेशन चलाता है। चाहें तो','This service is run by Rihai Foundation. If you wish, you can','આ સેવા રિહાઈ ફાઉન્ડેશન ચલાવે છે. ઇચ્છો તો'],
  sup2:['सहयोग कर सकते हैं','support it','સહયોગ કરી શકો છો'],
+ own:['नीचे की जानकारी आवेदन की भाषा में ही बोलें या लिखें। माइक इसी भाषा में सुनेगा।','Speak or type the details below in the language of the application. The mic listens in this language.',''],
+ lgnote:['इस भाषा का अनुवाद अभी भाषा के जानकार से जाँचा जाना बाकी है। जमा करने से पहले इस भाषा को अच्छी तरह जानने वाले से एक बार पढ़वा लें।','The wording in this language is yet to be checked by a language expert. Before submitting, have it read once by someone who knows the language well.',''],
+ nolang:['इस भाषा में बोलकर लिखने की सुविधा आपके ब्राउज़र में नहीं है। अपने फ़ोन के कीबोर्ड के माइक से बोलें या लिख दें।','Your browser cannot listen in this language. Use the mic on your phone keyboard, or type.',''],
+ lderr:['भाषा लोड नहीं हुई। इंटरनेट देखकर फिर कोशिश करें।','The language did not load. Check your internet and try again.',''],
  listen:['सुन रहे हैं… बोलिए','Listening… please speak','સાંભળી રહ્યા છીએ… બોલો'],
  novoice:['इस ब्राउज़र में बोलने की सुविधा नहीं है। अपने फ़ोन के कीबोर्ड का माइक दबाकर बोलें या लिख दें।','This browser does not support speaking. Use the mic on your phone keyboard, or type.','આ બ્રાઉઝરમાં બોલવાની સુવિધા નથી. તમારા ફોનના કીબોર્ડનું માઇક દબાવીને બોલો અથવા લખો.'],
  nomic:['आवाज़ नहीं मिल पाई। माइक की अनुमति देखें और फिर बोलें, या लिख दें।','No voice was received. Check microphone permission and try again, or type.','અવાજ મળ્યો નહીં. માઇકની પરવાનગી તપાસીને ફરી બોલો, અથવા લખો.'],
@@ -87,12 +98,18 @@ function chip(t){var b=el('button','chip');b.type='button';b.dataset.id=t.id;b.a
 /* ---------- understanding free text ---------- */
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u093c\u0abc]/g,'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();}
 function hit(tok,k){return tok.some(function(w){return w===k||(k.length>(/^[a-z]/.test(k)?4:2)&&w.indexOf(k)===0);});}
+function stem(w){return w.length>6?w.slice(0,w.length-2):w;}
 function match(text){
  var tok=norm(text).split(' '),out=[];
  R.T.forEach(function(t){var sc=0;(t.k||'').split(' ').forEach(function(k){if(!k)return;var p=k.split('~').map(norm);if(p.every(function(x){return hit(tok,x);}))sc+=p.length>1?3+p.length:2;});if(sc)out.push([sc,t]);});
+ var P=TL[spk];if(P&&!out.length){ // compare with the application names of that language; common words count less
+  var ids=R.T.filter(function(t){return P[t.id];}),df={},ws=ids.map(function(t){return norm(P[t.id]).split(' ').map(stem).filter(function(w,i,a){return w.length>1&&a.indexOf(w)===i;});});
+  ws.forEach(function(a){a.forEach(function(w){df[w]=(df[w]||0)+1;});});var tk=tok.map(stem);
+  ws.forEach(function(a,i){var sc=0;a.forEach(function(w){if(df[w]<11&&tk.some(function(x){return x===w||(x.length>3&&w.length>3&&(x.indexOf(w)===0||w.indexOf(x)===0));}))sc+=1/df[w];});if(sc)out.push([sc,ids[i]]);});}
  out.sort(function(a,b){return b[0]-a[0];});return out.slice(0,4).map(function(x){return x[1];});
 }
-function find(){
+function find(){need(spk).then(find2,find2);}
+function find2(){
  var x=$('need').value.trim();if(!x){say('empty','msg1');$('need').focus();return;}say('', 'msg1');typed=x;
  var m=match(x),b=$('hits');b.textContent='';b.hidden=false;
  b.appendChild(el('p','hint',m.length?u('found'):u('none')));
@@ -103,7 +120,7 @@ function prefill(t){ // only what the person actually said; shown for confirmati
  if(!typed)return;var n=norm(typed),ks=keys(t);
  if(ks.indexOf('detail')>=0&&!vals.detail)vals.detail=typed;
  var mb=typed.replace(/[\s-]/g,'').match(/(?:^|\D)([6-9]\d{9})(?!\d)/);if(mb&&!vals.mobile)vals.mobile=mb[1];
- if(ks.indexOf('oldrel')>=0&&!vals.oldrel){[[/पिता|father|papa|પિતા/,['पिता','father','પિતા']],[/माता|मां |माँ|mother|માતા/,['माता','mother','માતા']],[/पति|husband|પતિ/,['पति','husband','પતિ']],[/दादा|grandfather|દાદા/,['दादा','grandfather','દાદા']]].some(function(r){if(r[0].test(n)){vals.oldrel=r[1][IX[doc]];return true;}});}
+ if(ks.indexOf('oldrel')>=0&&!vals.oldrel){[[/पिता|father|papa|પિતા/,['पिता','father','પિતા']],[/माता|मां |माँ|mother|માતા/,['माता','mother','માતા']],[/पति|husband|પતિ/,['पति','husband','પતિ']],[/दादा|grandfather|દાદા/,['दादा','grandfather','દાદા']]].some(function(r){if(r[0].test(n)){if(doc in IX)vals.oldrel=r[1][IX[doc]];return true;}});}
 }
 
 /* ---------- form ---------- */
@@ -128,7 +145,7 @@ function form(){
  var sel=$('dlang2');sel.value=doc;
  notes($('formNote'),t,false);
  if(!vals.today)vals.today=new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2)+'-'+('0'+new Date().getDate()).slice(-2);
- t.f.split(' ').forEach(function(k){var q=/\*$/.test(k);k=k.replace('*','');var d=R.F[k];b.appendChild(field(k,q,d[0],d.slice(1,4),d[4]));});
+ t.f.split(' ').forEach(function(k){var q=/\*$/.test(k);k=k.replace('*','');if(k==='rel'&&!(doc in IX))return;var d=R.F[k];b.appendChild(field(k,q,d[0],d.slice(1,4),d[4]));});
  var ds=field('district',true,'text',U.dist);b.appendChild(ds);
  var dl=$('dists');dl.textContent='';var st=stateT();((window.RF_DISTRICTS||{})[st[1]]||[]).forEach(function(n){var o=el('option');o.value=n;dl.appendChild(o);});
  if(doc==='en')$('f_district').setAttribute('list','dists');
@@ -140,11 +157,11 @@ function form(){
 function notes(box,t,full){
  box.textContent='';if(t.r==='A')box.classList.add('amber');else box.classList.remove('amber');
  if(t.nt)box.appendChild(el('p','',R.N[t.nt][IX[ui]]));
- if(full){var p=el('p','',u('general')+' '),s=R.S[t.s],a=el('a','',s[0]);a.href=s[1];a.target='_blank';a.rel='noopener noreferrer';p.appendChild(a);box.appendChild(p);box.appendChild(el('p','',u('next')));}
+ if(full){if(!(doc in IX)){box.appendChild(el('p','',u('lgnote')));box.classList.add('amber');}var p=el('p','',u('general')+' '),s=R.S[t.s],a=el('a','',s[0]);a.href=s[1];a.target='_blank';a.rel='noopener noreferrer';p.appendChild(a);box.appendChild(p);box.appendChild(el('p','',u('next')));}
  box.hidden=!box.childNodes.length;
 }
 function go(force){
- var t=cur,m=[];t.f.split(' ').forEach(function(k){if(/\*$/.test(k)){k=k.replace('*','');if(!String(vals[k]==null?'':vals[k]).trim())m.push(R.F[k][IX[ui]+1]);}});
+ var t=cur,m=[];if(!(doc in IX)&&!TL[doc]){need(doc).then(function(){go(force);},function(){say('lderr','msg3');});return;}t.f.split(' ').forEach(function(k){if(/\*$/.test(k)){k=k.replace('*','');if(!String(vals[k]==null?'':vals[k]).trim())m.push(R.F[k][IX[ui]+1]);}});
  if(!String(vals.district||'').trim())m.push(u('dist'));
  if(m.length&&!force){var b=$('miss');b.hidden=false;$('missList').textContent=u('miss')+' '+m.join(', ');b.scrollIntoView({block:'center'});return;}
  blocks=build();paper();notes($('docNote'),t,true);mixNote();say('');show('s4');
@@ -175,7 +192,37 @@ function lines(tpl,out){ // prefixes are read from the template, never from what
   var c='',p=l.charAt(0);if(p==='^'){c='c b';l=l.slice(1);}else if(p==='*'){c='b';l=l.slice(1);}else if(p==='>'){c='r';l=l.slice(1);}else if(p==='~'){c='k';l=l.slice(1);}
   fill(l.replace(/\u0001/g,'\n')).split('\n').forEach(function(x){if(x.trim())out.push({t:x.trim(),c:c});});});
 }
+/* For the other Indian languages the application is a clear letter with "label: value" lines, so grammar stays correct whatever is typed. */
+var AU={'old-age-pension':'a_sw','widow-pension':'a_sw','disability-pension':'a_sw','ration-card-new':'a_food','ration-card-correction':'a_food','scholarship':'a_pr','income-certificate':'a_teh','residence-certificate':'a_teh','dm-complaint':'a_dm','sdm-application':'a_sdm','police-complaint':'a_sho','sp-application':'a_sp','rti-application':'a_pio','municipal-complaint':'a_mun','road-cleaning-complaint':'a_mun','bank-account-close':'a_bank','bank-branch-transfer':'a_bank','school-application':'a_pr','birth-certificate':'a_reg','death-certificate':'a_reg'};
+var LB={iplace:'place',days:'since',deadrel:'oldrel',syear:'period',whychange:'reason',fault:'detail',lladdr:'address',tnaddr:'address',newagency:'place',nocfor:'purpose'},OP={use:'use',whychange:'why',fault:'flt',what:'wh',mode:'md'};
+function build2(){
+ var t=cur,P=TL[doc],o=[],i=+$('state').value,sn=(P.states||(LG[doc][4]==='D'?R.ST.map(function(x){return x[0];}):R.ST.map(function(x){return x[1];})))[i];
+ function v(k){return OP[k]?(vals[k]===''||vals[k]==null?'':P[OP[k]+vals[k]]):val(k);}
+ function row(k){var x=v(k),l=P[LB[k]||k]||'';if(!x&&!new RegExp('(^| )'+k+'\\*').test(t.f))return;if(MULTI[k]&&x){o.push({t:l+':',c:'b'});x.split('\n').forEach(function(y){o.push({t:y,c:'n'});});}else o.push({t:l+': '+(x||BLANK),c:'n'});}
+ function sg(l){o.push({t:l+' - '+P.sign+': '+BLANK,c:'k'});}
+ var D=(vals.district||'').trim()||BLANK;
+ if(t.w){
+  o.push({t:P[t.id]+(t.r==='A'&&t.id!=='landlord-noc'?' ('+P.draft+')':''),c:'c b'});o.push({t:P.dt+': '+val('today'),c:''});o.push({t:P.pl+': '+D+', '+sn,c:'n'});
+  if(t.id==='affidavit'){['name','father','age','address'].forEach(row);o.push({t:P.oath,c:'b'});(val('facts#')||BLANK).split('\n').forEach(function(x){o.push({t:x,c:''});});o.push({t:P['true'],c:''});sg(P.name+': '+(val('name')||BLANK));return o;}
+  keys(t).forEach(row);
+  if(t.id==='rent-agreement'){['c1','c2','c3','c4'].forEach(function(k,n){o.push({t:(n+1)+'. '+P[k],c:''});});sg(P.landlord);sg(P.tenant);sg(P.witness+' 1');sg(P.witness+' 2');}
+  else{o.push({t:t.id==='landlord-noc'?P.noc:P.rec,c:''});sg(P.landlord);}
+  return o;
+ }
+ var own=/subject/.test(t.f),au=AU[t.id]||(t.c==='power'?'a_el':t.c==='gas'?'a_gas':'a_wat'),ap={'rti-application':'office','police-complaint':'station','bank-account-close':'bank','bank-branch-transfer':'bank','school-application':'school'}[t.id]||(t.c==='gas'?'agency':'');
+ o.push({t:P.to,c:'n'});o.push({t:t.id==='general-application'?(val('toany')||BLANK):P[au],c:'n'});if(ap)o.push({t:val(ap)||BLANK,c:'n'});o.push({t:D+', '+sn,c:'n'});
+ o.push({t:P.sub+': '+(own?(val('subject')||BLANK):P[t.id]),c:'b'});o.push({t:P.sir,c:''});o.push({t:P.submit,c:''});
+ var me=['name','father','husband','age','address','mobile'],ks=keys(t);me.forEach(function(k){if(ks.indexOf(k)>=0)row(k);});
+ var rest=ks.filter(function(k){return me.indexOf(k)<0&&['rel','subject','toany',ap].indexOf(k)<0;});
+ if(rest.length){o.push({t:P.matter,c:''});rest.forEach(row);}
+ o.push({t:P.ask,c:''});o.push({t:P['true'],c:''});o.push({t:P.thanks,c:''});
+ o.push({t:P.dt+': '+val('today'),c:'k'});o.push({t:P.pl+': '+D,c:'k n'});o.push({t:P.sign+': '+BLANK,c:'k'});o.push({t:P.name+': '+(val('name')||BLANK),c:'k n'});
+ var e=(t.d||'').split(' ').filter(function(k){return k&&vals.enc&&vals.enc[k];});
+ if(e.length){o.push({t:P.enc+':',c:'b s'});e.forEach(function(k,n){o.push({t:(n+1)+'. '+P['e_'+k],c:'n'});});}
+ return o;
+}
 function build(){
+ if(!(doc in IX))return build2();
  var t=cur,L=IX[doc],o=[],st=stateT();
  if(t.w){lines(t.t[L],o);return o;}
  o.push({t:W.to[L],c:'n'});fill(t.to[L]).split('\n').forEach(function(x){o.push({t:x,c:'n'});});o.push({t:(vals.district||BLANK).trim()+', '+st[L],c:'n'});
@@ -188,19 +235,19 @@ function build(){
  if(e.length){o.push({t:W.enc[L],c:'b s'});e.forEach(function(k,i){o.push({t:(i+1)+'. '+R.D[k][L],c:'n'});});}
  return o;
 }
-function paper(){var p=$('paper');p.textContent='';p.lang=doc;blocks.forEach(function(b){p.appendChild(el('p',b.c,b.t));});}
+function paper(){var p=$('paper');p.textContent='';p.lang=doc;p.dir=RTL[doc]?'rtl':'ltr';blocks.forEach(function(b){p.appendChild(el('p',b.c,b.t));});}
 function read(){ // what is on the paper now, with the person's own edits
  var o=[];Array.prototype.forEach.call($('paper').childNodes,function(n){var c=n.nodeType===1?n.className:'',x=(n.nodeType===1?n.innerText:n.textContent)||'';x.replace(/\u00a0/g,' ').split('\n').forEach(function(l){o.push({t:l.replace(/\s+$/,''),c:c});});});
  while(o.length&&!o[o.length-1].t)o.pop();return o;
 }
 function mixNote(){
  var s='';Object.keys(vals).forEach(function(k){if(typeof vals[k]==='string')s+=vals[k]+' ';});
- var D=/[\u0900-\u0963]/.test(s),G=/[\u0a80-\u0aff]/.test(s),E=/[A-Za-z]{3,}/.test(s);
- say((doc==='en'&&(D||G))||(doc==='hi'&&(G||E))||(doc==='gu'&&(D||E))?'mix':'','mix');
+ var own=LG[doc][4],bad=Object.keys(SC).some(function(k){return k!==own&&SC[k].test(s);});
+ say(bad?'mix':'','mix');
 }
 
 /* ---------- PDF: the browser itself shapes the text, so matras and joint letters stay correct ---------- */
-var PW=1654,PH=2339,MX=190,MY=170,FS=36,LH=60;
+var PW=1654,PH=2339,MX=190,MY=170,FS=36,LH=60,BL=42;
 function wrap(x,text,max){
  var out=[],line='';text.split(/\s+/).forEach(function(w){
   var tr=line?line+' '+w:w;if(x.measureText(tr).width<=max){line=tr;return;}
@@ -210,11 +257,12 @@ function wrap(x,text,max){
   g.forEach(function(ch){if(x.measureText(line+ch).width>max){out.push(line);line='';}line+=ch;});});
  out.push(line);return out;
 }
-function font(b){return (b?'700 ':'400 ')+FS+'px RJSdoc';}
+function font(b){return (b?'700 ':'400 ')+FS+'px '+(doc==='sd'?'RJSnaskh,':RTL[doc]?'RJSnast,':'')+'RJSdoc';}
 async function pages(bl){
  var all=bl.map(function(b){return b.t;}).join(' ')+' 0123456789/';
  await Promise.all([document.fonts.load(font(0),all),document.fonts.load(font(1),all)]);
- var c=[],x,y,cv;function np(){cv=document.createElement('canvas');cv.width=PW;cv.height=PH;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.fillStyle='#000';x.textBaseline='alphabetic';c.push([cv,x]);y=MY;}
+ var rt=!!RTL[doc];LH=doc==='sd'?70:rt?92:60;BL=doc==='sd'?46:rt?58:42;
+ var c=[],x,y,cv;function np(){cv=document.createElement('canvas');cv.width=PW;cv.height=PH;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.fillStyle='#000';x.textBaseline='alphabetic';x.direction=rt?'rtl':'ltr';x.textAlign='left';c.push([cv,x]);y=MY;}
  np();var bot=PH-MY,max=PW-2*MX;
  function lay(b){x.font=font(/\bb\b/.test(b.c));var ls=b.t?wrap(x,b.t,max):[''];return ls;}
  function gap(b){return /\bn\b/.test(b.c)?0:/\bk\b/.test(b.c)?26:/\bs\b/.test(b.c)?30:16;}
@@ -223,9 +271,9 @@ async function pages(bl){
   if(/\bk\b/.test(b.c)&&!(i&&/\bk\b/.test(bl[i-1].c))){var h=0;for(var j=i;j<bl.length&&/\bk\b/.test(bl[j].c);j++)h+=lay(bl[j]).length*LH+gap(bl[j]);if(y+h>bot&&h<bot-MY)np();ls=lay(b);}
   if(/\bb\b/.test(b.c)&&y+LH*2.5>bot)np();
   y+=y>MY?gap(b):0;
-  ls.forEach(function(l){if(y+LH>bot)np();x.font=font(/\bb\b/.test(b.c));var w=x.measureText(l).width;x.fillText(l,/\bc\b/.test(b.c)?(PW-w)/2:/\br\b/.test(b.c)?PW-MX-w:MX,y+42);y+=LH;});
+  ls.forEach(function(l){if(y+LH>bot)np();x.font=font(/\bb\b/.test(b.c));var w=x.measureText(l).width;x.fillText(l,/\bc\b/.test(b.c)?(PW-w)/2:(/\br\b/.test(b.c)!==rt)?PW-MX-w:MX,y+BL);y+=LH;});
  });
- if(c.length>1)c.forEach(function(p,i){p[1].font='400 26px RJSdoc';var s=(i+1)+' / '+c.length;p[1].fillText(s,(PW-p[1].measureText(s).width)/2,PH-80);});
+ if(c.length>1)c.forEach(function(p,i){p[1].font='400 26px RJSdoc';p[1].direction='ltr';var s=(i+1)+' / '+c.length;p[1].fillText(s,(PW-p[1].measureText(s).width)/2,PH-80);});
  return c.map(function(p){return p[0];});
 }
 async function pdf(){
@@ -250,10 +298,10 @@ function plain(){return read().map(function(b){return b.t;}).join('\n');}
 async function copy(t){try{await navigator.clipboard.writeText(t);}catch(e){var a=el('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();if(!ok)throw e;}}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function word(){
- var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Application</title><style>@page{size:A4;margin:2cm 2.3cm}body{font-family:"Nirmala UI","Noto Sans Devanagari","Noto Sans Gujarati",Mangal,Shruti,Arial;font-size:12pt;line-height:1.5}p{margin:6pt 0}.c{text-align:center}.r{text-align:right}.b{font-weight:bold}.k{margin:12pt 0 0}.n{margin:0}</style></head><body>'+read().map(function(b){return '<p class="'+b.c+'">'+(esc(b.t)||'&nbsp;')+'</p>';}).join('')+'</body></html>';
+ var rt=RTL[doc]?' dir="rtl"':'',h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Application</title><style>@page{size:A4;margin:2cm 2.3cm}body{font-family:"Nirmala UI","Noto Sans",Mangal,Arial;font-size:12pt;line-height:1.5}p{margin:6pt 0}.c{text-align:center}.r{text-align:right}.b{font-weight:bold}.k{margin:12pt 0 0}.n{margin:0}</style></head><body'+rt+'>'+read().map(function(b){return '<p'+rt+' class="'+b.c+'">'+(esc(b.t)||'&nbsp;')+'</p>';}).join('')+'</body></html>';
  save(new Blob(['\ufeff',h],{type:'application/msword'}),fname('doc'));say('ok_word');
 }
-function print(){var h=$('printArea');h.textContent='';h.lang=doc;read().forEach(function(b){h.appendChild(el('p',b.c,b.t||'\u00a0'));});document.fonts.ready.then(function(){window.print();});}
+function print(){var h=$('printArea');h.textContent='';h.lang=doc;h.dir=RTL[doc]?'rtl':'ltr';read().forEach(function(b){h.appendChild(el('p',b.c,b.t||'\u00a0'));});document.fonts.ready.then(function(){window.print();});}
 async function wa(){
  var b=await pdf(),f=new File([b],fname('pdf'),{type:'application/pdf'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}
@@ -267,21 +315,23 @@ function talk(i,b,m){
  if(!SR){say('novoice',m);i.focus();return;}
  if(rec){rec.stop();return;}
  if(!agreed){pend=[i,b,m];$('consent').showModal();return;}
- var base=i.value.trim(),r=rec=new SR(),got=false,err=false;r.lang={hi:'hi-IN',en:'en-IN',gu:'gu-IN'}[ui];r.interimResults=true;r.maxAlternatives=1;
+ var base=i.value.trim(),r=rec=new SR(),got=false,err=false;r.lang=LG[i.id==='need'?spk:doc][3];r.interimResults=true;r.maxAlternatives=1;
  r.onstart=function(){b.classList.add('on');say('listen',m);};
  r.onresult=function(e){var s='';for(var q=0;q<e.results.length;q++)s+=e.results[q][0].transcript;got=!!s;i.value=(base?base+' ':'')+s;i.dispatchEvent(new Event('input'));};
- r.onerror=function(){err=true;};
- r.onend=function(){rec=null;b.classList.remove('on');say(got?'':'nomic',m);if(got&&i.id==='need')find();};
+ r.onerror=function(e){err=e.error;};
+ r.onend=function(){rec=null;b.classList.remove('on');say(got?'':err==='language-not-supported'?'nolang':'nomic',m);if(got&&i.id==='need')find();};
  try{r.start();}catch(e){rec=null;say('nomic',m);}
 }
 
 /* ---------- wiring ---------- */
-function setUi(v){ui=v;document.querySelectorAll('[name=ui]').forEach(function(r){r.checked=r.value===v;});paint();if(!$('hits').hidden&&typed)find();}
-function setDoc(v){doc=v;$('dlang').value=v;$('dlang2').value=v;}
+function langs(e,v){Object.keys(LG).forEach(function(k){var g=LG[k],o=el('option','',g[0]+' · '+g[1]+(g[2]&&g[2]!==g[1]?' · '+g[2]:''));o.value=k;e.appendChild(o);});e.value=v;}
+var picked=false;
+function setDoc(v){doc=v;$('dlang').value=v;$('dlang2').value=v;need(v).catch(function(){});}
 document.addEventListener('DOMContentLoaded',function(){
  var mn=document.querySelector('.rfn-menu');mn.addEventListener('click',function(){var n=$('rfnNav');n.classList.toggle('open');mn.setAttribute('aria-expanded',n.classList.contains('open'));});
- document.querySelectorAll('[name=ui]').forEach(function(r){r.onchange=function(){setUi(r.value);setDoc(r.value);};});
- $('dlang').onchange=function(){setDoc(this.value);};$('dlang2').onchange=function(){setDoc(this.value);form();};
+ langs($('slang'),'hi');langs($('dlang'),'hi');langs($('dlang2'),'hi');
+ $('slang').onchange=function(){spk=this.value;need(spk).catch(function(){});if(!picked)setDoc(spk);};
+ $('dlang').onchange=function(){picked=true;setDoc(this.value);};$('dlang2').onchange=function(){picked=true;setDoc(this.value);form();};
  $('state').onchange=function(){say('','msg1');};
  $('bSpeak').onclick=function(){talk($('need'),this,'msg1');};$('bWrite').onclick=function(){$('need').focus();$('need').scrollIntoView({block:'center'});};
  $('bFind').onclick=find;$('need').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();find();}});
@@ -294,6 +344,6 @@ document.addEventListener('DOMContentLoaded',function(){
  $('bNew').onclick=function(){vals={};typed='';blocks=null;cur=null;$('need').value='';$('paper').textContent='';$('printArea').textContent='';$('fields').textContent='';$('hits').hidden=true;show('s1');};
  $('paper').addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));});
  $('cYes').onclick=function(){agreed=true;$('consent').close();if(pend)talk.apply(null,pend);};$('cNo').onclick=function(){$('consent').close();if(pend)pend[0].focus();};
- setUi('hi');setDoc('hi');$('tool').hidden=false;
+ paint();$('tool').hidden=false;
 });
 })();
