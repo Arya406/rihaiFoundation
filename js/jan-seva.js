@@ -58,7 +58,7 @@ var U={
  listen:['सुन रहे हैं… बोलिए','Listening… please speak','સાંભળી રહ્યા છીએ… બોલો'],
  novoice:['इस ब्राउज़र में बोलने की सुविधा नहीं है। अपने फ़ोन के कीबोर्ड का माइक दबाकर बोलें या लिख दें।','This browser does not support speaking. Use the mic on your phone keyboard, or type.','આ બ્રાઉઝરમાં બોલવાની સુવિધા નથી. તમારા ફોનના કીબોર્ડનું માઇક દબાવીને બોલો અથવા લખો.'],
  nomic:['आवाज़ नहीं मिल पाई। माइक की अनुमति देखें और फिर बोलें, या लिख दें।','No voice was received. Check microphone permission and try again, or type.','અવાજ મળ્યો નહીં. માઇકની પરવાનગી તપાસીને ફરી બોલો, અથવા લખો.'],
- photo:['लिखे हुए काग़ज़ की फ़ोटो डालें','Upload a photo of a written note',''],
+ photo:['फ़ोटो से आवेदन बनाएं','Use a photo of your note',''],
  p_t:['काग़ज़ पर लिखिए, फ़ोटो डालिए','Write on paper, add a photo',''],
  p_tip:['काग़ज़ पर साफ़ और बड़े अक्षरों में, हर बात अलग लाइन में लिखिए या किसी से लिखवाइए, जैसे:','On paper, write clearly in large letters, each thing on its own line, like this:',''],
  p_cam:['फ़ोटो खींचें','Take a photo',''],p_gal:['फ़ोन से फ़ोटो चुनें','Choose from phone',''],

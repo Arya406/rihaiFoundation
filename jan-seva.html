@@ -24,7 +24,7 @@
 	<link href="css/custom.css?v=3.0" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link href="css/rf-new.css?v=7" rel="stylesheet">
-	<link href="css/jan-seva.css?v=7" rel="stylesheet">
+	<link href="css/jan-seva.css?v=8" rel="stylesheet">
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rihai Jan Seva","alternateName":"रिहाई जन सेवा","url":"https://www.rihaifoundation.com/jan-seva","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["hi","en","as","bn","brx","doi","gu","kn","ks","kok","mai","ml","mni","mr","ne","or","pa","sa","sat","sd","ta","te","ur"],"areaServed":"IN","provider":{"@type":"NGO","name":"Rihai Foundation","url":"https://www.rihaifoundation.com/"}}</script>
 </head>
 <body>
@@ -99,9 +99,12 @@
  <section id="s1">
   <div class="panel start">
    <div class="f"><label for="slang" data-u="scr"></label><select id="slang" autocomplete="off"></select></div>
-   <button type="button" class="go huge" id="bSpeak"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span data-u="speak"></span></button>
+   <div class="ways">
+    <button type="button" class="way main" id="bSpeak"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span data-u="speak"></span></button>
+    <button type="button" class="way" id="bPhoto"><i class="fa-solid fa-camera" aria-hidden="true"></i><span data-u="photo"></span></button>
+    <button type="button" class="way" id="bWrite"><i class="fa-solid fa-pen" aria-hidden="true"></i><span data-u="write"></span></button>
+   </div>
    <div class="substart" data-u="sp_sub"></div>
-   <div class="duo2" style="margin:0"><button type="button" class="go alt" id="bPhoto"><i class="fa-solid fa-camera" aria-hidden="true"></i><span data-u="photo"></span></button><button type="button" class="go alt" id="bWrite"><i class="fa-solid fa-pen" aria-hidden="true"></i><span data-u="write"></span></button></div>
   </div>
   <div id="byHand" hidden>
   <div class="panel">
@@ -248,6 +251,6 @@
 <script src="js/join-us-modal.js?v=2"></script>
 <script src="app/districts.js"></script>
 <script src="js/jan-seva-data.js?v=3"></script>
-<script src="js/jan-seva.js?v=7"></script>
+<script src="js/jan-seva.js?v=8"></script>
 </body>
 </html>
