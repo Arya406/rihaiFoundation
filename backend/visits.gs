@@ -38,9 +38,11 @@ function rvBook_(){
   return SpreadsheetApp.openById(id);
 }
 function rfPrepareVisits_(){
-  var book=SpreadsheetApp.getActiveSpreadsheet();
-  if(!book)throw Error('Open from the target spreadsheet editor');
   var properties=PropertiesService.getScriptProperties(),prior=properties.getProperty('RF_VISIT_BOOK');
+  /* Rihai App Backend is a standalone script: its data sheet is the SHEET_ID property. */
+  var sheetId=properties.getProperty('SHEET_ID');
+  var book=sheetId?SpreadsheetApp.openById(sheetId):SpreadsheetApp.getActiveSpreadsheet();
+  if(!book)throw Error('No target spreadsheet');
   if(prior&&prior!==book.getId())throw Error('Spreadsheet mismatch');
   if(typeof rfLegacyPost_!=='function'||typeof xHandle!=='function'||typeof mHandle!=='function')throw Error('Backend incomplete');
   properties.setProperty('RF_VISIT_BOOK',book.getId());
@@ -50,6 +52,8 @@ function rfPrepareVisits_(){
   }
   return 'Visit store and cleanup configured';
 }
+// Names ending in _ are hidden from the editor's Run menu; run this one once.
+function rfSetupVisits(){return rfPrepareVisits_()}
 function rvStore_(){
   var ss=rvBook_(),s=ss.getSheetByName('RFVisitV1');
   if(!s){s=ss.insertSheet('RFVisitV1');s.appendRow(['key','payload','expires']);}
@@ -212,7 +216,7 @@ function doPost(e){
           var l=LockService.getScriptLock();l.waitLock(10000);
           try{
             var d=rvStore_(),k='c:'+String(b.caseId).trim(),v=d.get(k);
-            if(v&&(a==='addUpdate'||(v.who&&v.who!==String(b.volunteerId||''))))d.set(k,null);
+            if(v&&(a==='addUpdate'||(b.volunteerId!==undefined&&v.who&&v.who!==String(b.volunteerId))))d.set(k,null);
             SpreadsheetApp.flush();
           }finally{l.releaseLock()}
         }
