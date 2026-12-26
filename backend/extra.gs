@@ -4,7 +4,7 @@
 var X_HEAD = {
   XPosts: ['id','userId','post','area','updated'],
   XStatus: ['id','userId','name','district','state','availability','done','score','total','updated'],
-  XMsg: ['id','district','state','userId','name','text','created'],
+  XMsg: ['id','district','state','userId','name','text','created','level'],
   XExpense: ['id','userId','name','district','state','date','amount','purpose','status','by','created'],
   XCamp: ['id','district','state','date','place','note','by','created'],
   XGrievance: ['id','userId','name','district','text','status','reply','created'],
@@ -18,7 +18,8 @@ function xHandle(body, me, db, now) {
   function no(e) { return {ok: false, error: e || 'not_allowed'}; }
   if (!me || !me.id) return no('auth');
   var member = me.admin || (me.role === 'volunteer' && me.approved === true);
-  if (!member) return no();
+  var intern = me.role === 'trainee' && me.approved === true && ['xProfile','xPrograms','xInterns','xInternJoin','xInternDay','xInbox','xRead','xGrievanceAdd','xGrievances'].indexOf(a) >= 0;
+  if (!member && !intern) return no();
   function low(s) { return String(s || '').trim().toLowerCase(); }
   function clean(s, n) { return String(s == null ? '' : s).trim().slice(0, n || 500); }
   function hasNumber(s) { return /(\d[\s-]?){10,}/.test(String(s).replace(/[०-९]/g, '0')); }
@@ -47,7 +48,7 @@ function xHandle(body, me, db, now) {
 
   if (a === 'xProfile') {
     var st = db.rows('XStatus').filter(mine)[0] || {};
-    return {ok: true, post: post ? post.post : '', admin: !!me.admin, availability: st.availability || 'free', done: +st.done || 0};
+    return {ok: true, role: me.role, post: post ? post.post : '', admin: !!me.admin, availability: st.availability || 'free', done: +st.done || 0};
   }
   if (a === 'xAvail') {
     if (['free', 'busy', 'leave'].indexOf(body.status) < 0) return no('bad');
@@ -77,8 +78,10 @@ function xHandle(body, me, db, now) {
   }
   if (a === 'xMsgs') {
     return {ok: true, msgs: newest(db.rows('XMsg').filter(function (r) {
+      if (r.level === 'national') return true;
+      if (r.level === 'state') return low(r.state) === low(me.state);
       return (low(r.district) === low(me.district) && low(r.state) === low(me.state)) || inScope(r);
-    }), 50).map(function (r) { return {name: r.name, district: r.district, text: r.text, created: r.created}; })};
+    }), 50).map(function (r) { var ack = db.rows('XAck').some(function (x) { return x.userId === me.id && x.msgId === r.id; }); return {id: r.id, level: r.level || '', ack: ack, name: r.name, district: r.district, text: r.text, created: r.created}; })};
   }
   if (a === 'xSend') {
     var text = clean(body.text);
@@ -134,17 +137,18 @@ function xHandle(body, me, db, now) {
     if (!q || !rep) return no('bad');
     db.update('XGrievance', q.id, {reply: rep, status: 'closed'}); log('grievance_reply', q.id); return {ok: true};
   }
-  return no('unknown');
+  return mHandle(body, me, db, now, {no: no, low: low, clean: clean, post: post, inScope: inScope, hasNumber: hasNumber, uid: uid, log: log, lead: me.admin || !!post});
 }
 
 /* Google Sheet storage. Sheets are created on first use; text is never read as a formula. */
 function xDb() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  function sh(n) { var s = ss.getSheetByName(n); if (!s) { s = ss.insertSheet(n); s.appendRow(X_HEAD[n]); s.getRange('A:Z').setNumberFormat('@'); } return s; }
+  var heads = {}; [X_HEAD, M_HEAD].forEach(function (o) { for (var k in o) heads[k] = o[k]; });
+  function sh(n) { var s = ss.getSheetByName(n); if (!s) { s = ss.insertSheet(n); s.appendRow(heads[n]); s.getRange('A:Z').setNumberFormat('@'); } return s; }
   function safe(v) { v = v == null ? '' : String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
   return {
     rows: function (n) { var v = sh(n).getDataRange().getDisplayValues(), h = v.shift(); return v.map(function (r) { var o = {}; h.forEach(function (k, i) { o[k] = r[i]; }); return o; }); },
-    add: function (n, o) { sh(n).appendRow(X_HEAD[n].map(function (k) { return safe(o[k]); })); },
+    add: function (n, o) { sh(n).appendRow(heads[n].map(function (k) { return safe(o[k]); })); },
     update: function (n, id, patch) {
       var s = sh(n), v = s.getDataRange().getDisplayValues(), h = v[0];
       for (var i = 1; i < v.length; i++) if (v[i][0] === id) { for (var k in patch) s.getRange(i + 1, h.indexOf(k) + 1).setValue(safe(patch[k])); return; }
