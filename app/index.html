@@ -432,7 +432,7 @@ function forgot(){setNav('cases');var role='client',rt=roleTabs(function(r){role
     call({action:'resetPin',phone:ph,role:role,pin:p1,otp:otp,otpSession:F.s}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));
       page('<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><h2>'+B(['New PIN is set ✓','नया PIN बन गया ✓'])+'</h2><p>'+B(['Now log in with your mobile number and the new PIN.','अब अपने मोबाइल नंबर और नए PIN से लॉगिन करें।'])+'</p><button class="btn pri" type="button" onclick="location.hash=\'#login\'">'+B(k('login'))+'</button></div>')}).catch(function(){busy(btn,false);showErr(P(ERR.net))})}}
 function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
-function logout(){S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);go('#home')}
+function logout(){S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
 /* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
 function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
   var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
@@ -453,6 +453,7 @@ function verifyCard(u,next){return '';/* removed 21 Dec 2026: members verify the
 function pinCard(next){if(!S.newPin)return '';var pc='<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><div class="lbl">'+esc(P(['Registration done ✓','रजिस्ट्रेशन हो गया ✓']))+'</div><p style="margin:0 0 6px">'+B(['Your login PIN — you set it yourself, please remember it:','आपका लॉगिन PIN — यह आपने खुद बनाया है, इसे याद रखें:'])+'</p><p style="font-size:30px;letter-spacing:6px;color:var(--p);margin:6px 0"><b>'+esc(S.newPin)+'</b></p><p class="mut" style="margin:0">'+B(S.user&&S.user.role!=='client'?['Your mobile number is verified. Our team will only check your ID card and then confirm your registration.','आपका मोबाइल नंबर सत्यापित हो गया। हमारी टीम सिर्फ़ आपका ID कार्ड जाँचेगी और फिर आपका रजिस्ट्रेशन पक्का करेगी।']:['Our team will call you between 9 am and 9 pm.','हमारी टीम सुबह 9 से रात 9 बजे के बीच आपको फ़ोन करेगी।'])+'</p>'+(next?'<button class="btn pri pinGo" type="button" data-next="'+esc(next)+'">'+B(['Continue','आगे बढ़ें'])+' →</button>':'')+'</div>';return pc}
 /* WhatsApp channel for each kind of member — kept separate. Update the links here once the three channels are made. */
 var CH={advocate:'https://whatsapp.com/channel/0029Vb9O5toFcow9BM4lEl2T',volunteer:'https://whatsapp.com/channel/0029VbEYAkOK0IBcMxLYWC1F',trainee:'https://whatsapp.com/channel/0029VbE0LZ4HwXbJbxUmTL0r'};
+function helpBtn(){return '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('शिकायत / मदद — '+(S.user&&S.user.name||'')+' ('+(S.user&&S.user.district||'')+'): ')+'">'+B(['Complaint or help','शिकायत या मदद'])+'</a>'}
 function chCard(){var kd=(S.user&&S.user.role)||store.get('rf_kind');var u=CH[kd];if(!u)return '';
   return '<div class="card" style="border:2px solid #A9DAD3"><div class="lbl">'+esc(P(['Join our WhatsApp channel','हमारे व्हाट्सएप चैनल से जुड़ें']))+'</div><p style="margin:0 0 6px">'+B(['All updates and work for you will come here first. Please tap Follow.','आपके लिए हर अपडेट और काम की जानकारी सबसे पहले यहीं आएगी। कृपया "फ़ॉलो" दबाएँ।'])+'</p>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" data-tk="chfollow" href="'+u+'" target="_blank" rel="noopener">'+WA+' '+B(['Follow the channel','चैनल फ़ॉलो करें'])+'</a></div>'}
@@ -463,7 +464,7 @@ function traineeHome(){setNav('cases');needAuth(function(){if(S.user.role!=='tra
 function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+chCard());return go(next)})}
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
-  page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+'<div class="cnew" data-c="'+esc(c.caseId)+'"></div>'+
@@ -607,11 +608,16 @@ function newCase(){setNav('cases');needAuth(function(){
     if(rec){rec.stop();return}rec=new SpeechRec();rec.lang=micLang;rec.interimResults=false;rec.continuous=true;var ta=document.getElementById('desc');
     rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)ta.value+=(ta.value?' ':'')+e.results[i][0].transcript};
     rec.onend=function(){rec=null;mb.className='micbtn'};rec.onerror=function(){rec=null;mb.className='micbtn'};rec.start();mb.className='micbtn on'}}
-  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
+  var DF=['type','person','relation','ps','fir','secs','desc'],dr={};try{dr=JSON.parse(store.get('rf_draft'))||{}}catch(e){}
+  DF.forEach(function(id){var e=document.getElementById(id);if(e&&dr[id])e.value=dr[id]});
+  var keep=function(){var o={};DF.forEach(function(id){o[id]=val(id)});store.set('rf_draft',JSON.stringify(o))};
+  document.getElementById('f').addEventListener('input',keep);document.getElementById('f').addEventListener('change',keep);
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();keep();
     var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:distVal('district','distOther'),policeStation:val('ps'),firNumber:val('fir'),sections:val('secs'),description:val('desc'),clientName:S.user.name};
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
     var fs=DOCS.slice(0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
+      store.set('rf_draft',null);
       try{gtag('event','generate_lead',{case_type:b.caseType,state:b.state,district:b.district})}catch(e){}
       page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a></div>')})
     .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
@@ -669,7 +675,7 @@ function volunteer(){setNav('cases');needAuth(function(){
   var ok=S.user.approved===true&&!!S.user.hasId;
   page(verifyCard(S.user)+idBox()+(window.RFCard?RFCard.box(S.user):'')+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
-  '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
+  '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
   if(!ok)return;var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
