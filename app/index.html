@@ -206,6 +206,7 @@ input,select,textarea{border-radius:12px;background:#fff}
 <script src="/app/idcard.js"></script>
 <script src="/app/assign.js"></script>
 <script src="/app/training.js"></script>
+<script src="/app/work.js"></script>
 <script>
 (function(){
 'use strict';
@@ -465,7 +466,7 @@ function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;
+  document.getElementById('lo').onclick=logout;if(S.user.admin)workBtn();
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+'<div class="cnew" data-c="'+esc(c.caseId)+'"></div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
@@ -677,13 +678,17 @@ function volunteer(){setNav('cases');needAuth(function(){
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
-  if(!ok)return;var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
+  if(!ok)return;workBtn();var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p><p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b> — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a></p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){document.getElementById('vl').textContent=P(ERR.net)})})}
 
 function learn(){setNav('cases');needAuth(function(){if(!window.RFTrain||!(S.user.admin||(RFTrain.reviewed&&S.user.role==='volunteer'&&S.user.approved===true)))return go(homeOf(S.user.role));
-  page(backBtn(homeOf(S.user.role))+'<div id="trn"></div>');RFTrain.render(document.getElementById('trn'),S.user,store,esc)})}
+  page(backBtn(homeOf(S.user.role))+'<div id="trn"></div>');RFTrain.render(document.getElementById('trn'),S.user,store,esc,function(p){call({action:'xProgress',token:S.token,done:p.done||0,score:p.final?p.final.s:0,total:p.final?p.final.t:0}).catch(function(){})})})}
+function work(){setNav('cases');needAuth(function(){if(!window.RFWork||!(S.user.admin||S.user.role==='volunteer'))return go(homeOf(S.user.role));
+  page(backBtn(homeOf(S.user.role))+'<div id="wrk">'+esc(P(k('wait')))+'</div>');RFWork.render(document.getElementById('wrk'),call,S.token,esc).then(function(ok){if(!ok)go(homeOf(S.user.role))}).catch(function(){document.getElementById('wrk').textContent=P(ERR.net)})})}
+/* The "My work" button appears only once the backend supports it. */
+function workBtn(){if(!window.RFWork)return;var tk=S.token;call({action:'xProfile',token:tk}).then(function(r){var lo=document.getElementById('lo');if(!r.ok||!lo||S.token!==tk)return;var b=document.createElement('button');b.type='button';b.className='btn sec';b.textContent=P(['My work','मेरा काम']);b.onclick=function(){location.hash='#work'};lo.parentNode.insertBefore(b,lo)}).catch(function(){})}
 // ---- Team panel (admins only): leads by district, assign volunteer/advocate, register a matter for a family ----
 var TD=null,TF='';
 function waLink(ph,msg){return 'https://wa.me/91'+String(ph).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(msg)}
@@ -722,6 +727,8 @@ function teamLeads(reload){var el=document.getElementById('tb');
       '<div class="card"><h2>'+B(['Leads by district','ज़िलेवार लीड'])+'</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="text-align:left;color:var(--mut)"><th>'+esc(P(['District','ज़िला']))+'</th><th>'+esc(P(['Leads','लीड']))+'</th><th>'+esc(P(['Unassigned','बाकी']))+'</th><th>'+esc(P(['Volunteers','वॉलंटियर']))+'</th></tr>'+
       (rows.length?rows.map(function(r){var key=r.d+'|'+r.s;return '<tr data-dist="'+esc(key)+'" style="border-top:1px solid var(--line);cursor:pointer'+(TF===key?';background:#E9F7F4':'')+'"><td style="padding:8px 4px"><b>'+esc(r.d)+'</b><br><small class="mut">'+esc(r.s)+'</small></td><td>'+r.t+'</td><td>'+(r.n?'<b style="color:#b45309">'+r.n+'</b>':'0')+'</td><td>'+(volBy[r.d]||0)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="mut">'+esc(P(['No leads yet','अभी कोई लीड नहीं']))+'</td></tr>')+'</table>'+
       (TF?'<button class="btn ghost" id="clr">'+esc(P(['Show all districts','सारे ज़िले दिखाएँ']))+'</button>':'')+'</div>';
+    var late=cs.filter(function(c){return c.status==='New'&&Date.now()-new Date(c.created)>3*864e5});
+    if(late.length)html+='<div class="card" style="border:2px solid #E8B04B"><h2>'+B(['Delayed (over 3 days)','देरी वाले मामले (3 दिन से ज़्यादा)'])+': '+late.length+'</h2><p>'+late.map(function(c){return esc(c.caseId+' • '+c.district)}).join('<br>')+'</p></div>';
     var list=cs.filter(function(c){return !TF||((c.district||'—')+'|'+(c.state||''))===TF}).slice().reverse();
     html+='<div class="card"><h2>'+B(TF?['Leads of '+TF.split('|')[0],TF.split('|')[0]+' की लीड']:['All leads','सारी लीड'])+'</h2>'+list.map(function(c){
       var vo=d.volunteers.slice().sort(function(a,b){return (b.district===c.district)-(a.district===c.district)}),ad=d.advocates.slice().sort(function(a,b){return (b.district===c.district)-(a.district===c.district)});
@@ -828,7 +835,7 @@ function prepMany(files){files=files.filter(Boolean);if(files.length<2)return pr
     return {name:'id-front-back.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)}})}
 
 function route(){var h=location.hash||'#home';window.scrollTo(0,0);
-  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#learn')return learn();if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
+  if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#learn')return learn();if(h==='#work')return work();if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();if(h.indexOf('#id/')===0&&window.RFCard)return RFCard.verify(app,decodeURIComponent(h.slice(4)),call);
   home()}
 window.addEventListener('hashchange',route);
