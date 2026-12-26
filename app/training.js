@@ -712,7 +712,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function render(el,user,store,esc){
   var key='rf_tr_'+(user.id||user.phone||user.code||'me'),p={};try{p=JSON.parse(store.get(key))||{}}catch(e){}
   function save(){store.set(key,JSON.stringify(p))}
-  var note='<p class="mut" style="background:#FFF8EA;border-radius:10px;padding:8px;margin-top:12px">यह जानकारी केवल जागरूकता के लिए है। हम वकील नहीं हैं। अधिक जानकारी के लिए अधिवक्ता से संपर्क करें।</p>';
+  var note='<p class="mut" style="font-size:12px;text-align:center;margin:14px 0 0">केवल जागरूकता के लिए, यह कानूनी सलाह नहीं है। अपने मामले में अधिवक्ता से संपर्क करें।</p>';
   function list(){var o=openDay(p,today()),h='<div class="card"><h2>सेवा साथी प्रशिक्षण</h2><p>20 दिन का प्रशिक्षण, 21वें दिन परीक्षा। एक दिन में एक नया पाठ खुलता है।</p><p><b>पूरे हुए: '+(p.done||0)+' / 20</b></p>';
     DAYS.forEach(function(d,i){var n=i+1,can=n<=o,ok=n<=(p.done||0);h+='<button type="button" class="btn '+(can&&!ok?'pri':'ghost')+'" data-day="'+n+'"'+(can?'':' disabled')+' style="text-align:left">'+(ok?'✅ ':can?'📖 ':'🔒 ')+'दिन '+n+': '+esc(d[0])+'</button>'});
     var f=(p.done||0)>=20&&o>=21;h+='<button type="button" class="btn '+(f?'pri':'ghost')+'" data-final="1"'+(f?'':' disabled')+'>'+(f?'📝 ':'🔒 ')+'दिन 21: परीक्षा</button>';
