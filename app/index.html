@@ -358,6 +358,19 @@ var S={token:store.get('rf_token'),user:null},app=document.getElementById('app')
 var DEV=store.get('rf_dev');if(!DEV){DEV='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('rf_dev',DEV)}
 function call(body){body.device=DEV;return fetch(API,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',keepalive:body.action==='vStop',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 var visits=window.RFVisits&&RFVisits.setup(call,S);
+/* Lists open at once from the last copy kept on this phone, then refresh quietly. Logout removes the copies. */
+function fast(body,show){
+  var key='rfc_'+((S.user&&S.user.id)||'')+'_'+body.action,old=store.get(key),shown=false,tk=S.token,at=location.hash;
+  if(old){try{show(JSON.parse(old));shown=true}catch(e){}}
+  return call(body).then(function(r){
+    if(S.token!==tk||location.hash!==at)return;
+    if(!r.ok){if(!shown||r.error==='auth')show(r);return}
+    var now=JSON.stringify(r);
+    if(now.length<400000)store.set(key,now);
+    if(!shown||now!==old)show(r);
+  }).catch(function(e){if(!shown)throw e});
+}
+function dropCopies(){try{Object.keys(localStorage).forEach(function(x){if(x.indexOf('rfc_')===0)localStorage.removeItem(x)})}catch(e){}}
 /* App stores require that an account holder can ask for deletion from inside the app. */
 function acctBox(){if(!visits)return;var lo=document.getElementById('lo'),b=document.createElement('div');lo.parentNode.insertBefore(b,lo.nextSibling);visits.account(b,logout)}
 function visitBtn(c){
@@ -518,7 +531,7 @@ function forgot(){setNav('cases');var role='client',rt=roleTabs(function(r){role
     call({action:'resetPin',phone:ph,role:role,pin:p1,otp:otp,otpSession:F.s}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));
       page('<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><h2>'+B(['New PIN is set ✓','नया PIN बन गया ✓'])+'</h2><p>'+B(['Now log in with your mobile number and the new PIN.','अब अपने मोबाइल नंबर और नए PIN से लॉगिन करें।'])+'</p><button class="btn pri" type="button" onclick="location.hash=\'#login\'">'+B(k('login'))+'</button></div>')}).catch(function(){busy(btn,false);showErr(P(ERR.net))})}}
 function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
-function logout(){if(visits)visits.stop();TD=null;S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
+function logout(){dropCopies();if(visits)visits.stop();TD=null;S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
 /* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
 function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
   var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
@@ -552,7 +565,7 @@ function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;acctBox();if(S.user.admin)workBtn();
-  call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
+  fast({action:'myCases',token:S.token},function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+'<div class="cnew" data-c="'+esc(c.caseId)+'"></div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
       visitBtn(c)+(c.note?'<p style="background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0"><small class="mut">'+esc(P(k('lastUpd')))+':</small><br>'+esc(c.note)+'</p>':'')+(c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'<button class="btn sec" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['See all updates','सभी अपडेट देखें'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>';
@@ -767,7 +780,7 @@ function advocate(){setNav('cases');needAuth(function(){
   if(S.user.role!=='advocate')return go('#cases');
   page(verifyCard(S.user)+idBox()+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>Adv. '+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;acctBox();wireIdBox();
-  call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
+  fast({action:'myCases',token:S.token},function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
     var activeCount=r.cases.filter(function(c){return c.status!=='Closed'}).length;
     el.innerHTML='<div class="okbox">'+B(['Active cases','सक्रिय मामले'])+' <strong>'+activeCount+'</strong></div><h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
@@ -786,7 +799,7 @@ function volunteer(){setNav('cases');needAuth(function(){
   if(visits){var offerBox=document.createElement('div');document.querySelector('main').insertBefore(offerBox,document.getElementById('lo'));visits.offer(offerBox);visits.photo(offerBox)}
   var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
-  call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
+  fast({action:'volCases',token:S.token},function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     if(!el)return;
     el.innerHTML=r.cases.length?r.cases.slice().reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+(c.description?'<p>'+esc(c.description)+'</p>':'')+(c.clientName?'<p>परिवार: <b>'+esc(c.clientName)+'</b></p>':'')+visitBtn(c)+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){var el=document.getElementById('vl');if(el)el.textContent=P(ERR.net)})})}
 
@@ -829,7 +842,7 @@ function team(){setNav('cases');needAuth(function(){
   Object.keys(tabs).forEach(function(id){document.getElementById(id).onclick=function(){Object.keys(tabs).forEach(function(x){document.getElementById(x).className=x===id?'on':''});tabs[id]()}});
   teamDash()})}
 function teamDash(){var el=document.getElementById('tb');el.textContent=P(k('wait'));
-  call({action:'adminStats',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
+  fast({action:'adminStats',token:S.token},function(r){if(!r.ok){el.textContent=errMsg(r.error);return}
     var t=r.totals,box=function(n,a,sub){return '<div><b>'+n+'</b><span>'+B(a)+(sub?'<small class="mut" style="display:block">'+esc(sub)+'</small>':'')+'</span></div>'};
     var ds=r.districts.slice().sort(function(a,b){return (b.cases+b.families+b.advocates+b.volunteers)-(a.cases+a.families+a.advocates+a.volunteers)});
     var bar=function(obj,lab){var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}),mx=Math.max.apply(null,ks.map(function(x){return obj[x]}).concat([1]));
@@ -888,7 +901,7 @@ function teamLeads(reload){var el=document.getElementById('tb');
         var info='Rihai Foundation — नया मामला '+id+'\n'+typeTxt(c.caseType)+'\nज़िला: '+c.district+(c.policeStation?', थाना: '+c.policeStation:'')+'\n\nपरिवार की जानकारी ऐप में लॉगिन करके देखें: rihaifoundation.com/app\nC/o रिहाई फाउंडेशन';
         el.querySelector('[data-res="'+id+'"]').innerHTML='<div class="okbox">✅ '+esc(P(['Allotted','अलॉट हो गया']))+'</div>'+(v?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(v.phone,info)+'">'+WA+' '+esc(P(['Send to volunteer '+v.name,'वॉलंटियर '+v.name+' को भेजें']))+'</a>':'')+(a?'<a class="btn sec" target="_blank" rel="noopener" href="'+waLink(a.phone,info)+'">'+WA+' '+esc(P(['Send to advocate '+a.name,'अधिवक्ता '+a.name+' को भेजें']))+'</a>':'')}).catch(function(){busy(b,false);alertErr(b,P(ERR.net))})}})};
   if(TD&&!reload)return draw();
-  call({action:'adminData',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
+  fast({action:'adminData',token:S.token},function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
 // ---- Team panel: Advocates tab — every advocate, the matters given to them, and allotting a new matter ----
 var TAF='',TAO='',TAMSG='';
 function teamAdv(reload){var el=document.getElementById('tb');
@@ -929,7 +942,7 @@ function teamAdv(reload){var el=document.getElementById('tb');
   };
   if(TD&&!reload)return draw();
   el.textContent=P(k('wait'));
-  call({action:'adminData',token:S.token}).then(function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
+  fast({action:'adminData',token:S.token},function(r){if(!r.ok){el.textContent=errMsg(r.error);return}TD=r;draw()}).catch(function(){el.textContent=P(ERR.net)})}
 function teamReg(){var el=document.getElementById('tb');
   var types='<option value="">— '+esc(P(['Select','चुनें']))+' —</option>'+TYPE_GROUPS.map(function(g){return '<optgroup label="'+esc(g[0]+' / '+g[1])+'">'+g[2].map(function(t){return '<option value="'+esc(t)+'">'+esc(typeTxt(t))+'</option>'}).join('')+'</optgroup>'}).join('');
   el.innerHTML='<div class="card"><p class="mut">'+esc(P(['For families who could not register themselves — fill it from their WhatsApp chat or voice note.','जो परिवार खुद दर्ज नहीं कर पाए, उनकी WhatsApp चैट या वॉइस नोट से भरें।']))+'</p><form id="f" novalidate>'+

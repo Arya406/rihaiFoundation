@@ -51,12 +51,22 @@ function rfPrepareVisits_(){
   if(typeof rfLegacyPost_!=='function'||typeof xHandle!=='function'||typeof mHandle!=='function')throw Error('Backend incomplete');
   properties.setProperty('RF_VISIT_BOOK',book.getId());
   rvStore_();
+  if(!ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='rfBackup'}))
+    ScriptApp.newTrigger('rfBackup').timeBased().everyDays(1).atHour(2).create();
   if(!ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='rfVisitCleanup'})){
     ScriptApp.newTrigger('rfVisitCleanup').timeBased().everyMinutes(5).create();
   }
   return 'Visit store and cleanup configured';
 }
 // Names ending in _ are hidden from the editor's Run menu; run this one once.
+/* One copy of the data sheet every night in the Drive folder "Rihai Backups"; copies older than 30 days go to the bin. */
+function rfBackup(){
+  var folders=DriveApp.getFoldersByName('Rihai Backups'),folder=folders.hasNext()?folders.next():DriveApp.createFolder('Rihai Backups');
+  var id=PropertiesService.getScriptProperties().getProperty('SHEET_ID')||SpreadsheetApp.getActiveSpreadsheet().getId();
+  DriveApp.getFileById(id).makeCopy('Rihai App Data backup '+Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd'),folder);
+  var files=folder.getFiles(),limit=Date.now()-30*86400000;
+  while(files.hasNext()){var f=files.next();if(f.getName().indexOf('Rihai App Data backup ')===0&&f.getDateCreated().getTime()<limit)f.setTrashed(true)}
+}
 function rfSetupVisits(){return rfPrepareVisits_()}
 function rvStore_(){
   var ss=rvBook_(),s=ss.getSheetByName('RFVisitV1');
