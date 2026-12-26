@@ -358,6 +358,8 @@ var S={token:store.get('rf_token'),user:null},app=document.getElementById('app')
 var DEV=store.get('rf_dev');if(!DEV){DEV='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('rf_dev',DEV)}
 function call(body){body.device=DEV;return fetch(API,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',keepalive:body.action==='vStop',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 var visits=window.RFVisits&&RFVisits.setup(call,S);
+/* App stores require that an account holder can ask for deletion from inside the app. */
+function acctBox(){if(!visits)return;var lo=document.getElementById('lo'),b=document.createElement('div');lo.parentNode.insertBefore(b,lo.nextSibling);visits.account(b,logout)}
 function visitBtn(c){
   if(!visits||c.status==='Closed')return '';
   return '<a class="btn ghost" href="#visit/'+encodeURIComponent(c.caseId)+'">विजिट और लोकेशन · Visit</a>';
@@ -544,12 +546,12 @@ function chCard(){var kd=(S.user&&S.user.role)||store.get('rf_kind');var u=CH[kd
 function traineeHome(){setNav('cases');needAuth(function(){if(S.user.role!=='trainee')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<p>'+B(S.user.approved?['You are approved as a trainee. Cases for review will appear here when the team sends them.','आप ट्रेनी के रूप में स्वीकृत हैं। टीम जब कोई मामला पढ़ने के लिए भेजेगी, वह यहीं दिखेगा।']:['Thank you for registering. The team will check your details and approve you soon.','रजिस्टर करने के लिए धन्यवाद। टीम आपकी जानकारी देखकर जल्द ही स्वीकृति देगी।'])+'</p></div>'+chCard()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;if(S.user.approved)workBtn()})}
+  document.getElementById('lo').onclick=logout;acctBox();if(S.user.approved)workBtn()})}
 function verifyPage(){needAuth(function(){var next=S.user.role==='client'?'#new-case':homeOf(S.user.role);if(S.newPin)return page(pinCard(next)+chCard());return go(next)})}
 function cases(){setNav('cases');needAuth(function(){
   if(S.user.role!=='client')return go(homeOf(S.user.role));
   page(verifyCard(S.user)+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><button class="btn pri" onclick="location.hash=\'#new-case\'">＋ '+B(k('newCase'))+'</button>'+(S.user.admin?'<button class="btn sec" onclick="location.hash=\'#team\'">🛡️ '+B(['Team panel','टीम पैनल'])+'</button>':'')+'</div><div class="card"><h2>'+B(k('myCases'))+'</h2><div id="list">'+esc(P(k('wait')))+'</div></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;if(S.user.admin)workBtn();
+  document.getElementById('lo').onclick=logout;acctBox();if(S.user.admin)workBtn();
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+'<div class="cnew" data-c="'+esc(c.caseId)+'"></div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
@@ -764,7 +766,7 @@ function wireIdBox(){var f=document.getElementById('idF');if(!f)return;f.onchang
 function advocate(){setNav('cases');needAuth(function(){
   if(S.user.role!=='advocate')return go('#cases');
   page(verifyCard(S.user)+idBox()+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>Adv. '+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;wireIdBox();
+  document.getElementById('lo').onclick=logout;acctBox();wireIdBox();
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
     var activeCount=r.cases.filter(function(c){return c.status!=='Closed'}).length;
@@ -779,7 +781,7 @@ function volunteer(){setNav('cases');needAuth(function(){
   page(verifyCard(S.user)+idBox()+(window.RFCard?RFCard.box(S.user):'')+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
-  document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
+  document.getElementById('lo').onclick=logout;acctBox();wireIdBox();if(window.RFCard)RFCard.wire(S.user);
   if(!ok)return;workBtn();
   if(visits){var offerBox=document.createElement('div');document.querySelector('main').insertBefore(offerBox,document.getElementById('lo'));visits.offer(offerBox);visits.photo(offerBox)}
   var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
@@ -871,7 +873,7 @@ function teamLeads(reload){var el=document.getElementById('tb');
       '<label class="chk"><input type="checkbox" data-s="'+esc(c.caseId)+'"'+(c.share?' checked':'')+'> <span>'+esc(P(['Share family phone with the advocate','अधिवक्ता को परिवार का नंबर दिखाएँ']))+'</span></label>'+
       '<button class="btn pri" type="button" data-save="'+esc(c.caseId)+'">'+B(['Save allotment','अलॉट करें'])+'</button><div data-res="'+esc(c.caseId)+'"></div></div>'}).join('')+(list.length?'':'<p class="mut">—</p>')+'</div>';
     el.innerHTML=html;
-    if(visits){var rvw=document.createElement('div');el.insertBefore(rvw,el.firstChild);visits.review(rvw)}
+    if(visits){var rvw=document.createElement('div');el.insertBefore(rvw,el.firstChild);visits.review(rvw);visits.deletions(rvw)}
     if(visits)el.querySelectorAll('select[data-v]').forEach(function(select){
       var cid=select.getAttribute('data-v');
       if(!cs.some(function(c){return String(c.caseId)===cid&&!c.volunteerId&&c.status!=='Closed'}))return;

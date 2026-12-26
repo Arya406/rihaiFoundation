@@ -295,7 +295,25 @@ function setup(call,session){
     }
     btn(box,'सेवा साथी की फ़ोटो जाँचें',async()=>draw(await send('vPhotos','')));
   }
-  return {stop,panel,picker,offer,nearby,send,photo,review};
+  function account(el,out){
+    const box=node('div',el,'','rv');
+    btn(box,'खाता हटाने का अनुरोध',async()=>{
+      if(!window.confirm('आपका खाता और निजी जानकारी हटाने का अनुरोध टीम को जाएगा और आप लॉगआउट हो जाएँगे। टीम 30 दिन के भीतर इसे पूरा करेगी। भेजें?'))return;
+      const r=await send('vDelete','',{confirm:true});
+      if(r.ok){window.alert('अनुरोध दर्ज हो गया।');out()}
+      else window.alert('अनुरोध नहीं गया। बाद में फिर कोशिश करें या foundationrihai@gmail.com पर लिखें।');
+    });
+  }
+  function deletions(el){
+    const box=node('div',el,'','rv'),list=node('div',box);
+    btn(box,'खाता हटाने के अनुरोध देखें',async()=>{
+      const r=await send('vDeletions','');list.textContent='';
+      if(!r.ok){node('p',list,'सूची नहीं मिली।');return}
+      if(!r.items.length)node('p',list,'कोई अनुरोध नहीं है।');
+      r.items.forEach(x=>node('p',list,[x.name,x.role,x.id,new Date(x.at).toLocaleDateString('hi-IN')].join(' · ')));
+    });
+  }
+  return {stop,panel,picker,offer,nearby,send,photo,review,account,deletions};
 }
 window.RFVisits={setup};
 })();

@@ -66,6 +66,14 @@ function rvStore_(){
   for(var i=1;i<rows.length;i++)if(rows[i][0])idx[rows[i][0]]=i;else empty.push(i);
   return {
     get:function(k){var n=idx[k];return n&&rows[n][1]?JSON.parse(rows[n][1]):null},
+    deletions:function(){
+      var out=[];
+      Object.keys(idx).forEach(function(k){
+        if(k.slice(0,2)!=='d:')return;var v=JSON.parse(rows[idx[k]][1]||'null');
+        if(v&&out.length<100)out.push({id:k.slice(2),name:v.name,role:v.role,at:v.at});
+      });
+      return out;
+    },
     pending:function(){
       var out=[];
       Object.keys(idx).forEach(function(k){
@@ -123,6 +131,16 @@ function rvRun_(b,u,read,db,now,otp){
     }
     var mine=db.get('p:'+id);
     return ok({state:!mine?'none':mine.ok?'approved':'pending'});
+  }
+  if(a==='vDelete'){
+    if(b.confirm!==true)return no('bad');
+    db.set('p:'+id,null);
+    db.set('d:'+id,{name:String(u.name||'').slice(0,70),role:u.role,at:now,until:forever});
+    return ok({requested:true});
+  }
+  if(a==='vDeletions'){
+    if(u.admin!==true)return no();
+    return ok({items:db.deletions()});
   }
   if(a==='vPhotos'||a==='vPhotoSet'){
     if(u.admin!==true)return no();
@@ -270,7 +288,7 @@ function doPost(e){
     }
     var which=a==='vNearby'?'adminData':u.role==='volunteer'?'volCases':'myCases';
     if(a==='vNearby'&&u.admin!==true)return reply({ok:false,error:'auth'});
-    var snapshot=['vOffer','vOff','vAvailability','vPhoto','vPhotoState','vPhotos','vPhotoSet'].indexOf(a)<0?read(which):null;
+    var snapshot=['vOffer','vOff','vAvailability','vPhoto','vPhotoState','vPhotos','vPhotoSet','vDelete','vDeletions'].indexOf(a)<0?read(which):null;
     if(a==='vNearby'&&snapshot&&snapshot.ok){
       var statuses=xDb().rows('XStatus');
       (snapshot.volunteers||[]).forEach(function(x){
