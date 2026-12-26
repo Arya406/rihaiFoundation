@@ -1,0 +1,7 @@
+{
+  "appId": "com.rihaifoundation.app",
+  "appName": "Rihai Foundation",
+  "webDir": "www",
+  "android": { "useLegacyBridge": true },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

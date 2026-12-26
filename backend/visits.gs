@@ -9,15 +9,19 @@ function rvKm_(a,b) {
     Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.pow(Math.sin((a.lng-b.lng)*rad/2),2);
   return 12742*Math.asin(Math.sqrt(Math.min(1,h)));
 }
-// Do not return free-form case details, addresses or phone objects to a field worker.
+// A field worker gets the family's name and matter, never a phone number (also masked inside free text).
+function rvMask_(t){return String(t).replace(/(?:[0-9०-९][ .()+-]*){8,}[0-9०-९]/g,'••••')}
 function rvScrub_(action,r) {
   if(!r || r.ok!==true)return {ok:false,error:r&&r.error==='auth'?'auth':'not_available'};
   if(action==='volCases')return {ok:true,cases:(r.cases||[]).map(function(c){
     var clean={};
-    ['caseId','status','district','caseType','created'].forEach(function(k){
+    ['caseId','status','district','caseType','created','policeStation'].forEach(function(k){
       if(typeof c[k]!=='string'&&typeof c[k]!=='number')return;
       if(k!=='created' && k!=='caseId'&&/(?:[0-9०-९][ .()+-]*){10}/.test(String(c[k])))return;
       clean[k]=c[k];
+    });
+    ['clientName','description'].forEach(function(k){
+      if(typeof c[k]==='string')clean[k]=rvMask_(c[k]);
     });
     return clean;
   })};
@@ -62,6 +66,14 @@ function rvStore_(){
   for(var i=1;i<rows.length;i++)if(rows[i][0])idx[rows[i][0]]=i;else empty.push(i);
   return {
     get:function(k){var n=idx[k];return n&&rows[n][1]?JSON.parse(rows[n][1]):null},
+    pending:function(){
+      var out=[];
+      Object.keys(idx).forEach(function(k){
+        if(k.slice(0,2)!=='p:')return;var v=JSON.parse(rows[idx[k]][1]||'null');
+        if(v&&!v.ok&&out.length<20)out.push({id:k.slice(2),name:v.name,photo:v.photo});
+      });
+      return out;
+    },
     set:function(k,v){
       if(!v&&!idx[k])return;
       var n=idx[k]||empty.pop()||rows.length;idx[k]=n;
@@ -92,6 +104,8 @@ function rfVisitCleanup(){
   if(!lock.tryLock(4000))return;
   try{rvStore_().prune(Date.now());SpreadsheetApp.flush()}finally{lock.releaseLock()}
 }
+function rvIdNo_(id){return 'RF/VOL/'+String(id).replace(/[^\w-]/g,'').slice(0,30)}
+var RV_PHOTO_=/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+\/=]{100,30000}$/;
 function rvRun_(b,u,read,db,now,otp){
   function no(e){return {ok:false,error:e||'not_allowed'}}
   function ok(o){return Object.assign({ok:true},o||{})}
@@ -100,7 +114,25 @@ function rvRun_(b,u,read,db,now,otp){
   if(!u||u.suspended===true||u.disabled===true||!key(u.id))return no('auth');
   var id=key(u.id),a=b.action,vid='s:'+id,cid=key(b.caseId),slot='c:'+cid;
   var vol=u.role==='volunteer'&&u.approved===true&&u.hasId===true, family=u.role==='client';
-  var p=rvPoint_(b.point),hour=3600000;
+  var p=rvPoint_(b.point),hour=3600000,forever=now+3650*24*hour;
+  if(a==='vPhoto'||a==='vPhotoState'){
+    if(!vol)return no();
+    if(a==='vPhoto'){
+      if(b.consent!==true||!RV_PHOTO_.test(String(b.photo)))return no('bad');
+      db.set('p:'+id,{photo:b.photo,name:String(u.name||'').slice(0,70),ok:false,until:forever});
+    }
+    var mine=db.get('p:'+id);
+    return ok({state:!mine?'none':mine.ok?'approved':'pending'});
+  }
+  if(a==='vPhotos'||a==='vPhotoSet'){
+    if(u.admin!==true)return no();
+    if(a==='vPhotoSet'){
+      var key_='p:'+key(b.userId),rec=db.get(key_);
+      if(!rec)return no('bad');
+      if(b.approve===true){rec.ok=true;db.set(key_,rec)}else db.set(key_,null);
+    }
+    return ok({items:db.pending()});
+  }
   if(a==='vOffer'||a==='vOff'||a==='vAvailability'){
     if(!vol)return no();
     if(a==='vOffer'){
@@ -150,11 +182,11 @@ function rvRun_(b,u,read,db,now,otp){
   if(a!=='vRead'&&a!=='vHome'&&b.rev!==v.rev)return no('expired');
   var dirty=false;
   if(a==='vStart'&&vol&&v.stage==='ready'){
-    var card=u.card||{};
+    var pic=db.get('p:'+id);
     v.who=id;v.stage='going';
     v.identity={name:String(u.name||'').replace(/[0-9०-९]/g,'').slice(0,70),
-      card:card.done&&/^RF[\w/-]{1,38}$/.test(card.idNo)?card.idNo:'',
-      photo:card.done&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]{1,22000}$/.test(card.photo)?card.photo:''};
+      card:rvIdNo_(id),
+      photo:pic&&pic.ok?pic.photo:''};
     v.until=Math.min(v.until,now+2*hour);dirty=true;
   }else if(a==='vBegin'&&vol&&v.stage==='going'&&b.consent===true){
     delete v.track;
@@ -222,6 +254,10 @@ function doPost(e){
         }
         return result;
       }
+      if(a==='myCases'){ /* an advocate keeps the number the family agreed to share */
+        var mine=read('me');
+        if(mine.ok&&mine.user&&mine.user.role==='advocate')return rfLegacyPost_(e);
+      }
       return reply(rvScrub_(a,JSON.parse(rfLegacyPost_(e).getContent())));
     }
     if(typeof b.token!=='string'||!b.token||typeof b.device!=='string'||!b.device)return reply({ok:false,error:'auth'});
@@ -234,7 +270,7 @@ function doPost(e){
     }
     var which=a==='vNearby'?'adminData':u.role==='volunteer'?'volCases':'myCases';
     if(a==='vNearby'&&u.admin!==true)return reply({ok:false,error:'auth'});
-    var snapshot=['vOffer','vOff','vAvailability'].indexOf(a)<0?read(which):null;
+    var snapshot=['vOffer','vOff','vAvailability','vPhoto','vPhotoState','vPhotos','vPhotoSet'].indexOf(a)<0?read(which):null;
     if(a==='vNearby'&&snapshot&&snapshot.ok){
       var statuses=xDb().rows('XStatus');
       (snapshot.volunteers||[]).forEach(function(x){

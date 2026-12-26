@@ -609,7 +609,7 @@ function caseView(id){setNav('cases');needAuth(function(){
   }).catch(function(){var el=document.getElementById('cv');if(el)el.textContent=P(ERR.net)})})}
 /* Advocate: send an update in a few taps — type, date (for hearings), note, optional order copy. */
 function updForm(c){return '<details class="uf" style="margin-top:8px"><summary style="font-weight:600;color:var(--p);cursor:pointer">✏️ '+esc(P(['Send an update to the family','परिवार को अपडेट भेजें']))+'</summary>'+
-  '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','bail','order'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
+  '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','order','bail','docs','general','closed'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
   '<div class="uhd"><label>'+B(['Next hearing date','अगली सुनवाई की तारीख'])+' *</label><input type="date" class="uhdate"></div>'+
   '<label>'+B(['Note for the family','परिवार के लिए संदेश'])+'</label><textarea class="unote" style="min-height:70px" placeholder="'+esc(P(['e.g. Bail application filed; bring Aadhaar copy','जैसे: ज़मानत अर्ज़ी लगा दी है; आधार की कॉपी लाएँ']))+'"></textarea>'+
   '<label>'+B(['Attach order / documents (optional, up to 5)','आदेश / दस्तावेज़ लगाएँ (वैकल्पिक, अधिकतम 5)'])+'</label><input type="file" class="ufilein" accept="image/*,application/pdf" multiple><div class="files ufl"></div>'+
@@ -781,12 +781,12 @@ function volunteer(){setNav('cases');needAuth(function(){
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
   if(!ok)return;workBtn();
-  if(visits){var offerBox=document.createElement('div');document.querySelector('main').insertBefore(offerBox,document.getElementById('lo'));visits.offer(offerBox)}
+  if(visits){var offerBox=document.createElement('div');document.querySelector('main').insertBefore(offerBox,document.getElementById('lo'));visits.offer(offerBox);visits.photo(offerBox)}
   var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     if(!el)return;
-    el.innerHTML=r.cases.length?r.cases.slice().reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+' • '+fmtDate(c.created)+'</p>'+visitBtn(c)+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){var el=document.getElementById('vl');if(el)el.textContent=P(ERR.net)})})}
+    el.innerHTML=r.cases.length?r.cases.slice().reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+(c.description?'<p>'+esc(c.description)+'</p>':'')+(c.clientName?'<p>परिवार: <b>'+esc(c.clientName)+'</b></p>':'')+visitBtn(c)+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){var el=document.getElementById('vl');if(el)el.textContent=P(ERR.net)})})}
 
 function learn(){setNav('cases');needAuth(function(){if(!window.RFTrain||!(S.user.admin||(RFTrain.reviewed&&S.user.role==='volunteer'&&S.user.approved===true)))return go(homeOf(S.user.role));
   page(backBtn(homeOf(S.user.role))+'<div role="status" id="syncState">प्रगति देख रहे हैं…</div><div id="trn"></div>');
@@ -871,6 +871,7 @@ function teamLeads(reload){var el=document.getElementById('tb');
       '<label class="chk"><input type="checkbox" data-s="'+esc(c.caseId)+'"'+(c.share?' checked':'')+'> <span>'+esc(P(['Share family phone with the advocate','अधिवक्ता को परिवार का नंबर दिखाएँ']))+'</span></label>'+
       '<button class="btn pri" type="button" data-save="'+esc(c.caseId)+'">'+B(['Save allotment','अलॉट करें'])+'</button><div data-res="'+esc(c.caseId)+'"></div></div>'}).join('')+(list.length?'':'<p class="mut">—</p>')+'</div>';
     el.innerHTML=html;
+    if(visits){var rvw=document.createElement('div');el.insertBefore(rvw,el.firstChild);visits.review(rvw)}
     if(visits)el.querySelectorAll('select[data-v]').forEach(function(select){
       var cid=select.getAttribute('data-v');
       if(!cs.some(function(c){return String(c.caseId)===cid&&!c.volunteerId&&c.status!=='Closed'}))return;
@@ -993,7 +994,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
       '<button class="btn pri" type="button">ठीक है / OK</button></div>';
     box.onclick=function(ev){if(ev.target===box||ev.target.tagName==='BUTTON')box.remove()};document.body.appendChild(box)}})();
 try{if(!sessionStorage.getItem('rf_v')){sessionStorage.setItem('rf_v','1');call({action:'track',event:'visit',src:SRC}).catch(function(){})}}catch(e){}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
+if('serviceWorker' in navigator&&!window.RFNative)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){});
 route();
 })();
 

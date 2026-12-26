@@ -83,6 +83,14 @@ function picker(el){
     return parse();
   };
 }
+/* In the Android and iPhone app (mobile/native.js) a native service reports the position,
+   also with the screen off. In a browser it is only reported while the page is open. */
+const bg=window.RFNative||null;
+function watchStart(update,fail){
+  if(bg)return bg.watch(update,fail).catch(()=>{fail();return null});
+  return Promise.resolve(navigator.geolocation.watchPosition(update,fail,{enableHighAccuracy:true,maximumAge:0,timeout:30000}));
+}
+function unwatch(id){if(bg)bg.unwatch(id);else navigator.geolocation.clearWatch(id)}
 function setup(call,session){
   let dispose=()=>{};
   function stop(){dispose();dispose=()=>{}}
@@ -125,19 +133,20 @@ function setup(call,session){
     stop();
     const tk=session.token,box=node('div',el,'','rv'),top=node('h2',box,'विजिट · '+id),notice=node('p',box),body=node('div',box);
     notice.setAttribute('role','status');
-    let live='',generation=0,expires=null,stage='',alive=true,watch=null,timer=null,last=0,serial=0,rev='',running=false,shown='',pointAt=0,liveMap=false,inFlight=false;
+    let live='',generation=0,expires=null,stage='',alive=true,watch=null,timer=null,last=0,serial=0,rev='',running=false,shown='',idle=0,pointAt=0,liveMap=false,inFlight=false;
     const valid=()=>alive&&tk===session.token&&el.isConnected;
     function halt(signal){
       generation++;
-      if(watch!==null)navigator.geolocation.clearWatch(watch);
+      if(watch!==null)unwatch(watch);
       watch=null;running=false;last=0;
       if(signal&&rev&&live)send('vStop',id,{rev,live},tk);live='';
     }
     function hide(ev){
       if(!document.hidden&&(!ev||ev.type!=='pagehide'))return;
+      if(bg&&running)return; /* the phone app keeps a started visit going in the background */
       if(running)halt(true);body.textContent='';shown='';serial++;notice.textContent='विजिट दोबारा खोलें।';
     }
-    function visible(){if(document.hidden)hide();else if(valid()){inFlight=false;load('vRead')}}
+    function visible(){if(document.hidden)hide();else if(valid()){inFlight=false;shown='';load('vRead')}}
     document.addEventListener('visibilitychange',visible);
     window.addEventListener('pagehide',hide);window.addEventListener('pageshow',visible);
     dispose=()=>{alive=false;clearTimeout(expires);clearInterval(timer);window.removeEventListener('pageshow',visible);document.removeEventListener('visibilitychange',visible);window.removeEventListener('pagehide',hide);halt(running);body.textContent=''};
@@ -202,26 +211,31 @@ function setup(call,session){
         btn(body,'विजिट शुरू करें',()=>load('vStart'));
       }else{
         link(body,r.home,true);
-        node('p',body,'Maps खोलने पर गंतव्य Google से साझा होगा। ऐप खुला रहने तक आप परिवार को अपनी यात्रा का स्थान दिखा सकते हैं।');
+        node('p',body,'Maps खोलने पर गंतव्य Google से साझा होगा। '+(bg?'विजिट के दौरान स्क्रीन बंद होने पर भी परिवार को आपका स्थान दिख सकता है।':'ऐप खुला रहने तक आप परिवार को अपनी यात्रा का स्थान दिखा सकते हैं।'));
         const track=btn(body,running?'लाइव लोकेशन बंद करें':'लाइव लोकेशन साझा करें',async()=>{
           if(running){halt(true);track.textContent='लाइव लोकेशन साझा करें';notice.textContent='GPS बंद है। पिछला स्थान 90 सेकंड तक दिख सकता है।';return}
-          if(!navigator.geolocation){notice.textContent='GPS उपलब्ध नहीं है।';return}
+          if(!bg&&!navigator.geolocation){notice.textContent='GPS उपलब्ध नहीं है।';return}
+          if(bg&&!window.confirm('विजिट पूरी होने या आपके बंद करने तक आपकी लोकेशन इस मामले के परिवार को दिखेगी, स्क्रीन बंद होने या दूसरा ऐप खुलने पर भी। शुरू करें?'))return;
           const attempt=++generation,requestedRev=rev;
           const begin=await send('vBegin',id,{rev,consent:true},tk);
-          if(!valid()||!track.isConnected||document.hidden||attempt!==generation){
+          if(!valid()||!track.isConnected||(!bg&&document.hidden)||attempt!==generation){
             if(begin.live)send('vStop',id,{rev:requestedRev,live:begin.live},tk);
             return;
           }
           if(!begin.ok||!begin.live){notice.textContent='शेयरिंग शुरू नहीं हुई। फिर कोशिश करें।';return}
           live=begin.live;running=true;track.textContent='लाइव लोकेशन बंद करें';
-          watch=navigator.geolocation.watchPosition(async pos=>{
-            if(!valid()||!running||attempt!==generation||document.hidden||Date.now()-last<15000)return;
+          const fail=()=>{halt(true);track.textContent='लाइव लोकेशन साझा करें';notice.textContent='GPS नहीं मिला।'};
+          const update=async pos=>{
+            if(!valid()||!running||attempt!==generation||(!bg&&document.hidden)||Date.now()-last<15000)return;
             last=Date.now();
             const reply=await send('vTrack',id,{rev,live,consent:true,point:{lat:pos.coords.latitude,lng:pos.coords.longitude}},tk);
             if(!valid()||!running||attempt!==generation)return;
             if(!reply.ok){halt(true);load('vRead');return}
             notice.textContent=reply.ok?'लोकेशन अपडेट हुई।':'अपडेट नहीं पहुँचा।';
-          },()=>{halt(true);track.textContent='लाइव लोकेशन साझा करें';notice.textContent='GPS नहीं मिला।'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+          };
+          const started=await watchStart(update,fail);
+          if(!running||attempt!==generation){if(started!==null)unwatch(started);return}
+          watch=started;
         });
         const code=node('input',body);code.type='text';code.inputMode='numeric';code.maxLength=6;code.placeholder='परिवार से मिला 6 अंक का विजिट कोड';code.setAttribute('aria-label',code.placeholder);
         btn(body,'विजिट पूरी करें',()=>/^\d{6}$/.test(code.value)?load('vFinish',{code:code.value}):notice.textContent='छह अंक डालें।');
@@ -234,7 +248,7 @@ function setup(call,session){
       }
     }
     btn(box,'स्थिति फिर देखें',()=>load('vRead'));
-    timer=setInterval(()=>{if(!valid())return stop();if(!document.hidden&&(stage==='going'||stage==='ready'))load('vRead',null,true)},20000);
+    timer=setInterval(()=>{if(!valid())return stop();if(!document.hidden&&(stage==='going'||(stage==='ready'&&++idle%3===0)))load('vRead',null,true)},20000);
     load('vRead');
   }
   function nearby(el,id,select){
@@ -248,7 +262,40 @@ function setup(call,session){
     });
     const out=node('div',el);
   }
-  return {stop,panel,picker,offer,nearby,send};
+  function shrink(file){
+    return new Promise((done,fail)=>{
+      const img=new Image(),url=URL.createObjectURL(file);
+      img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=240;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);done(c.toDataURL('image/jpeg',0.7))};
+      img.onerror=()=>{URL.revokeObjectURL(url);fail()};img.src=url;
+    });
+  }
+  function photo(el){
+    const box=node('div',el,'','rv'),txt=node('p',box,'परिवार को पहचान के लिए आपकी चेहरे की फ़ोटो दिखेगी। टीम जाँच के बाद मंज़ूर करेगी।');
+    const label=node('label',box,'अपने चेहरे की फ़ोटो लें'),inp=node('input',label);inp.type='file';inp.accept='image/*';inp.setAttribute('capture','user');
+    const show=r=>{if(r.ok)txt.textContent={none:txt.textContent,pending:'आपकी फ़ोटो जाँच में है।',approved:'आपकी फ़ोटो मंज़ूर है।'}[r.state];else txt.textContent='फ़ोटो सेव नहीं हुई। बाद में फिर कोशिश करें।'};
+    inp.onchange=async()=>{
+      if(!inp.files[0])return;
+      let data;try{data=await shrink(inp.files[0])}catch(e){txt.textContent='यह फ़ोटो नहीं खुली।';return}
+      show(await send('vPhoto','',{photo:data,consent:true}));
+    };
+    send('vPhotoState','').then(r=>{if(r.ok&&box.isConnected)show(r)});
+  }
+  function review(el){
+    const box=node('div',el,'','rv'),list=node('div',box);
+    function draw(r){
+      list.textContent='';
+      if(!r.ok){node('p',list,'सूची नहीं मिली।');return}
+      if(!r.items.length)node('p',list,'जाँच के लिए कोई फ़ोटो नहीं है।');
+      r.items.forEach(v=>{
+        const img=node('img',list);img.src=v.photo;img.width=120;img.alt=v.name;
+        node('p',list,v.name+' · '+v.id);
+        btn(list,'मंज़ूर करें',async()=>draw(await send('vPhotoSet','',{userId:v.id,approve:true})));
+        btn(list,'हटाएँ',async()=>draw(await send('vPhotoSet','',{userId:v.id,approve:false})));
+      });
+    }
+    btn(box,'सेवा साथी की फ़ोटो जाँचें',async()=>draw(await send('vPhotos','')));
+  }
+  return {stop,panel,picker,offer,nearby,send,photo,review};
 }
 window.RFVisits={setup};
 })();
