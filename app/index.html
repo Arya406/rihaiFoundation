@@ -672,12 +672,12 @@ function volunteer(){setNav('cases');needAuth(function(){
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
   if(!ok)return;var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
-  if(window.RFTrain){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
+  if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p><p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b> — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a></p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){document.getElementById('vl').textContent=P(ERR.net)})})}
 
-function learn(){setNav('cases');needAuth(function(){if(S.user.role!=='volunteer'||S.user.approved!==true||!window.RFTrain)return go(homeOf(S.user.role));
-  page(backBtn('#volunteer')+'<div id="trn"></div>');RFTrain.render(document.getElementById('trn'),S.user,store,esc)})}
+function learn(){setNav('cases');needAuth(function(){if(!window.RFTrain||!(S.user.admin||(RFTrain.reviewed&&S.user.role==='volunteer'&&S.user.approved===true)))return go(homeOf(S.user.role));
+  page(backBtn(homeOf(S.user.role))+'<div id="trn"></div>');RFTrain.render(document.getElementById('trn'),S.user,store,esc)})}
 // ---- Team panel (admins only): leads by district, assign volunteer/advocate, register a matter for a family ----
 var TD=null,TF='';
 function waLink(ph,msg){return 'https://wa.me/91'+String(ph).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(msg)}

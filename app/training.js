@@ -733,6 +733,7 @@ function render(el,user,store,esc){
       if(n===21)p.final={s:s,t:sh.length};else if(n>(p.done||0)){p.done=n;p.on=today()}
       save();list()}}
   list()}
-var api={DAYS:DAYS,openDay:openDay,passed:passed,render:render};
+/* Set reviewed:true only after a panel advocate has approved every lesson. Until then only admins see it. */
+var api={reviewed:false,DAYS:DAYS,openDay:openDay,passed:passed,render:render};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RFTrain=api;
 })(typeof window!=='undefined'?window:this);
