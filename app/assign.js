@@ -20,7 +20,8 @@
   function suggest(c, volunteers, cases, max) {
     var limit = max || MAX_OPEN, l = loads(cases);
     function info(v) { return l[v.id] || { open: 0, last: '' }; }
-    var free = (volunteers || []).filter(function (v) { return sameDistrict(v, c) && info(v).open < limit; });
+    var free = (volunteers || []).filter(function (v) { return v.id && v.approved !== false && v.suspended !== true &&
+      (!v.availability || v.availability === 'free') && sameDistrict(v, c) && info(v).open < limit; });
     free.sort(function (a, b) {
       return info(a).open - info(b).open || info(a).last.localeCompare(info(b).last) || String(a.id).localeCompare(String(b.id));
     });

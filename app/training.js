@@ -1,5 +1,4 @@
-/* Seva Sathi training: 20 days, test on day 21. Awareness material, not legal advice.
-   Progress is kept on this phone only; the team learns the result when the member sends it on WhatsApp. */
+/* Progress is local first. Merge the signed-in account snapshot on opening. */
 (function(root){
 var DAYS=[
 [
@@ -704,16 +703,42 @@ var DAYS=[
 ]
 ];
 var PASS=0.6;
-function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function today(){return new Date(Date.now()+330*60000).toISOString().slice(0,10)}
+function mergeProgress(local,remote,day){
+  function normalize(x){
+    x=x||{};
+    var d=Number(x.done), out={done:Number.isInteger(d)&&d>=0&&d<=20?d:0};
+    if(out.done)out.on=/^\d{4}-\d{2}-\d{2}$/.test(x.on)&&x.on<=day?x.on:day;
+    var f=x.final||{s:Number(x.score),t:Number(x.total)};
+    if(out.done===20&&f.t===20&&Number.isInteger(f.s)&&f.s<=20&&passed(f.s,f.t))out.final={s:f.s,t:20};
+    return out;
+  }
+  var a=normalize(local), b=normalize(remote);
+  if(b.done>a.done||b.final&&(!a.final||b.final.s>a.final.s))return b;
+  return a;
+}
 /* One new day per calendar day: day done+1 opens the day after day done was passed. 21 = final test. */
 function openDay(p,now){var done=p.done||0;if(!done)return 1;return (p.on&&now>p.on)?done+1:done}
 function passed(score,total){return score>=Math.ceil(total*PASS)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function render(el,user,store,esc,sync){
+function render(el,user,store,esc,sync,profile){
   var key='rf_tr_'+(user.id||user.phone||user.code||'me'),p={};try{p=JSON.parse(store.get(key))||{}}catch(e){}
-  function save(){store.set(key,JSON.stringify(p));if(sync)sync(p)}
-  var note='<p class="mut" style="font-size:12px;text-align:center;margin:14px 0 0">केवल जागरूकता के लिए, यह कानूनी सलाह नहीं है। अपने मामले में अधिवक्ता से संपर्क करें।</p>';
-  function list(){var o=openDay(p,today()),h='<div class="card"><h2>सेवा साथी प्रशिक्षण</h2><p>20 दिन का प्रशिक्षण, 21वें दिन परीक्षा। एक दिन में एक नया पाठ खुलता है।</p><p><b>पूरे हुए: '+(p.done||0)+' / 20</b></p>';
+  p=mergeProgress(p,profile,today());
+  function save(){
+    var data=JSON.stringify(p);
+    store.set(key,data);
+    if(sync)sync(p);
+    if(store.get(key)!==data){
+      var box=document.getElementById('syncState');
+      if(box)box.textContent='फ़ोन में प्रगति सेव नहीं हुई। सर्वर की पुष्टि का इंतज़ार करें।';
+    }
+  }
+  if(p.done){
+    if(!profile||p.done>profile.done||(p.final&&p.final.s>(+profile.score||0)))save();
+    else store.set(key,JSON.stringify(p));
+  }
+  var note='<p class="mut" style="font-size:14px;text-align:center;margin:14px 0 0">केवल जागरूकता के लिए, यह कानूनी सलाह नहीं है। अपने मामले में अधिवक्ता से संपर्क करें।</p>';
+  function list(){var o=openDay(p,today()),h='<div class="card"><h2>सेवा साथी प्रशिक्षण</h2><p>20 दिन का प्रशिक्षण, 21वें दिन परीक्षा। एक दिन में एक नया पाठ खुलता है।</p><p><b>पूरे हुए: '+(p.done||0)+' / 20</b></p><progress max="20" value="'+p.done+'" aria-label="पूरे हुए पाठ"></progress>';
     DAYS.forEach(function(d,i){var n=i+1,can=n<=o,ok=n<=(p.done||0);h+='<button type="button" class="btn '+(can&&!ok?'pri':'ghost')+'" data-day="'+n+'"'+(can?'':' disabled')+' style="text-align:left">'+(ok?'✅ ':can?'📖 ':'🔒 ')+'दिन '+n+': '+esc(d[0])+'</button>'});
     var f=(p.done||0)>=20&&o>=21;h+='<button type="button" class="btn '+(f?'pri':'ghost')+'" data-final="1"'+(f?'':' disabled')+'>'+(f?'📝 ':'🔒 ')+'दिन 21: परीक्षा</button>';
     if(p.final)h+=result(p.final);
@@ -730,10 +755,10 @@ function render(el,user,store,esc,sync){
     el.querySelector('#trs').onclick=function(){var s=0,miss=false;sh.forEach(function(x,i){var c=el.querySelector('input[name="q'+i+'"]:checked');if(!c){miss=true;return}if(x.o[+c.value]===x.right)s++});
       var er=el.querySelector('#tre');if(miss){er.textContent='सभी सवालों के जवाब चुनें';er.hidden=false;return}
       if(!passed(s,sh.length)){er.textContent=s+' / '+sh.length+' सही। पाठ दोबारा पढ़कर फिर कोशिश करें।';er.hidden=false;return}
-      if(n===21)p.final={s:s,t:sh.length};else if(n>(p.done||0)){p.done=n;p.on=today()}
+      if(n===21){if(!p.final||s>p.final.s)p.final={s:s,t:sh.length}}else if(n>(p.done||0)){p.done=n;p.on=today()}
       save();list()}}
   list()}
 /* Published as awareness material with the note below every screen (owner's decision, 26 Dec 2026). */
-var api={reviewed:true,DAYS:DAYS,openDay:openDay,passed:passed,render:render};
+var api={mergeProgress:mergeProgress,reviewed:true,DAYS:DAYS,openDay:openDay,passed:passed,render:render};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RFTrain=api;
 })(typeof window!=='undefined'?window:this);

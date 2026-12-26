@@ -111,7 +111,7 @@ function mHandle(body, me, db, now, h) {
   if (a === 'xProgramSave') {
     if (!me.admin) return no();
     var days = +body.days, every = +body.testEvery || 8, pass = +body.passMark || 60, college = clean(body.college, 120), course = clean(body.course, 60);
-    if (!college || !course || !(days >= 1 && days <= 120) || !(every >= 1) || !(pass >= 1 && pass <= 100)) return no('bad');
+    if (!college || !course || days !== 25 || !Number.isInteger(every) || every < 1 || every >= days || !(pass >= 1 && pass <= 100)) return no('bad');
     db.add('XProgram', {id: h.uid(), college: college, course: course, year: clean(body.year, 30), days: days, testEvery: every, passMark: pass, updated: now}); h.log('program', college); return {ok: true};
   }
   var program = function (p) { return {id: p.id, college: p.college, course: p.course, year: p.year, days: +p.days, passMark: +p.passMark, tests: testDays(+p.days, +p.testEvery)}; };
@@ -131,7 +131,10 @@ function mHandle(body, me, db, now, h) {
   if (a === 'xInternDay') { /* one day per calendar date */
     var i = db.rows('XIntern').filter(mine)[0]; if (!i) return no('bad');
     var list = String(i.attended || '').split(',').filter(Boolean), today = new Date(Date.parse(now) + 330 * 60000).toISOString().slice(0, 10);
-    if (list.indexOf(today) < 0) list.push(today);
+    var curriculum = find('XProgram', i.programId);
+    if (!curriculum) return no('bad');
+    if (list.indexOf(today) >= 0 || list.length >= +curriculum.days) return {ok:true};
+    list.push(today);
     db.update('XIntern', i.id, {attended: list.join(','), updated: now}); return {ok: true};
   }
   if (a === 'xInternMark' || a === 'xInternCert') {
@@ -139,7 +142,7 @@ function mHandle(body, me, db, now, h) {
     var row = find('XIntern', body.id); if (!row) return no('bad');
     var view = intern(row); if (!view) return no('bad');
     if (a === 'xInternMark') {
-      var day = +body.day, mark = +body.mark; if (view.tests.indexOf(day) < 0 || !(mark >= 0 && mark <= 100)) return no('bad');
+      var day = +body.day, mark = +body.mark; if (day > view.attended || view.tests.indexOf(day) < 0 || !(mark >= 0 && mark <= 100)) return no('bad');
       view.marks[day] = mark; db.update('XIntern', row.id, {tests: JSON.stringify(view.marks), updated: now}); h.log('intern_mark', row.id); return {ok: true};
     }
     if (!view.eligible) return no('not_eligible');

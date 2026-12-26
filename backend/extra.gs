@@ -3,7 +3,7 @@
    me = {id,name,role,admin,approved,district,state}. No phone, address, Aadhaar or bank data is stored here. */
 var X_HEAD = {
   XPosts: ['id','userId','post','area','updated'],
-  XStatus: ['id','userId','name','district','state','availability','done','score','total','updated'],
+  XStatus: ['id','userId','name','district','state','availability','done','score','total','updated','lastLesson'],
   XMsg: ['id','district','state','userId','name','text','created','level'],
   XExpense: ['id','userId','name','district','state','date','amount','purpose','status','by','created'],
   XCamp: ['id','district','state','date','place','note','by','created'],
@@ -48,18 +48,26 @@ function xHandle(body, me, db, now) {
 
   if (a === 'xProfile') {
     var st = db.rows('XStatus').filter(mine)[0] || {};
-    return {ok: true, role: me.role, post: post ? post.post : '', admin: !!me.admin, availability: st.availability || 'free', done: +st.done || 0};
+    return {ok: true, role: me.role, post: post ? post.post : '', admin: !!me.admin, availability: st.availability || 'free', done: +st.done || 0,
+      score: +st.score || 0, total: +st.total || 0,
+      on: st.lastLesson || (st.updated && isFinite(Date.parse(st.updated)) ? new Date(Date.parse(st.updated)+330*60000).toISOString().slice(0,10) : '')};
   }
   if (a === 'xAvail') {
     if (['free', 'busy', 'leave'].indexOf(body.status) < 0) return no('bad');
     setStatus({availability: body.status}); return {ok: true};
   }
   if (a === 'xProgress') { /* reported by the member's phone: a record of effort, not proof */
-    var d = Math.floor(+body.done), s = Math.floor(+body.score || 0), t = Math.floor(+body.total || 0);
-    if (!(d >= 0 && d <= 20) || s < 0 || s > t || t > 20) return no('bad');
-    var cur = db.rows('XStatus').filter(mine)[0] || {};
-    setStatus({done: Math.max(d, +cur.done || 0), score: t ? s : cur.score || '', total: t || cur.total || ''});
-    return {ok: true};
+    var d=Number(body.done), s=Number(body.score || 0), t=Number(body.total || 0);
+    if (!Number.isInteger(d)||d<1||d>20||!Number.isInteger(s)||s<0||s>t||
+        !(t===0 || (d===20 && t===20 && s>=12))) return no('bad');
+    var cur=db.rows('XStatus').filter(mine)[0]||{}, patch={};
+    if (d>(+cur.done||0)) {
+      patch.done=d;
+      patch.lastLesson=new Date(Date.parse(now)+330*60000).toISOString().slice(0,10);
+    }
+    if(t && s>(+cur.score||0)){patch.score=s;patch.total=t}
+    if(Object.keys(patch).length)setStatus(patch);
+    return {ok:true};
   }
   if (a === 'xTeam') {
     if (!me.admin && !post) return no();
@@ -142,16 +150,32 @@ function xHandle(body, me, db, now) {
 
 /* Google Sheet storage. Sheets are created on first use; text is never read as a formula. */
 function xDb() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = rvBook_();
   var heads = {}; [X_HEAD, M_HEAD].forEach(function (o) { for (var k in o) heads[k] = o[k]; });
-  function sh(n) { var s = ss.getSheetByName(n); if (!s) { s = ss.insertSheet(n); s.appendRow(heads[n]); s.getRange('A:Z').setNumberFormat('@'); } return s; }
+  function sh(n) {
+    var s=ss.getSheetByName(n);
+    if (!s) {s=ss.insertSheet(n);s.appendRow(heads[n]);s.getRange('A:Z').setNumberFormat('@');}
+    return s;
+  }
   function safe(v) { v = v == null ? '' : String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
   return {
     rows: function (n) { var v = sh(n).getDataRange().getDisplayValues(), h = v.shift(); return v.map(function (r) { var o = {}; h.forEach(function (k, i) { o[k] = r[i]; }); return o; }); },
-    add: function (n, o) { sh(n).appendRow(heads[n].map(function (k) { return safe(o[k]); })); },
+    add: function (n, o) {
+      if (n==='XStatus') {
+        var sheet=sh(n), columns=sheet.getRange(1,1,1,sheet.getLastColumn()).getDisplayValues()[0];
+        if(columns.join('|')===heads[n].slice(0,-1).join('|'))sheet.getRange(1,heads[n].length).setValue('lastLesson');
+        else if(columns.join('|')!==heads[n].join('|'))throw new Error('Check XStatus columns');
+      }
+      sh(n).appendRow(heads[n].map(function (k) { return safe(o[k]); })); },
     update: function (n, id, patch) {
       var s = sh(n), v = s.getDataRange().getDisplayValues(), h = v[0];
-      for (var i = 1; i < v.length; i++) if (v[i][0] === id) { for (var k in patch) s.getRange(i + 1, h.indexOf(k) + 1).setValue(safe(patch[k])); return; }
+      for (var i = 1; i < v.length; i++) if (v[i][0] === id) { for (var k in patch) {
+        if (k==='lastLesson' && n==='XStatus' && h.indexOf(k)<0) {
+          if (h.join('|')!==heads[n].slice(0,-1).join('|')) throw new Error('Check XStatus columns');
+          h.push(k);s.getRange(1,h.length).setValue(k);
+        }
+        s.getRange(i+1,h.indexOf(k)+1).setValue(safe(patch[k]));
+      } return; }
     }
   };
 }

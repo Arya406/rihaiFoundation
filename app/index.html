@@ -184,6 +184,75 @@ input,select,textarea{border-radius:12px;background:#fff}
 @media (max-width:350px){.hm .in{grid-template-columns:1fr 84px}.hm .lgw{width:84px;height:84px}.hm .lgw img{width:80px;height:80px}.hm h1{font-size:23px}.duo a{font-size:14px;padding:9px}}
 @media (min-width:700px){.hm{padding:38px 20px 90px}.hm h1{font-size:33px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#app > .hm, #app > .hm ~ .sheet {
+  --rh-ink:#12211f;
+  --rh-teal:#08615e;
+  --rh-font:Inter,"Noto Sans Devanagari",system-ui,sans-serif;
+  font-family:var(--rh-font);
+}
+#app > .hm { background:#073f3d;color:white }
+#app > .hm h1 { font:600 clamp(1.5rem,6.5vw,2rem)/1.4 "Noto Sans Devanagari",Inter,sans-serif; text-wrap:balance; color:white }
+#app > .hm ~ .sheet { background:#f5f8f7; color:var(--rh-ink) }
+#app > .hm ~ .sheet .big { background:white; color:var(--rh-ink); border:1px solid #d4e4df; border-radius:18px; box-shadow:0 4px 16px #103c3410 }
+#app > .hm ~ .sheet .big li { font-size:1rem; line-height:1.6 }
+#app > .hm ~ .sheet .hd3 { font:600 1.16rem/1.5 var(--rh-font); color:var(--rh-ink); margin-block:1.4rem .6rem }
+#app > .hm ~ .sheet .hd3 small { margin-inline-start:.5rem; color:#526762 }
+#app > .hm ~ .sheet :is(.btn.pri,.pk button,.ln,.duo a) {
+  box-sizing:border-box; max-width:100%; min-height:52px; height:auto; border-radius:13px;
+  font:600 1rem/1.5 var(--rh-font); white-space:normal; overflow-wrap:anywhere;
+}
+#app > .hm ~ .sheet :is(.btn.pri,.duo .cl) { background:var(--rh-teal); color:white; box-shadow:none }
+#app > .hm ~ .sheet .duo .wp { background:#e0f3ea; color:#115538 }
+#app > .hm ~ .sheet :is(.pk button,.ln) { background:white; color:var(--rh-ink); border:1px solid #d4e4df; box-shadow:none; padding-block:.85rem }
+#app > .hm ~ .sheet :is(.pk button,.ln):hover { border-color:var(--rh-teal); background:#f0faf7 }
+#app > .hm ~ .sheet :is(.hd3,.big,.ln,.pk button,.duo a) small {font:500 .875rem/1.5 var(--rh-font)}
+#app > .hm ~ .sheet :is(.pk button,.ln) small {color:#465f59}
+#app > .hm ~ .sheet .duo .cl small {color:white}
+#app > .hm ~ .sheet :is(button,a):focus-visible {outline:3px solid #09645f;outline-offset:3px}
+@media (max-width:360px) {
+  #app > .hm ~ .sheet .duo { display:grid; grid-template-columns:1fr; gap:.6rem }
+  #app > .hm ~ .sheet .duo a { width:100% }
+}
+
+#app > .hm .lgw:before {display:none}
+#app > .hm .lgw img {box-shadow:0 0 0 3px #ffffff32}
+#app > .hm h1 em {color:#f7d797}
+#app > .hm ~ .sheet .big .hd {background:#e6f4ef}
+#app > .hm ~ .sheet .pk {display:grid;grid-template-columns:1fr;gap:9px}
+#app > .hm ~ .sheet .pk button {display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;width:100%}
+#app > .hm ~ .sheet .pk button .ico {grid-area:1/1/3/2;color:var(--rh-teal);font-size:25px;margin:0}
+#app > .hm ~ .sheet .pk button .gt {grid-area:1/3/3/4;color:var(--rh-teal);margin:0;padding:0}
+#app > .hm ~ .sheet .pk button small {grid-column:2}
+#app > .hm ~ .sheet .pk button b {grid-column:2;line-height:1.5}
+#app > .hm ~ .sheet .ln {margin-block:12px}
+#app > .hm ~ .sheet .foot,.top #instTop small,#app .hi {font-size:14px;line-height:1.5}
+#app .btn.pri {background:#08615e;box-shadow:none}
+#app .card {border:1px solid #d7e6e2;box-shadow:0 3px 14px #103c3408}
+#app .card h2 {line-height:1.45}
+#trn progress {display:block;accent-color:#08615e;width:100%;height:12px;margin:10px 0}
+#syncState {color:#435e5b;font-size:14px;line-height:1.6;margin-bottom:10px}
+#app .uf .utype button {min-height:48px}
+@media(max-width:400px){
+ #app > .hm {padding-inline:15px}
+ #app > .hm .in {grid-template-columns:minmax(0,1fr) 70px;gap:6px}
+ #app > .hm .lgw,#app > .hm .lgw img {width:68px;height:68px}
+ #app > .hm h1 {font-size:1.36rem}
+ #app > .hm ~ .sheet .pk button {padding:12px 10px;grid-template-columns:28px minmax(0,1fr) auto}
+ #app > .hm ~ .sheet .duo a {padding-inline:8px;gap:6px}
+}
+
+.rv{background:#f4f9f7;border:1px solid #c9dfda;border-radius:16px;padding:14px;margin:14px 0;overflow-wrap:anywhere}
+.rv h2,.rv h3{color:#093f3b;font-size:18px}
+.rv p,.rv label,.rv small{font-size:15px;line-height:1.6}
+.rv small{display:block}
+.rv a{color:#075e5b}
+.rv a.btn{background:#08615e;color:white}
+.rv-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rv-buttons .btn{width:auto;flex:1 1 auto;margin:0;min-height:44px;padding:9px 12px}
+.rv-map{position:relative;isolation:isolate;height:256px;overflow:hidden;cursor:crosshair;background:#d9e7e5;border-radius:12px}
+.rv-map img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.rv-map:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;background:#b82623;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #0007;pointer-events:none}
 </style>
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
@@ -207,6 +276,7 @@ input,select,textarea{border-radius:12px;background:#fff}
 <script src="/app/assign.js"></script>
 <script src="/app/training.js"></script>
 <script src="/app/work.js"></script>
+<script src="/app/visits.js"></script>
 <script>
 (function(){
 'use strict';
@@ -286,7 +356,20 @@ var SRC=(function(){try{var q=new URLSearchParams(location.search),u=(q.get('utm
 var S={token:store.get('rf_token'),user:null},app=document.getElementById('app'),deferredPrompt=null;
 /* One phone per account: this browser keeps its own device id, sent with every request; the backend lets an account log in only on the phone it was first used on. */
 var DEV=store.get('rf_dev');if(!DEV){DEV='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('rf_dev',DEV)}
-function call(body){body.device=DEV;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function call(body){body.device=DEV;return fetch(API,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',keepalive:body.action==='vStop',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var visits=window.RFVisits&&RFVisits.setup(call,S);
+function visitBtn(c){
+  if(!visits||c.status==='Closed')return '';
+  return '<a class="btn ghost" href="#visit/'+encodeURIComponent(c.caseId)+'">विजिट और लोकेशन · Visit</a>';
+}
+function visitView(cid){
+  setNav('cases');
+  needAuth(function(){
+    if(!visits||!S.user||['volunteer','client'].indexOf(S.user.role)<0)return go('#cases');
+    page(backBtn(homeOf(S.user.role))+'<div id="rvPanel"></div>');
+    visits.panel(document.getElementById('rvPanel'),cid,S.user.role==='client');
+  });
+}
 function errMsg(c){return P(ERR[c]||ERR.net)}
 function busy(btn,on){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+esc(P(k('wait')));btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
 var STATE_HI={"Andhra Pradesh": "आंध्र प्रदेश", "Arunachal Pradesh": "अरुणाचल प्रदेश", "Assam": "असम", "Bihar": "बिहार", "Chhattisgarh": "छत्तीसगढ़", "Goa": "गोवा", "Gujarat": "गुजरात", "Haryana": "हरियाणा", "Himachal Pradesh": "हिमाचल प्रदेश", "Jharkhand": "झारखंड", "Karnataka": "कर्नाटक", "Kerala": "केरल", "Madhya Pradesh": "मध्य प्रदेश", "Maharashtra": "महाराष्ट्र", "Manipur": "मणिपुर", "Meghalaya": "मेघालय", "Mizoram": "मिज़ोरम", "Nagaland": "नागालैंड", "Odisha": "ओडिशा", "Punjab": "पंजाब", "Rajasthan": "राजस्थान", "Sikkim": "सिक्किम", "Tamil Nadu": "तमिलनाडु", "Telangana": "तेलंगाना", "Tripura": "त्रिपुरा", "Uttar Pradesh": "उत्तर प्रदेश", "Uttarakhand": "उत्तराखंड", "West Bengal": "पश्चिम बंगाल", "Andaman and Nicobar Islands": "अंडमान और निकोबार", "Chandigarh": "चंडीगढ़", "Dadra and Nagar Haveli and Daman and Diu": "दादरा नगर हवेली और दमन दीव", "Delhi": "दिल्ली", "Jammu and Kashmir": "जम्मू और कश्मीर", "Ladakh": "लद्दाख", "Lakshadweep": "लक्षद्वीप", "Puducherry": "पुडुचेरी"};
@@ -330,21 +413,21 @@ function home(){setNav('home');
   function li(t){return '<li>'+ic('tick')+'<span>'+t+'</span></li>'}
   function st(n,key){return '<div><i>'+n+'</i><span><b>'+esc(k(key)[1])+'</b><small>'+esc(k(key)[0])+'</small></span></div>'}
   app.innerHTML='<div class="hm"><div class="in"><div><h1><em>जेल, ज़मानत या कोर्ट केस?</em>हम हैं आपके साथ</h1>'+
-  '<p>सही मार्गदर्शन के लिए · We are with you, for the right guidance.</p></div>'+
+  '<p>मामला दर्ज करें और अगली सुनवाई की तारीख देखें।</p></div>'+
   '<div class="lgw"><img src="/app/logo-app.png" alt="रिहाई फाउंडेशन · Rihai Foundation"></div></div></div>'+
   '<div class="sheet"><main>'+
   '<div class="big"><div class="hd"><span><b>'+esc(k('family')[1])+'</b><small>'+esc(k('family')[0])+'</small></span>'+ic('doc')+'</div>'+
-  '<div class="bd2"><ul>'+li('FIR, कोर्ट के आदेश की फ़ोटो यहीं भेजें')+li('मामले का स्टेटस फ़ोन पर देखें')+'</ul>'+
+  '<div class="bd2"><ul>'+li('FIR या कोर्ट के आदेश की फ़ोटो भेजें')+li('अपने मामले के अपडेट यहीं देखें')+'</ul>'+
   '<button class="btn pri" type="button"'+open('#reg-family')+'>मामला दर्ज करें · Register</button></div></div>'+
   '<div class="duo"><a class="cl" data-tk="callbtn" href="tel:+917906996070">'+ic('phone')+'<span>कॉल करें<small>79069 96070</small></span></a>'+
   '<a class="wp" data-tk="wabtn" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('नमस्ते, मुझे जेल / ज़मानत / कोर्ट केस के बारे में बात करनी है। कृपया मुझे कॉल करें।')+'">'+WA+'<span>WhatsApp<small>Request a call</small></span></a></div>'+
+  '<button class="ln" type="button"'+open('#cases')+'>'+ic('lock')+'<span><b>'+(S.token?'मेरा खाता खोलें':'पहले से खाता है? लॉगिन करें')+'</b><small>'+(S.token?'My account':'Sign in to your account')+'</small></span><span class="ar">›</span></button>'+
   '<h2 class="hd3">हमसे जुड़ें<small>Join us</small></h2>'+
-  '<p class="mut" style="margin:0 0 10px">'+B(['No Play Store download needed — register right here.','Play Store से कुछ डाउनलोड नहीं करना — यहीं रजिस्टर करें।'])+'</p>'+
   '<div class="pk"><button class="m1" type="button"'+open('#reg-advocate')+'>'+ic('scale')+'<b>अधिवक्ता</b><small>Join as an Advocate</small><span class="gt">जुड़ें ›</span></button>'+
   '<button class="m2" type="button"'+open('#reg-volunteer')+'>'+ic('hands')+'<b>सेवा साथी</b><small>फ़ील्ड वॉलंटियर · Field volunteer</small><span class="gt">जुड़ें ›</span></button>'+
   '<button class="m3" type="button"'+open('#reg-trainee')+'>'+ic('doc')+'<b>ट्रेनी / इंटर्न (लॉ स्टूडेंट)</b><small>Law students — Join as a Trainee</small><span class="gt">जुड़ें ›</span></button></div>'+
-  '<button class="ln" type="button"'+open('#login')+'>'+ic('lock')+'<span><b>'+esc(k('login')[1])+'</b><small>Already registered? Log in</small></span><span class="ar">›</span></button>'+
   '<a class="ln" style="text-decoration:none;color:inherit;box-sizing:border-box" href="/jan-seva"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg><span><b>रिहाई जन सेवा</b><small>Rihai Jan Seva · बोलकर आवेदन बनाएं</small></span><span class="ar">›</span></a>'+
+  '<a class="ln" style="text-decoration:none" href="/academy">'+ic('doc')+'<span><b>रिहाई डिजिटल लीगल एकेडमी</b><small>Rihai Digital Legal Academy</small></span><span class="ar">›</span></a>'+
   '<h2 class="hd3">'+esc(k('how')[1])+'<small>'+esc(k('how')[0])+'</small></h2>'+
   '<div class="st">'+st(1,'h1')+st(2,'h2')+st(3,'h3')+'</div>'+
   '<p class="foot">'+esc(k('disc')[0])+'<br>'+esc(k('disc')[1])+'<br><br><a href="/privacy-policy">'+esc(P(k('privacy')))+'</a> · <a href="/">rihaifoundation.com</a></p></main></div>';
@@ -433,7 +516,7 @@ function forgot(){setNav('cases');var role='client',rt=roleTabs(function(r){role
     call({action:'resetPin',phone:ph,role:role,pin:p1,otp:otp,otpSession:F.s}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));
       page('<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><h2>'+B(['New PIN is set ✓','नया PIN बन गया ✓'])+'</h2><p>'+B(['Now log in with your mobile number and the new PIN.','अब अपने मोबाइल नंबर और नए PIN से लॉगिन करें।'])+'</p><button class="btn pri" type="button" onclick="location.hash=\'#login\'">'+B(k('login'))+'</button></div>')}).catch(function(){busy(btn,false);showErr(P(ERR.net))})}}
 function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
-function logout(){S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
+function logout(){if(visits)visits.stop();TD=null;S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
 /* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
 function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
   var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
@@ -470,7 +553,7 @@ function cases(){setNav('cases');needAuth(function(){
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+'<div class="cnew" data-c="'+esc(c.caseId)+'"></div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p>'+
-      (c.note?'<p style="background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0"><small class="mut">'+esc(P(k('lastUpd')))+':</small><br>'+esc(c.note)+'</p>':'')+(c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'<button class="btn sec" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['See all updates','सभी अपडेट देखें'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>';
+      visitBtn(c)+(c.note?'<p style="background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0"><small class="mut">'+esc(P(k('lastUpd')))+':</small><br>'+esc(c.note)+'</p>':'')+(c.advocate?'<p>'+esc(P(k('adv')))+': <b>'+esc(c.advocate)+'</b>'+(c.advocatePhone?' — <a href="tel:'+esc(c.advocatePhone)+'">'+esc(c.advocatePhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>':'')+'<button class="btn sec" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['See all updates','सभी अपडेट देखें'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noCases')))+'</p>';
     call({action:'caseSummaries',token:S.token}).then(function(q){if(!q.ok)return;[].forEach.call(el.querySelectorAll('.cnew'),function(x){var sm=q.summaries[x.getAttribute('data-c')];if(!sm)return;
       x.innerHTML=(isNew(x.getAttribute('data-c'),sm.last)?'<span class="tag newb">● '+esc(P(['New update','नया अपडेट']))+'</span> ':'')+(sm.nextHearing?'<span class="tag">📅 '+esc(P(['Next hearing','अगली सुनवाई']))+': '+esc(dLong(sm.nextHearing))+'</span>':'')})}).catch(function(){})}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
@@ -526,7 +609,7 @@ function caseView(id){setNav('cases');needAuth(function(){
   }).catch(function(){var el=document.getElementById('cv');if(el)el.textContent=P(ERR.net)})})}
 /* Advocate: send an update in a few taps — type, date (for hearings), note, optional order copy. */
 function updForm(c){return '<details class="uf" style="margin-top:8px"><summary style="font-weight:600;color:var(--p);cursor:pointer">✏️ '+esc(P(['Send an update to the family','परिवार को अपडेट भेजें']))+'</summary>'+
-  '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','order','bail','docs','general','closed'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
+  '<div class="utype" data-c="'+esc(c.caseId)+'">'+['hearing','bail','order'].map(function(t,i){var x=UPD[t];return '<button type="button" data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+x[0]+' '+esc(x[1])+'<small>'+esc(x[2])+'</small></button>'}).join('')+'</div>'+
   '<div class="uhd"><label>'+B(['Next hearing date','अगली सुनवाई की तारीख'])+' *</label><input type="date" class="uhdate"></div>'+
   '<label>'+B(['Note for the family','परिवार के लिए संदेश'])+'</label><textarea class="unote" style="min-height:70px" placeholder="'+esc(P(['e.g. Bail application filed; bring Aadhaar copy','जैसे: ज़मानत अर्ज़ी लगा दी है; आधार की कॉपी लाएँ']))+'"></textarea>'+
   '<label>'+B(['Attach order / documents (optional, up to 5)','आदेश / दस्तावेज़ लगाएँ (वैकल्पिक, अधिकतम 5)'])+'</label><input type="file" class="ufilein" accept="image/*,application/pdf" multiple><div class="files ufl"></div>'+
@@ -539,6 +622,10 @@ function wireUpdForms(root){[].forEach.call(root.querySelectorAll('details.uf'),
   fin.onchange=function(){[].slice.call(this.files).forEach(function(f){if(FL.length<5&&!FL.some(function(x){return x.name===f.name&&x.size===f.size}))FL.push(f)});this.value='';drawF()};
   var send=d.querySelector('.usend');send.onclick=function(){var date=d.querySelector('.uhdate').value,note=d.querySelector('.unote').value.trim(),f=FL.length;
     if(type==='hearing'&&!date)return alertErr(send,P(['Please choose the hearing date','कृपया सुनवाई की तारीख चुनें']));
+    if(type==='bail'){
+      if(!window.confirm('क्या अदालत ने ज़मानत मंज़ूर कर दी है? पुष्टि पर परिवार को अपडेट दिखेगा।'))return;
+      if(!note)note='ज़मानत मंज़ूर हुई है।';
+    }
     if(type!=='hearing'&&!note&&!f)return alertErr(send,P(['Please write a short note or attach a document','कृपया छोटा संदेश लिखें या दस्तावेज़ लगाएँ']));
     busy(send,true);Promise.all(FL.map(prep)).then(function(files){return call({action:'addUpdate',token:S.token,caseId:id,type:type,hearingDate:type==='hearing'?date:'',note:note,files:files})})
     .then(function(r){busy(send,false);if(!r.ok)return alertErr(send,r.error==='unknown_action'?P(['This will work once the new backend is live.','नया बैकएंड लाइव होने के बाद यह चलेगा।']):errMsg(r.error));
@@ -595,6 +682,9 @@ function newCase(){setNav('cases');needAuth(function(){
   '<label>'+B(k('docs'))+'<small>'+esc(P(k('docsH')))+'</small></label><input id="docs" type="file" accept="image/*,application/pdf" multiple><div class="files" id="fl"></div>'+
   '<div class="err" id="err" hidden></div><button class="btn pri" id="sb" type="submit">'+B(k('submit'))+'</button></form></div>');
   wireDistricts('state','district','distOther');secsWire();
+  var spot=document.createElement('div'),submit=document.getElementById('sb');
+  submit.parentNode.insertBefore(spot,submit);
+  var pickPlace=visits?visits.picker(spot):function(){return null};
   var st=document.getElementById('state');if(S.user.state&&window.RF_DISTRICTS[S.user.state]){st.value=S.user.state;st.onchange();var dd=document.getElementById('district');dd.value=S.user.district||'';if(!dd.value&&S.user.district){dd.value='__other';dd.onchange();document.getElementById('distOther').value=S.user.district}}
   psFill(document.getElementById('state').value,document.getElementById('district').value);
   /* Keep every file the person picks (one at a time or several together), up to 5, each with a ✕ to remove it. */
@@ -616,11 +706,22 @@ function newCase(){setNav('cases');needAuth(function(){
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();keep();
     var b={action:'submitCase',token:S.token,caseType:val('type'),personInCustody:val('person'),relation:val('relation'),state:val('state'),district:distVal('district','distOther'),policeStation:val('ps'),firNumber:val('fir'),sections:val('secs'),description:val('desc'),clientName:S.user.name};
     if(!b.caseType||!b.personInCustody||!b.state||!b.district||!b.policeStation||!b.description)return showErr(P(ERR.req));
+    var pin=pickPlace();if(pin===false)return;
     var fs=DOCS.slice(0,5),btn=document.getElementById('sb');busy(btn,true);
     Promise.all(fs.map(prep)).then(function(x){b.files=x;return call(b)}).then(function(r){busy(btn,false);if(!r.ok){if(r.error==='auth')return logout();return showErr(errMsg(r.error))}
       store.set('rf_draft',null);
+      if(S.token!==b.token)return;
       try{gtag('event','generate_lead',{case_type:b.caseType,state:b.state,district:b.district})}catch(e){}
-      page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a></div>')})
+      if(!btn.isConnected)return;
+      page('<div class="card"><div class="okbox"><b>✅ '+esc(k('sent')[0])+' '+esc(r.caseId)+'</b><span class="hi">'+esc(k('sent')[1])+' '+esc(r.caseId)+'</span></div><div role="status" id="pinResult"></div>'+visitBtn(r)+'<p>'+B(k('sentH'))+'</p><button class="btn pri" onclick="location.hash=\'#cases\'">'+B(k('myCases'))+'</button><a class="btn sec" href="https://wa.me/917906996070?text='+encodeURIComponent('Rihai Foundation — Case '+r.caseId)+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a></div>');
+      if(pin&&r.caseId){
+        var note=document.getElementById('pinResult');
+        note.textContent='मामला दर्ज है। जगह सेव हो रही है…';
+        visits.send('vHome',r.caseId,{point:pin,consent:true},b.token).then(function(res){
+          note.textContent=res.ok?'मुलाकात की जगह सेव हो गई।':'मामला दर्ज है। पिन की पुष्टि नहीं हुई। विजिट में जाकर जाँचें।';
+        });
+      }
+    })
     .catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 })}
@@ -666,7 +767,8 @@ function advocate(){setNav('cases');needAuth(function(){
   document.getElementById('lo').onclick=logout;wireIdBox();
   call({action:'myCases',token:S.token}).then(function(r){var el=document.getElementById('list');if(!r.ok){if(r.error==='auth')return logout();el.textContent=errMsg(r.error);return}
     if(r.pending){el.innerHTML='<div class="okbox">'+B(k('pending'))+'</div>';return}
-    el.innerHTML='<h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
+    var activeCount=r.cases.filter(function(c){return c.status!=='Closed'}).length;
+    el.innerHTML='<div class="okbox">'+B(['Active cases','सक्रिय मामले'])+' <strong>'+activeCount+'</strong></div><h2 style="margin-top:12px">'+B(k('assigned'))+'</h2>'+(r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div>'+
       '<p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+', '+esc(c.state)+(c.policeStation?' • PS '+esc(c.policeStation):'')+(c.firNumber?' • FIR '+esc(c.firNumber):'')+(c.sections?' • '+esc(c.sections):'')+'</p>'+
       '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+docsBlock(c.caseId)+updForm(c)+'<button class="btn ghost" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['All updates','सभी अपडेट'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');wireUpdForms(el);wireDocs(el)}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
@@ -678,13 +780,38 @@ function volunteer(){setNav('cases');needAuth(function(){
   '<div class="okbox">'+B(ok?k('volOk'):k('volPending'))+'</div>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div>'+helpBtn()+'<button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
-  if(!ok)return;workBtn();var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
+  if(!ok)return;workBtn();
+  if(visits){var offerBox=document.createElement('div');document.querySelector('main').insertBefore(offerBox,document.getElementById('lo'));visits.offer(offerBox)}
+  var box=document.createElement('div');box.className='card';box.innerHTML='<h2>'+B(['Matters given to you','आपको सौंपे गए मामले'])+'</h2><div id="vl">'+esc(P(k('wait')))+'</div>';document.querySelector('main').insertBefore(box,document.getElementById('lo'));
   if(window.RFTrain&&(RFTrain.reviewed||S.user.admin)){var tbn=document.createElement('button');tbn.type='button';tbn.className='btn pri';tbn.textContent=P(['Training (20 days)','प्रशिक्षण (20 दिन)']);tbn.onclick=function(){location.hash='#learn'};document.querySelector('main').insertBefore(tbn,box)}
   call({action:'volCases',token:S.token}).then(function(r){var el=document.getElementById('vl');if(!r.ok){el.textContent=errMsg(r.error);return}
-    el.innerHTML=r.cases.length?r.cases.reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+(c.policeStation?' • PS '+esc(c.policeStation):'')+' • '+fmtDate(c.created)+'</p><p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b> — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a></p></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){document.getElementById('vl').textContent=P(ERR.net)})})}
+    if(!el)return;
+    el.innerHTML=r.cases.length?r.cases.slice().reverse().map(function(c){return '<div class="case"><div class="t"><span>'+esc(c.caseId)+'</span>'+statusTag(c.status)+'</div><p class="mut">'+esc(typeTxt(c.caseType))+' • '+esc(c.district)+' • '+fmtDate(c.created)+'</p>'+visitBtn(c)+'</div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>'}).catch(function(){var el=document.getElementById('vl');if(el)el.textContent=P(ERR.net)})})}
 
 function learn(){setNav('cases');needAuth(function(){if(!window.RFTrain||!(S.user.admin||(RFTrain.reviewed&&S.user.role==='volunteer'&&S.user.approved===true)))return go(homeOf(S.user.role));
-  page(backBtn(homeOf(S.user.role))+'<div id="trn"></div>');RFTrain.render(document.getElementById('trn'),S.user,store,esc,function(p){call({action:'xProgress',token:S.token,done:p.done||0,score:p.final?p.final.s:0,total:p.final?p.final.t:0}).catch(function(){})})})}
+  page(backBtn(homeOf(S.user.role))+'<div role="status" id="syncState">प्रगति देख रहे हैं…</div><div id="trn"></div>');
+  var area=document.getElementById('trn'),msg=document.getElementById('syncState'),tk=S.token,user=S.user;
+  function current(){return area.isConnected&&S.token===tk&&S.user&&(S.user.id||S.user.phone||S.user.code)===(user.id||user.phone||user.code)}
+  function start(profile){
+    if(!current())return;
+    var serial=0;
+    function sync(p){
+      if(!current())return;
+      var id=++serial;
+      msg.textContent='प्रगति सेव कर रहे हैं…';
+      function pending(){if(current()&&id===serial)msg.textContent='सर्वर से पुष्टि नहीं मिली। कनेक्शन मिलने पर प्रशिक्षण फिर खोलें।'}
+      call({action:'xProgress',token:tk,done:p.done,score:p.final?p.final.s:0,total:p.final?p.final.t:0}).then(function(r){
+        if(!r.ok)return pending();
+        if(current()&&id===serial)msg.textContent='प्रगति सर्वर पर सेव हुई।';
+      }).catch(pending);
+    }
+    msg.textContent=profile?'प्रगति जाँच ली गई।':'सर्वर से संपर्क नहीं हुआ। इस फ़ोन की प्रगति दिख रही है।';
+    RFTrain.render(area,user,store,esc,sync,profile);
+  }
+  Promise.race([call({action:'xProfile',token:tk}).catch(function(){return null}),
+    new Promise(function(resolve){setTimeout(function(){resolve(null)},4500)})])
+    .then(function(r){start(r&&r.ok?r:null)});
+})}
 function work(){setNav('cases');needAuth(function(){if(!window.RFWork||!(S.user.admin||S.user.role==='volunteer'||S.user.role==='trainee'))return go(homeOf(S.user.role));
   page(backBtn(homeOf(S.user.role))+'<div id="wrk">'+esc(P(k('wait')))+'</div>');RFWork.render(document.getElementById('wrk'),call,S.token,esc).then(function(ok){if(!ok)go(homeOf(S.user.role))}).catch(function(){document.getElementById('wrk').textContent=P(ERR.net)})})}
 /* The "My work" button appears only once the backend supports it. */
@@ -728,8 +855,8 @@ function teamLeads(reload){var el=document.getElementById('tb');
       '<div class="card"><h2>'+B(['Leads by district','ज़िलेवार लीड'])+'</h2><table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="text-align:left;color:var(--mut)"><th>'+esc(P(['District','ज़िला']))+'</th><th>'+esc(P(['Leads','लीड']))+'</th><th>'+esc(P(['Unassigned','बाकी']))+'</th><th>'+esc(P(['Volunteers','वॉलंटियर']))+'</th></tr>'+
       (rows.length?rows.map(function(r){var key=r.d+'|'+r.s;return '<tr data-dist="'+esc(key)+'" style="border-top:1px solid var(--line);cursor:pointer'+(TF===key?';background:#E9F7F4':'')+'"><td style="padding:8px 4px"><b>'+esc(r.d)+'</b><br><small class="mut">'+esc(r.s)+'</small></td><td>'+r.t+'</td><td>'+(r.n?'<b style="color:#b45309">'+r.n+'</b>':'0')+'</td><td>'+(volBy[r.d]||0)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="mut">'+esc(P(['No leads yet','अभी कोई लीड नहीं']))+'</td></tr>')+'</table>'+
       (TF?'<button class="btn ghost" id="clr">'+esc(P(['Show all districts','सारे ज़िले दिखाएँ']))+'</button>':'')+'</div>';
-    var late=cs.filter(function(c){return c.status==='New'&&Date.now()-new Date(c.created)>3*864e5});
-    if(late.length)html+='<div class="card" style="border:2px solid #E8B04B"><h2>'+B(['Delayed (over 3 days)','देरी वाले मामले (3 दिन से ज़्यादा)'])+': '+late.length+'</h2><p>'+late.map(function(c){return esc(c.caseId+' • '+c.district)}).join('<br>')+'</p></div>';
+    var late=cs.filter(function(c){return c.status==='New'&&Date.now()-new Date(c.created)>2*864e5});
+    if(late.length)html+='<div class="card" style="border:2px solid #E8B04B"><h2>'+B(['Pending over 48 hours','48 घंटे से लंबित मामले'])+': '+late.length+'</h2><p>'+late.map(function(c){return esc(c.caseId+' • '+c.district)}).join('<br>')+'</p></div>';
     var list=cs.filter(function(c){return !TF||((c.district||'—')+'|'+(c.state||''))===TF}).slice().reverse();
     html+='<div class="card"><h2>'+B(TF?['Leads of '+TF.split('|')[0],TF.split('|')[0]+' की लीड']:['All leads','सारी लीड'])+'</h2>'+list.map(function(c){
       var vo=d.volunteers.slice().sort(function(a,b){return (b.district===c.district)-(a.district===c.district)}),ad=d.advocates.slice().sort(function(a,b){return (b.district===c.district)-(a.district===c.district)});
@@ -744,6 +871,11 @@ function teamLeads(reload){var el=document.getElementById('tb');
       '<label class="chk"><input type="checkbox" data-s="'+esc(c.caseId)+'"'+(c.share?' checked':'')+'> <span>'+esc(P(['Share family phone with the advocate','अधिवक्ता को परिवार का नंबर दिखाएँ']))+'</span></label>'+
       '<button class="btn pri" type="button" data-save="'+esc(c.caseId)+'">'+B(['Save allotment','अलॉट करें'])+'</button><div data-res="'+esc(c.caseId)+'"></div></div>'}).join('')+(list.length?'':'<p class="mut">—</p>')+'</div>';
     el.innerHTML=html;
+    if(visits)el.querySelectorAll('select[data-v]').forEach(function(select){
+      var cid=select.getAttribute('data-v');
+      if(!cs.some(function(c){return String(c.caseId)===cid&&!c.volunteerId&&c.status!=='Closed'}))return;
+      var container=document.createElement('div');select.after(container);visits.nearby(container,cid,select);
+    });
     el.querySelectorAll('[data-dist]').forEach(function(t){t.onclick=function(){TF=t.getAttribute('data-dist');draw();el.scrollIntoView()}});
     var cl=document.getElementById('clr');if(cl)cl.onclick=function(){TF='';draw()};
     el.querySelectorAll('[data-sg]').forEach(function(b){b.onclick=function(){el.querySelector('[data-v="'+b.getAttribute('data-sg')+'"]').value=b.getAttribute('data-vid')}});
@@ -835,7 +967,8 @@ function prepMany(files){files=files.filter(Boolean);if(files.length<2)return pr
     var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);var y=0;hs.forEach(function(x){g.drawImage(x.im,0,y,Math.round(x.w*sc),Math.round(x.h*sc));y+=Math.round((x.h+12)*sc);try{URL.revokeObjectURL(x.im.src)}catch(e){}});
     return {name:'id-front-back.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)}})}
 
-function route(){var h=location.hash||'#home';window.scrollTo(0,0);
+function route(){if(visits)visits.stop();var h=location.hash||'#home';window.scrollTo(0,0);
+  if(h.indexOf('#visit/')===0){try{return visitView(decodeURIComponent(h.slice(7)))}catch(e){return go('#cases')}}
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#learn')return learn();if(h==='#work')return work();if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();if(h.indexOf('#id/')===0&&window.RFCard)return RFCard.verify(app,decodeURIComponent(h.slice(4)),call);
   home()}
