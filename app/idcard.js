@@ -63,25 +63,26 @@ function data(u,sample){var k=u.card||{},id=sample?'RF/VOL/0000':k.idNo;
   return {sample:!!sample,name:sample?'Holder Name':u.name,district:u.district,state:u.state,idNo:id,blood:sample?'A+':k.blood,issued:sample?'01-01-2027':k.issued,validTill:sample?'31-12-2027':k.validTill,aadhaar4:sample?'1234':k.aadhaar4,
     url:'https://www.rihaifoundation.com/app#id/'+encodeURIComponent(String(id||'').replace(/\//g,'-'))}}
 function show(el,u,sample){el.innerHTML='<p class="mut">…</p>';
-  load().then(function(){return sample||!(u.card&&u.card.photo)?null:img(u.card.photo,true)}).then(function(ph){var d=data(u,sample),f=front(d,ph),b=back(d);
+  load().then(function(){return sample||!(u.card&&u.card.photo)?null:img(u.card.photo,true)}).then(function(ph){if(!sample&&!ph){el.textContent='मंज़ूर फोटो नहीं खुली। फिर कोशिश करें।';return}var d=data(u,sample),f=front(d,ph),b=back(d);
     var st='width:100%;max-width:300px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);display:block;margin:10px auto';
-    var fu,bu;try{fu=f.toDataURL('image/png');bu=b.toDataURL('image/png')}catch(e){ph=null;f=front(d,null);fu=f.toDataURL('image/png');bu=b.toDataURL('image/png')}
+    var fu,bu;try{fu=f.toDataURL('image/png');bu=b.toDataURL('image/png')}catch(e){if(!sample){el.textContent='कार्ड नहीं बन सका। फिर कोशिश करें।';return}ph=null;f=front(d,null);fu=f.toDataURL('image/png');bu=b.toDataURL('image/png')}
     el.innerHTML='<img alt="ID card front" style="'+st+'" src="'+fu+'"><img alt="ID card back" style="'+st+'" src="'+bu+'">'+
       (sample?'<p class="mut" style="text-align:center;font-size:13px">'+B('This is only a sample.','यह सिर्फ़ नमूना है।')+'</p>':
       '<a class="btn pri" download="Rihai-ID-Card-Front.png" href="'+fu+'">⬇ '+B('Download front','आगे का हिस्सा डाउनलोड करें')+'</a><a class="btn pri" download="Rihai-ID-Card-Back.png" href="'+bu+'">⬇ '+B('Download back','पीछे का हिस्सा डाउनलोड करें')+'</a>')})}
-function box(u){if(!u||u.role!=='volunteer')return '';var k=u.card||{},ok=k.done===true&&!!k.idNo;
+function box(u){if(!u||u.role!=='volunteer')return '';var k=u.card||{},ok=k.done===true&&!!k.idNo&&!!k.photo;
   var step=function(done,en,hi){return '<div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><span>'+(done?'✅':'⬜')+'</span><span>'+B(en,hi)+'</span></div>'};
   return '<div class="card" id="rfCard" style="border:2px solid '+(ok?'#9DBB6B':'#C9A24A')+'"><div class="lbl">🪪 '+B('My ID Card','मेरा पहचान पत्र')+'</div>'+
-    (ok?'<p style="margin:0 0 6px">✅ '+B('Your Rihai Foundation ID card is ready.','आपका रिहाई फाउंडेशन पहचान पत्र तैयार है।')+'</p><div id="rfCardView"></div>':
-    '<p style="margin:0 0 8px">'+B('You get your Rihai Foundation ID card here in the app after these three steps:','ये तीन काम पूरे होने पर आपका रिहाई फाउंडेशन पहचान पत्र यहीं ऐप में मिलेगा:')+'</p>'+
+    (k.done&&k.idNo&&!k.photo?'<p>कार्ड डाउनलोड करने के लिए आपकी मंज़ूर सेल्फी ज़रूरी है।</p><div id="rfCardView"></div>':ok?'<p style="margin:0 0 6px">✅ '+B('Your Rihai Foundation ID card is ready.','आपका रिहाई फाउंडेशन पहचान पत्र तैयार है।')+'</p><div id="rfCardView"></div>':
+    '<p style="margin:0 0 8px">'+B('You get your Rihai Foundation ID card here in the app after these steps:','ये काम पूरे होने पर आपका रिहाई फाउंडेशन पहचान पत्र यहीं ऐप में मिलेगा:')+'</p>'+
     step(!!u.hasId,'Upload your photo ID (Aadhaar or Driving licence)','अपना फ़ोटो पहचान पत्र (आधार या ड्राइविंग लाइसेंस) अपलोड करें')+
     step(u.approved===true&&!!u.hasId,'The team checks your ID and approves you','टीम आपका ID देखकर स्वीकृति देगी')+
+    step(!!k.photo,'Get your portrait approved','पहचान पत्र के लिए अपनी सेल्फी मंज़ूर कराएँ')+
     step(false,'Complete the online training — starts 1 January 2027. One short video a day on our YouTube channel; answer that day\'s questions the same day.','ऑनलाइन ट्रेनिंग पूरी करें — 1 जनवरी 2027 से शुरू। हमारे YouTube चैनल पर रोज़ एक छोटा वीडियो; उसी दिन उसके सवालों के जवाब दें।')+
     '<div class="okbox" style="margin-top:10px">'+B('Those who complete the training directly get the benefit of the services the foundation provides in future.','ट्रेनिंग पूरी करने वालों को संस्था की तरफ से आगे मिलने वाली सेवाओं का लाभ सीधे मिलेगा।')+'</div>'+
     '<a class="btn pri" style="background:#C4302B;box-shadow:none" target="_blank" rel="noopener" href="https://www.youtube.com/@RihaiFoundation?sub_confirmation=1">▶ '+B('Subscribe on YouTube for the training','ट्रेनिंग के लिए YouTube पर सब्सक्राइब करें')+'</a>'+
     '<button class="btn ghost" type="button" id="rfCardSample">'+B('See a sample card','कार्ड का नमूना देखें')+'</button><div id="rfCardView"></div>')+'</div>'}
 function wire(u){var v=document.getElementById('rfCardView');if(!v)return;var k=(u&&u.card)||{};
-  if(k.done===true&&k.idNo)return show(v,u,false);
+  if(k.done===true&&k.idNo&&k.photo)return show(v,u,false);
   var b=document.getElementById('rfCardSample');if(b)b.onclick=function(){b.hidden=true;show(v,u,true)}}
 /* Public page opened by the QR code on the card: confirms the card number with the backend and lists every official handle. */
 function verify(app,id,call){id=String(id||'').replace(/[^A-Za-z0-9-]/g,'').toUpperCase();var shown=id.replace(/-/g,'/');

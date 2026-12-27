@@ -269,16 +269,35 @@ function setup(call,session){
       img.onerror=()=>{URL.revokeObjectURL(url);fail()};img.src=url;
     });
   }
-  function photo(el){
-    const box=node('div',el,'','rv'),txt=node('p',box,'परिवार को पहचान के लिए आपकी चेहरे की फ़ोटो दिखेगी। टीम जाँच के बाद मंज़ूर करेगी।');
-    const label=node('label',box,'अपने चेहरे की फ़ोटो लें'),inp=node('input',label);inp.type='file';inp.accept='image/*';inp.setAttribute('capture','user');
-    const show=r=>{if(r.ok)txt.textContent={none:txt.textContent,pending:'आपकी फ़ोटो जाँच में है।',approved:'आपकी फ़ोटो मंज़ूर है।'}[r.state];else txt.textContent='फ़ोटो सेव नहीं हुई। बाद में फिर कोशिश करें।'};
+  function photo(el,update){
+    const box=node('div',el,'','rv');
+    node('h3',box,'पहचान पत्र के लिए अपनी फोटो');
+    const txt=node('p',box,'टीम की मंज़ूरी के बाद यही फोटो पहचान पत्र पर लगेगी।');
+    const inp=node('input',box);inp.type='file';inp.accept='image/*';inp.hidden=true;
+    if(!window.RFPicker){txt.textContent='फोटो का विकल्प लोड नहीं हुआ। ऐप दोबारा खोलें।';return}
+    RFPicker(inp,true);
+    let revision=0;
+    function show(r){
+      if(!box.isConnected)return;
+      if(!r.ok){txt.textContent='फोटो की स्थिति नहीं मिली। फिर कोशिश करें।';return}
+      const approved=r.state==='approved'&&r.cardPhoto;
+      txt.textContent=approved?'फोटो मंज़ूर है। नई फोटो भेजने पर दोबारा जाँच होगी।':r.state==='pending'?'फोटो जाँच के लिए भेज दी गई है।':'कार्ड के लिए अपनी फोटो चुनें और जाँच के लिए भेजें।';
+      update(approved||null);
+    }
     inp.onchange=async()=>{
-      if(!inp.files[0])return;
-      let data;try{data=await shrink(inp.files[0])}catch(e){txt.textContent='यह फ़ोटो नहीं खुली।';return}
-      show(await send('vPhoto','',{photo:data,consent:true}));
+      if(!inp.files[0]||inp.disabled)return;
+      revision++;inp.disabled=true;
+      try{
+        const data=await shrink(inp.files[0]);
+        if(data.length>30022){txt.textContent='फोटो बड़ी है। सादी पृष्ठभूमि में फिर लें।';return}
+        if(!box.isConnected)return;
+        txt.textContent='भेज रहे हैं…';update(null);
+        const r=await send('vPhoto','',{photo:data,consent:true,cardConsent:true});
+        if(!r.ok)txt.textContent='फोटो सेव नहीं हुई। फिर कोशिश करें।';else show(r);
+      }catch(e){txt.textContent='फोटो नहीं भेजी जा सकी। फिर कोशिश करें।'}
+      finally{inp.value='';inp.disabled=false}
     };
-    send('vPhotoState','').then(r=>{if(r.ok&&box.isConnected)show(r)});
+    send('vPhotoState','').then(r=>{if(!revision)show(r)});
   }
   function review(el){
     const box=node('div',el,'','rv'),list=node('div',box);

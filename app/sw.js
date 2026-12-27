@@ -1,6 +1,6 @@
 // Only cache this app's public static shell. Never cache forms, tracking URLs or API results.
-const CACHE = 'rihai-app-v55';
-const SHELL = ['/app/', '/app/districts.js', '/app/police.js', '/app/idcard.js', '/app/assign.js', '/app/training.js', '/app/work.js', '/app/visits.js', '/app/idcard/qrcode.js', '/app/manifest.json', '/app/icon-192.png', '/app/logo-app.png'];
+const CACHE = 'rihai-app-v56';
+const SHELL = ['/app/', '/app/districts.js', '/app/police.js', '/app/idcard.js', '/app/assign.js', '/app/training.js', '/app/work.js', '/app/visits.js', '/app/access.js', '/app/access.css', '/app/camera.js', '/app/idcard/qrcode.js', '/app/manifest.json', '/app/icon-192.png', '/app/logo-app.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys =>
   Promise.all(keys.filter(k => /^rihai-app-v\d+$/.test(k) && k !== CACHE).map(k => caches.delete(k)))

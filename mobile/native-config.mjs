@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 const edit=(f,fn)=>{if(!existsSync(f))return;const a=readFileSync(f,'utf8'),b=fn(a);if(a!==b)writeFileSync(f,b)};
 
 edit('android/app/src/main/AndroidManifest.xml',x=>{
-  const add=['ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','POST_NOTIFICATIONS']
+  const add=['CAMERA','ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','POST_NOTIFICATIONS']
     .filter(p=>!x.includes(`android.permission.${p}"`))
     .map(p=>`    <uses-permission android:name="android.permission.${p}" />\n`).join('');
   return x.replace('</manifest>',add+'</manifest>').replace('android:allowBackup="true"','android:allowBackup="false"');
@@ -21,3 +21,51 @@ edit('ios/App/App/Info.plist',x=>{
   return x.slice(0,i)+add+x.slice(i);
 });
 console.log('native settings added');
+
+// Android's system recognizer controls the microphone and its permission prompt.
+if(existsSync('android/app/src/main/AndroidManifest.xml')){
+  const pkg=JSON.parse(readFileSync('capacitor.config.json','utf8')).appId;
+  if(!/^com\.rihaifoundation\.app(\.test)?$/.test(pkg))throw Error('Check Android app ID');
+  const dir='android/app/src/main/java/'+pkg.replaceAll('.','/')+'/';
+  const main=dir+'MainActivity.java';
+  if(!existsSync(main))throw Error('Check MainActivity before wiring voice input');
+  edit(main,s=>{
+    if(s.includes('registerPlugin(RihaiSpeech.class)'))return s;
+    if(!/extends BridgeActivity\s*\{\s*\}/.test(s))throw Error('Review custom MainActivity first');
+    return s.replace(/extends BridgeActivity\s*\{\s*\}/,`extends BridgeActivity {
+    @Override public void onCreate(android.os.Bundle savedInstanceState) {
+        registerPlugin(RihaiSpeech.class);
+        super.onCreate(savedInstanceState);
+    }
+}`);
+  });
+  writeFileSync(dir+'RihaiSpeech.java',`package ${pkg};
+import android.content.Intent;
+import android.speech.RecognizerIntent;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.ActivityCallback;
+import com.getcapacitor.annotation.CapacitorPlugin;
+@CapacitorPlugin(name="RihaiSpeech")
+public class RihaiSpeech extends Plugin {
+    @PluginMethod public void speak(PluginCall call) {
+        String lang=call.getString("locale", "hi-IN");
+        if(!lang.matches("[a-z]{2,3}-IN")) { call.reject("Unsupported locale"); return; }
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,1);
+        try { startActivityForResult(call,intent,"speechDone"); }
+        catch(Exception e){ call.reject("Speech unavailable"); }
+    }
+    @ActivityCallback private void speechDone(PluginCall call, ActivityResult result) {
+        if(call==null)return;
+        Intent data=result.getData();
+        if(result.getResultCode()!=android.app.Activity.RESULT_OK || data==null){call.reject("Cancelled");return;}
+        java.util.ArrayList<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if(words==null||words.isEmpty()){call.reject("No words");return;}
+        JSObject out=new JSObject();out.put("text",words.get(0));call.resolve(out);
+    }
+}
+`);
+}

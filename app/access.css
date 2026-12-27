@@ -1,0 +1,55 @@
+:root{--p:#08615b;--p2:#08615b;--bg:#f6f8f6;--ink:#153431;--mut:#496360;--line:#d7e4df}
+body{font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.55;background:var(--bg);color:var(--ink)}
+body [hidden]{display:none!important}
+body .top{background:white;padding-inline:14px;gap:6px;border-bottom:1px solid var(--line)}
+.top b{font-size:clamp(15px,4.5vw,19px);line-height:1.35}
+.top img{width:44px;height:44px;box-shadow:none}
+#rfLang{width:auto;max-width:32%;min-height:44px;margin:0;background:#eef5f2;color:#064e49;padding:7px;border-radius:12px;font-size:15px}
+body .nav a{font-size:13px;line-height:1.4;min-height:54px;overflow-wrap:anywhere;text-align:center}
+.nav .e{color:var(--p)!important}
+body .nav{background:white}
+body main{padding:16px 14px calc(134px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+body main .card,.entry,.joinbox{background:white;border:1px solid #dbe5e2;border-radius:18px;box-shadow:0 3px 12px #07363206;padding:18px}
+body .btn.pri{background:var(--p);box-shadow:none;color:white;border-radius:12px;min-height:52px;font-size:17px}
+main .btn,main button,main input,main select,main textarea,main label{font-family:inherit;line-height:1.5}
+main input:not([type=checkbox]):not([type=radio]),main select{font-size:17px;min-height:52px;padding:10px;width:100%;min-width:0;border:1px solid #a8bfba;border-radius:11px}
+main input[type=checkbox]{min-width:22px;width:22px;height:22px;accent-color:var(--p)}
+main label{font-size:16px}
+main .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+main .tabs button{min-height:48px;font-size:15px}
+main h2{font-size:22px;line-height:1.45;color:#0b403b}
+main .back,.say{border:0;border-radius:10px;background:#edf5f2;color:#075b56;min-height:44px;font-size:16px;padding:8px 14px}
+.say{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;cursor:pointer}
+.sayStatus{display:block;font-size:15px;color:#30554f}
+main .regStep .row{display:grid;grid-template-columns:1fr}
+.stepTitle{font-size:15px;font-weight:600;color:#3c605b;margin-top:8px}
+.stepBar{height:6px;border-radius:8px;background:#dcebe6;overflow:hidden;margin:10px 0 20px}
+.stepBar:before{content:"";display:block;height:100%;width:var(--progress);background:#097569}
+.rfSummary{background:#edf5f2;padding:12px;border-radius:10px;margin-bottom:10px}
+#f>.regStep .mut,#f>.regStep small{font-size:15px!important;line-height:1.55}
+main .entry{padding:22px;background:#093f3d;color:#fff;border:0}
+.entry h1{font-size:clamp(26px,6vw,32px);font-weight:700;color:white;margin:0 0 8px;line-height:1.4}
+.entry p{color:#e2eeea;font-size:16px;margin:0 0 20px}
+.entry .btn.pri{background:#ffdf9f;color:#25362c;border:0;margin:0}
+.entry .btn.sec{color:white;background:transparent;border:1px solid #83aba6;border-radius:12px;margin:12px 0 0}
+.joinbox{padding:0 16px}
+.joinbox button,main .joinbox a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:transparent;width:100%;min-height:58px;border:0;border-bottom:1px solid #e1e9e6;font-size:17px;font-weight:600;color:#143b37!important;text-align:start;cursor:pointer;padding:10px 0}
+.joinbox :last-child{border-bottom:0}
+.joinbox button:after,.joinbox a:after{content:'›';font-size:26px;color:#26746c}
+[dir=rtl] .joinbox :after{transform:scaleX(-1)}
+.homeUI h2{margin:20px 0 10px;font-size:19px}
+.homeUI details{margin-top:18px;font-size:16px}
+.homeUI summary{padding:10px 0;cursor:pointer;font-weight:600}
+.homeUI li{margin-bottom:10px}
+.homeUI footer{font-size:14px;margin:20px 0;color:#506966}
+body :focus-visible{outline:3px solid #b8791d;outline-offset:3px}
+body .err{font-size:16px}
+body input,body select,body textarea{scroll-margin-block:110px}
+@media(max-width:360px){body main{padding-inline:10px}body main .card{padding:14px}.top img{width:36px;height:36px}.top a{gap:5px}.top b{font-size:14px}}
+#app .entry .btn.pri{background:#ffe1a3;color:#17332e}
+#app .entry .btn.sec{font:600 17px/1.5 system-ui,sans-serif}
+.entry .btn.sec:before,.entry .btn.sec:after{display:none}
+#app .homeUI{padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+.langNote{font-size:14px;color:#344d47;padding:6px 14px;background:#eef5f1}
+body #rfLang{max-width:31%}
+#f #err:not([hidden]){scroll-margin-block:120px}

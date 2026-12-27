@@ -137,10 +137,11 @@ function rvRun_(b,u,read,db,now,otp){
     if(!vol)return no();
     if(a==='vPhoto'){
       if(b.consent!==true||!RV_PHOTO_.test(String(b.photo)))return no('bad');
-      db.set('p:'+id,{photo:b.photo,name:String(u.name||'').slice(0,70),ok:false,until:forever});
+      db.set('p:'+id,{cardConsent:b.cardConsent===true,photo:b.photo,name:String(u.name||'').slice(0,70),ok:false,until:forever});
     }
     var mine=db.get('p:'+id);
-    return ok({state:!mine?'none':mine.ok?'approved':'pending'});
+    return ok({state:!mine?'none':mine.ok?'approved':'pending',
+      cardPhoto:mine&&mine.ok===true&&mine.cardConsent===true&&RV_PHOTO_.test(mine.photo)?mine.photo:''});
   }
   if(a==='vDelete'){
     if(b.confirm!==true)return no('bad');
