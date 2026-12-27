@@ -1,6 +1,7 @@
 // Only the existing form handler submits files. Camera previews stay in memory.
 (function(){
 'use strict';
+  const T=a=>window.RFUI?RFUI.tr(a):a[1];
 function el(parent,tag,text){
   const n=document.createElement(tag);
   if(text)n.textContent=text;
@@ -46,7 +47,7 @@ function camera(front,accept,fallback){
   button(dialog,'रद्द करें',close);
   function alternative(){
     stop();v.hidden=snap.hidden=true;
-    msg.textContent='कैमरा नहीं खुला। कैमरे की अनुमति जाँचें या गैलरी से फोटो चुनें।';
+    msg.textContent=T(['Camera did not open. Check camera permission or choose a photo from the gallery.','कैमरा नहीं खुला। कैमरे की अनुमति जाँचें या गैलरी से फोटो चुनें।']);
     button(dialog,'फोन का कैमरा खोलें',()=>{close();fallback.click()});
   }
   if(!dialog.showModal||!navigator.mediaDevices?.getUserMedia){close();fallback.click();return}
@@ -120,12 +121,12 @@ function picker(f,front=false){
     return i;
   }
   const fallback=input('image/*',front?'user':'environment'),gallery=input('image/*');
-  button(actions,front?'🤳 फ्रंट कैमरे से सेल्फी लें':'📷 बैक कैमरे से फोटो खींचें',()=>camera(front,add,fallback));
-  button(actions,'गैलरी से फोटो चुनें',()=>gallery.click());
+  button(actions,front?T(['🤳 Take a selfie','🤳 फ्रंट कैमरे से सेल्फी लें']):T(['📷 Take a photo','📷 बैक कैमरे से फोटो खींचें']),()=>camera(front,add,fallback));
+  button(actions,T(['Choose from gallery','गैलरी से फोटो चुनें']),()=>gallery.click());
   let consent;
   if(!front){
     const pdf=input('application/pdf');
-    button(actions,'PDF फाइल चुनें',()=>pdf.click());
+    button(actions,T(['Choose a PDF file','PDF फाइल चुनें']),()=>pdf.click());
   }else{
     const label=el(actions,'label');consent=el(label,'input');consent.type='checkbox';
     label.append(' मैं अपनी मंज़ूर फोटो रिहाई पहचान पत्र और मुलाकात के दौरान परिवार को पहचान दिखाने के लिए इस्तेमाल करने की सहमति देता/देती हूँ।');
