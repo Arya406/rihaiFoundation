@@ -31,6 +31,8 @@ if(existsSync('android/app/src/main/AndroidManifest.xml')){
   if(!existsSync(main))throw Error('Check MainActivity before wiring voice input');
   edit(main,s=>{
     if(s.includes('registerPlugin(RihaiSpeech.class)'))return s;
+    // Capacitor's own template already has onCreate: register the plugin just before super.onCreate.
+    if(/super\.onCreate\(savedInstanceState\);/.test(s))return s.replace('super.onCreate(savedInstanceState);','registerPlugin(RihaiSpeech.class);\n        super.onCreate(savedInstanceState);');
     if(!/extends BridgeActivity\s*\{\s*\}/.test(s))throw Error('Review custom MainActivity first');
     return s.replace(/extends BridgeActivity\s*\{\s*\}/,`extends BridgeActivity {
     @Override public void onCreate(android.os.Bundle savedInstanceState) {
