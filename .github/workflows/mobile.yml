@@ -19,6 +19,7 @@ jobs:
         working-directory: mobile
       - run: npm run www && npx cap add android && node native-config.mjs && npx --yes @capacitor/assets@3 generate --android && npx cap sync android
         working-directory: mobile
+        env: { RF_TEST: '1' }
       - run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
         working-directory: mobile/android
       - uses: actions/upload-artifact@v4
