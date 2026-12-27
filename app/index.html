@@ -1002,7 +1002,7 @@ function route(){authSeq++;if(visits)visits.stop();var h=location.hash||'#home';
 window.addEventListener('hashchange',route);
 /* "Continue" after registration: the inline handler could not reach S (it lives inside this closure), so it did nothing. */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pinGo');if(!b)return;e.preventDefault();S.newPin=null;go(b.getAttribute('data-next')||'#home')});
-try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}
+try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))&&!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}
 window.addEventListener('appinstalled',function(){try{if(!store.get('rf_inst')){store.set('rf_inst','1');call({action:'track',event:'install',src:SRC}).catch(function(){})}}catch(e){}});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
 /* Small "Install app" button in the top bar: one-tap install where the browser allows it, otherwise simple steps. Hidden once the app is installed. */
