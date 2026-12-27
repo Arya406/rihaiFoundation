@@ -281,7 +281,7 @@ input,select,textarea{border-radius:12px;background:#fff}
 (function(){
 'use strict';
 /* Live site uses the live backend; the Vercel test copy uses a separate DEV deployment of the same script (same sheet), so new backend features can be tried before going live. */
-var API=/(^|\.)rihaifoundation\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec':'https://script.google.com/macros/s/AKfycbzAaXClSecs9-eJ9seZRGpmtG1i2WNF2iUyFvX9dxie3FRakCA2vqoM1W6fY_EFIkVQ/exec';
+var API=/(^|\.)rihaifoundation\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwAKtSufsQpu1Px3C4XS2sQ36u86obQeOeGXY1d6bM8g3zk2NHFGmyTDw1OMcpueKiN/exec':'https://script.google.com/macros/s/AKfycbx-a7CUV3hxtX58GO6W_EDpWDq-ZdqdKUjuS4xJzvaU9njikdFEsgs-GIOqTTf8BSzl/exec';
 // Every text is shown in English with Hindi beside/below it.
 var X={
  tag:['Legal Awareness • Guidance • Support','कानूनी जागरूकता • मार्गदर्शन • सहयोग'],
@@ -358,17 +358,16 @@ var S={token:store.get('rf_token'),user:null},app=document.getElementById('app')
 var DEV=store.get('rf_dev');if(!DEV){DEV='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('rf_dev',DEV)}
 function call(body){body.device=DEV;return fetch(API,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',keepalive:body.action==='vStop',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 var visits=window.RFVisits&&RFVisits.setup(call,S);
-/* Lists open at once from the last copy kept on this phone, then refresh quietly. Logout removes the copies. */
+// Never render persistent case lists or admin data before server validation.
+dropCopies();
+store.set('rf_user',null);
 function fast(body,show){
-  var key='rfc_'+((S.user&&S.user.id)||'')+'_'+body.action,old=store.get(key),shown=false,tk=S.token,at=location.hash;
-  if(old){try{show(JSON.parse(old));shown=true}catch(e){}}
+  var tk=S.token,at=location.hash;
   return call(body).then(function(r){
     if(S.token!==tk||location.hash!==at)return;
-    if(!r.ok){if(!shown||r.error==='auth')show(r);return}
-    var now=JSON.stringify(r);
-    if(now.length<400000)store.set(key,now);
-    if(!shown||now!==old)show(r);
-  }).catch(function(e){if(!shown)throw e});
+    if(r.error==='auth')return logout();
+    show(r);
+  });
 }
 function dropCopies(){try{Object.keys(localStorage).forEach(function(x){if(x.indexOf('rfc_')===0)localStorage.removeItem(x)})}catch(e){}}
 /* App stores require that an account holder can ask for deletion from inside the app. */
@@ -496,7 +495,7 @@ function regForm(role){setNav('');
     if(!OTP.off&&!OTP.s){p.then(sendOtp).then(function(go2){if(go2)document.getElementById('f').requestSubmit()}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});return}
     if(OTP.s){b.otpSession=OTP.s;b.otp=val('otp');if(!/^\d{4,6}$/.test(b.otp))return showErr(P(ERR.otp_wrong))}
     busy(btn,true);
-    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if((vol||adv)&&b.idCard)S.user.hasId=true;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);store.set('rf_kind',role);try{gtag('event','sign_up',{method:role,state:b.state||'',district:b.district||''})}catch(e){}go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
+    p.then(function(){return call(b)}).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;if((vol||adv)&&b.idCard)S.user.hasId=true;store.set('rf_token',r.token);store.set('rf_kind',role);try{gtag('event','sign_up',{method:role,state:b.state||'',district:b.district||''})}catch(e){}go('#verify')}).catch(function(e){busy(btn,false);showErr(e&&e.message==='big'?P(ERR.big):P(ERR.net))});
   };
 }
 
@@ -513,7 +512,7 @@ function login(){setNav('cases');
   var tryLogin=function(order,i,ph,pin){return call({action:'login',role:order[i],phone:ph,pin:pin}).then(function(r){if(!r.ok&&r.error==='wrong_role'&&i+1<order.length)return tryLogin(order,i+1,ph,pin);return r})};
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var ph=phNum(val('phone'));if(!ph)return showErr(P(ERR.bad_phone));var btn=document.getElementById('sb');busy(btn,true);
     var order=[role];['volunteer','advocate','trainee','client'].forEach(function(x){if(order.indexOf(x)<0)order.push(x)});
-    tryLogin(order,0,ph,val('pin')).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));store.set('rf_token',r.token);go(homeOf(r.user.role))}).catch(function(){busy(btn,false);showErr(P(ERR.net))})};
+    tryLogin(order,0,ph,val('pin')).then(function(r){busy(btn,false);if(!r.ok)return showErr(errMsg(r.error));S.token=r.token;S.user=r.user;store.set('rf_token',r.token);go(homeOf(r.user.role))}).catch(function(){busy(btn,false);showErr(P(ERR.net))})};
 }
 function forgot(){setNav('cases');var role='client',rt=roleTabs(function(r){role=r}),F={s:null,voice:false};
   page('<div class="card">'+backBtn('#login')+'<h2>'+B(k('fT'))+'</h2><p>'+B(k('fP'))+'</p><div style="margin:12px 0">'+rt.html+'</div><label>'+B(k('phone'))+'</label><input id="phone" type="tel" inputmode="tel" maxlength="20">'+
@@ -532,14 +531,21 @@ function forgot(){setNav('cases');var role='client',rt=roleTabs(function(r){role
       page('<div class="card" style="border:2px solid #9DBB6B;background:#F4F9EC"><h2>'+B(['New PIN is set ✓','नया PIN बन गया ✓'])+'</h2><p>'+B(['Now log in with your mobile number and the new PIN.','अब अपने मोबाइल नंबर और नए PIN से लॉगिन करें।'])+'</p><button class="btn pri" type="button" onclick="location.hash=\'#login\'">'+B(k('login'))+'</button></div>')}).catch(function(){busy(btn,false);showErr(P(ERR.net))})}}
 function alertErr(b,m){var d=document.createElement('div');d.className='err';d.textContent=m;b.parentNode.insertBefore(d,b.nextSibling);setTimeout(function(){d.remove()},6000)}
 function logout(){dropCopies();if(visits)visits.stop();TD=null;S.token=null;S.user=null;store.set('rf_token',null);store.set('rf_user',null);store.set('rf_draft',null);go('#home')}
-/* Open "My account" instantly: use the last known user from this phone, then check with the server in the background. */
-function needAuth(next){if(!S.token){go('#login');return}if(S.user)return next();
-  var cached=null;try{cached=JSON.parse(store.get('rf_user')||'null')}catch(e){}
-  var same=function(a,b){return a&&b&&a.role===b.role&&!!a.admin===!!b.admin&&a.approved===b.approved&&!!a.verified===!!b.verified&&!!a.hasId===!!b.hasId&&a.name===b.name&&!!(a.card&&a.card.done)===!!(b.card&&b.card.done)};
-  if(cached){S.user=cached;next()}else page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
-  call({action:'me',token:S.token}).then(function(r){if(!r.ok){logout();return}
-    var old=S.user;S.user=r.user;store.set('rf_user',JSON.stringify(r.user));
-    if(!cached)next();else if(!same(old,r.user))route()}).catch(function(){if(!cached)page('<div class="card err">'+esc(P(ERR.net))+'</div>')})}
+var authSeq=0;
+function needAuth(next){
+  if(!S.token){go('#login');return}
+  var tk=S.token,at=location.hash,seq=++authSeq;
+  function current(){return seq===authSeq&&S.token===tk&&location.hash===at}
+  page('<div class="card"><p>'+esc(P(k('wait')))+'</p></div>');
+  return call({action:'me',token:tk}).then(function(r){
+    if(!current())return;
+    if(!r.ok||!r.user)return logout();
+    S.user=r.user;
+    next();
+  },function(){
+    if(current())page('<div class="card err">'+esc(P(ERR.net))+'</div>'+backBtn('#home'));
+  });
+}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
 function statusTag(s){var a=STAT[s]||[s,s];return '<span class="tag'+(s==='Closed'?' g':'')+'">'+esc(a[0])+' · '+esc(a[1])+'</span>'}
 function typeTxt(t){if(!t)return P(['Not given','नहीं बताया']);var a=TYPES[t]||[t,t];return a[0]+' ('+a[1]+')'}
@@ -775,7 +781,7 @@ function wireIdBox(){var f=document.getElementById('idF');if(!f)return;f.onchang
   var lb=f.parentNode;lb.style.opacity='.6';lb.firstChild.textContent='⏳ ';
   /* A Seva Sathi who replaces a photo accepted the agreement with the first upload, so the tick box is not shown again. */var b={action:'uploadId',token:S.token,agree:!!ag||(S.user.role==='volunteer'&&!!S.user.hasId)};var en=document.getElementById('idEn');if(en&&en.value.trim())b.enrollment=en.value.trim();
   prepMany(xs).then(function(d){b.idCard=d;return call(b)}).then(function(r){if(!r.ok){lb.style.opacity='1';er.textContent=errMsg(r.error);er.hidden=false;return}
-    S.user.hasId=true;store.set('rf_user',JSON.stringify(S.user));box.outerHTML=idBox();wireIdBox()}).catch(function(e){lb.style.opacity='1';er.textContent=e&&e.message==='big'?P(ERR.big):P(ERR.net);er.hidden=false})}}
+    S.user.hasId=true;box.outerHTML=idBox();wireIdBox()}).catch(function(e){lb.style.opacity='1';er.textContent=e&&e.message==='big'?P(ERR.big):P(ERR.net);er.hidden=false})}}
 function advocate(){setNav('cases');needAuth(function(){
   if(S.user.role!=='advocate')return go('#cases');
   page(verifyCard(S.user)+idBox()+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>Adv. '+esc(S.user.name)+(S.user.verified?' <span class="tag g">✓ '+esc(k('vOk')[0])+'</span>':'')+'</h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p><div id="list">'+esc(P(k('wait')))+'</div></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
@@ -983,7 +989,7 @@ function prepMany(files){files=files.filter(Boolean);if(files.length<2)return pr
     var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);var y=0;hs.forEach(function(x){g.drawImage(x.im,0,y,Math.round(x.w*sc),Math.round(x.h*sc));y+=Math.round((x.h+12)*sc);try{URL.revokeObjectURL(x.im.src)}catch(e){}});
     return {name:'id-front-back.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.72)}})}
 
-function route(){if(visits)visits.stop();var h=location.hash||'#home';window.scrollTo(0,0);
+function route(){authSeq++;if(visits)visits.stop();var h=location.hash||'#home';window.scrollTo(0,0);
   if(h.indexOf('#visit/')===0){try{return visitView(decodeURIComponent(h.slice(7)))}catch(e){return go('#cases')}}
   if(h==='#reg-family')return regForm('client');if(h==='#reg-advocate')return regForm('advocate');if(h==='#reg-volunteer')return regForm('volunteer');if(h==='#reg-trainee')return regForm('trainee');if(h==='#trainee'){S.user=null;return traineeHome()}if(h==='#volunteer'){S.user=null;return volunteer()}if(h==='#learn')return learn();if(h==='#work')return work();if(h==='#team'){S.user=null;return team()}if(h==='#login')return login();
   if(h==='#cases'){if(!S.token)return login();S.user=null;return cases()}if(h==='#new-case')return newCase();if(h==='#advocate'){S.user=null;return advocate()}if(h==='#verify')return verifyPage();if(h.indexOf('#case/')===0)return caseView(decodeURIComponent(h.slice(6)));if(h==='#forgot')return forgot();if(h.indexOf('#id/')===0&&window.RFCard)return RFCard.verify(app,decodeURIComponent(h.slice(4)),call);

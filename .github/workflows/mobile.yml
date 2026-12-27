@@ -4,13 +4,29 @@ on:
     branches: [rihai-v3-review]
     paths: ['mobile/**', 'app/**', '.github/workflows/mobile.yml']
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Android build (production uses live data)"
+        type: choice
+        required: true
+        default: test
+        options: [test, production]
+      version_code:
+        description: "Unused Play version code"
+        type: string
+        required: true
+        default: "1"
 permissions:
   contents: read
 jobs:
   android:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    env:
+      RF_TEST: ${{ inputs.target == 'production' && '0' || '1' }}
+      VERSION_CODE: ${{ inputs.version_code || github.run_number }}
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,24 +35,54 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
         working-directory: mobile
-      - run: npm run www && npx cap add android && node native-config.mjs && npx --yes @capacitor/assets@3 generate --android && npx cap sync android
+      - name: Prepare Android project
         working-directory: mobile
-        env: { RF_TEST: '1' }
-      - run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const file='capacitor.config.json', cfg=JSON.parse(fs.readFileSync(file));
+          if(process.env.RF_TEST==='1'){
+            cfg.appId+='.test';
+            cfg.appName+=' TEST';
+            fs.writeFileSync(file,JSON.stringify(cfg));
+          }
+          JS
+          npm run www
+          npx cap add android
+          node native-config.mjs
+          npx --yes @capacitor/assets@3 generate --android
+          npx cap sync android
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const v=process.env.VERSION_CODE;
+          if(!/^[1-9][0-9]*$/.test(v)||Number(v)>2100000000) throw Error('Invalid version code');
+          const file='android/app/build.gradle', src=fs.readFileSync(file,'utf8');
+          const field=/\bversionCode\s+(?:=\s*)?\d+/g;
+          if(src.match(field)?.length!==1)throw Error('Check Gradle versionCode');
+          fs.writeFileSync(file,src.replace(field,'versionCode '+v));
+          const html=fs.readFileSync('android/app/src/main/assets/public/app/index.html','utf8');
+          const test=process.env.RF_TEST==='1';
+          const cfg=fs.readFileSync('build-www.mjs','utf8');
+          const urls=['LIVE','TEST'].map(k=>cfg.match(new RegExp("const "+k+"='([^']+)'"))?.[1]);
+          if(!urls.every(Boolean)||urls[0]===urls[1]||!html.includes("var API='"+urls[Number(test)]+"';")||html.includes(urls[Number(!test)])||html.includes('TEST APP -')!==test)throw Error('Wrong server or banner');
+          JS
+      - run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease
         working-directory: mobile/android
+      # Signs only when the foundation's own upload key is stored in the repository secrets.
+      - name: Sign the bundle
+        if: env.KEYSTORE_B64 != ''
+        working-directory: mobile/android/app/build/outputs/bundle/release
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env KEYSTORE_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 app-release.aab "$KEY_ALIAS"
+          jarsigner -verify app-release.aab
+          rm "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: rihai-test-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: rihai-${{ env.KEYSTORE_B64 != '' && 'signed' || 'unsigned' }}-${{ inputs.target || 'test' }}-${{ github.run_number }}
+          path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
-      # Public download link for phone testing: only when a commit message asks for it.
-      - if: contains(github.event.head_commit.message, '[publish-apk]')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk rihai-test.apk
-          gh release view test-apk >/dev/null 2>&1 || gh release create test-apk --prerelease --target "$GITHUB_SHA" --title "Rihai TEST app" --notes "Test build only. It talks to the separate test server, not to real data."
-          gh release upload test-apk rihai-test.apk --clobber
+          retention-days: 5
   ios:
     runs-on: macos-26
     steps:
