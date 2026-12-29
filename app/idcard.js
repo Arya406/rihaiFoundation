@@ -74,7 +74,7 @@ function box(u){if(!u||u.role!=='volunteer')return '';var k=u.card||{},ok=k.done
   return '<div class="card" id="rfCard" style="border:2px solid '+(ok?'#9DBB6B':'#C9A24A')+'"><div class="lbl">🪪 '+B('My ID Card','मेरा पहचान पत्र')+'</div>'+
     (ok?'<p style="margin:0 0 6px">✅ '+B('Your Rihai Foundation ID card is ready.','आपका रिहाई फाउंडेशन पहचान पत्र तैयार है।')+'</p><div id="rfCardView"></div>':
     '<p style="margin:0 0 8px">'+B('You get your Rihai Foundation ID card here in the app after these three steps:','ये तीन काम पूरे होने पर आपका रिहाई फाउंडेशन पहचान पत्र यहीं ऐप में मिलेगा:')+'</p>'+
-    step(!!u.hasId,'Upload your photo ID (Aadhaar or Driving licence)','अपना फ़ोटो पहचान पत्र (आधार या ड्राइविंग लाइसेंस) अपलोड करें')+
+    step(!!u.hasId,'Upload any one valid photo ID of your choice','अपनी पसंद का कोई एक मान्य पहचान-दस्तावेज़ अपलोड करें')+
     step(u.approved===true&&!!u.hasId,'The team checks your ID and approves you','टीम आपका ID देखकर स्वीकृति देगी')+
     step(false,'Complete the online training — starts 1 January 2027. One short video a day on our YouTube channel; answer that day\'s questions the same day.','ऑनलाइन ट्रेनिंग पूरी करें — 1 जनवरी 2027 से शुरू। हमारे YouTube चैनल पर रोज़ एक छोटा वीडियो; उसी दिन उसके सवालों के जवाब दें।')+
     '<div class="okbox" style="margin-top:10px">'+B('Those who complete the training directly get the benefit of the services the foundation provides in future.','ट्रेनिंग पूरी करने वालों को संस्था की तरफ से आगे मिलने वाली सेवाओं का लाभ सीधे मिलेगा।')+'</div>'+
