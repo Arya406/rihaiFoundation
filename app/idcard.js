@@ -7,7 +7,7 @@
 'use strict';
 var DIR='/app/idcard/',W=638,H=1011;
 var C={cream:'#F3EAD3',navy:'#1F2E63',gold:'#C9A24A'};
-var SOC=[['instagram','Instagram','https://instagram.com/rihaifoundation'],['youtube','YouTube','https://youtube.com/@rihaifoundation'],['facebook','Facebook','https://www.facebook.com/profile.php?id=61597019344131'],['whatsapp','WhatsApp Channel','https://whatsapp.com/channel/0029Vb81bpr5fM5TDHw5VA43'],['x','X','https://x.com/RihaiFoundation'],['linkedin','LinkedIn','https://www.linkedin.com/company/rihaifoundation/'],['telegram','Telegram','https://t.me/rihaifoundation'],['threads','Threads','https://www.threads.com/@rihaifoundation']];
+var SOC=[['instagram','Instagram','https://instagram.com/rihaifoundation'],['youtube','YouTube','https://youtube.com/@rihaifoundation'],['facebook','Facebook','https://www.facebook.com/profile.php?id=61597019344131'],['x','X','https://x.com/RihaiFoundation'],['linkedin','LinkedIn','https://www.linkedin.com/company/rihaifoundation/'],['telegram','Telegram','https://t.me/rihaifoundation'],['threads','Threads','https://www.threads.com/@rihaifoundation']];
 var FONTS=[['RFMukta','700','mukta-devanagari-700-normal'],['RFMukta','800','mukta-devanagari-800-normal'],['RFMont','500','montserrat-latin-500-normal'],['RFMont','700','montserrat-latin-700-normal'],['RFMont','800','montserrat-latin-800-normal'],['RFSerif','700','noto-serif-latin-700-normal']];
 var ready=null,IMG={};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
