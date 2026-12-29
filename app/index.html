@@ -215,7 +215,7 @@ var X={
  heroT:['Legal guidance for your family','आपके परिवार के लिए कानूनी मार्गदर्शन'],
  heroP:['Register your matter, track its status, and connect with advocates through Rihai Foundation.','अपना मामला दर्ज करें, स्टेटस देखें और रिहाई फाउंडेशन के ज़रिए अधिवक्ताओं से जुड़ें।'],
  family:['Register a legal matter','अपना मामला दर्ज करें'],familyS:['Register a court case — bail, FIR, cyber crime & more','कोर्ट का मामला दर्ज करें — बेल, FIR, साइबर क्राइम आदि'],
- advocate:['Join as an Advocate','अधिवक्ता जुड़ें'],advocateS:['Bar Council ID verification','बार काउंसिल ID सत्यापन'],
+ advocate:['Join as an Advocate','अधिवक्ता जुड़ें'],advocateS:['Join the advocate network','अधिवक्ता नेटवर्क से जुड़ें'],
  volunteer:['Join as a Volunteer','स्वयंसेवक जुड़ें'],volunteerS:['Students, social workers, anyone who wants to help','छात्र, समाजसेवी, जो भी मदद करना चाहे'],
  regVol:['Field volunteer (Seva Sathi) registration','सेवा साथी (फ़ील्ड वॉलंटियर) रजिस्ट्रेशन'],asTr:['Trainee','ट्रेनी'],regTr:['Trainee / Intern registration (law students)','ट्रेनी / इंटर्न रजिस्ट्रेशन (लॉ स्टूडेंट)'],asVol:['Seva Sathi','सेवा साथी'],
  occ:['What do you do?','आप क्या करते हैं?'],skills:['How would you like to help?','आप किस तरह मदद करना चाहेंगे?'],skillsH:['Choose one or more','एक या ज़्यादा चुनें'],
@@ -235,7 +235,7 @@ var X={
  consent:['I agree that my details will be seen only by the Rihai Foundation team for legal guidance, and that the Foundation does not promise the outcome of any case.','मैं सहमत हूँ कि मेरी जानकारी सिर्फ़ कानूनी मार्गदर्शन के लिए रिहाई फाउंडेशन की टीम देखेगी, और फ़ाउंडेशन किसी केस के नतीजे का वादा नहीं करता।'],
  privacy:['Privacy policy','गोपनीयता नीति'],register:['Register','रजिस्टर करें'],back:['Back','वापस'],
  barState:['Bar Council (state)','बार काउंसिल (राज्य)'],enroll:['Enrollment number','एनरोलमेंट नंबर'],batch:['LLB batch year','LLB बैच वर्ष'],
- idcard:['Bar Council ID card photo','बार काउंसिल ID कार्ड की फ़ोटो'],idH:['Clear photo; approval after verification','साफ़ फ़ोटो लें; जाँच के बाद मंज़ूरी'],
+ idcard:['Bar Council ID card photo','बार काउंसिल ID कार्ड की फ़ोटो'],idH:['Optional now — you can add it later','अभी वैकल्पिक — बाद में भी लगा सकते हैं'],
  loginT:['Log in','लॉगिन'],asFam:['My case','मेरा मामला'],asAdv:['Advocate','अधिवक्ता'],yourPin:['Your PIN','आपका PIN'],noAcc:['Create a new account','नया खाता बनाएँ'],
  hello:['Welcome','स्वागत है'],myCases:['My matters','मेरे मामले'],newCase:['Register a new matter','नया मामला दर्ज करें'],noCases:['No matter registered yet.','अभी कोई मामला दर्ज नहीं है।'],logout:['Log out','लॉगआउट'],
  adv:['Advocate','अधिवक्ता'],caseT:['Register a matter','मामला दर्ज करें'],
@@ -244,7 +244,7 @@ var X={
  desc:['What happened? Explain in simple words','क्या हुआ? आसान शब्दों में बताइए'],descH:['Tap 🎤 to speak instead of typing','🎤 दबाकर बोलकर भी लिख सकते हैं'],
  docs:['Documents (FIR, orders, ID etc.)','दस्तावेज़ (FIR, आदेश, ID आदि)'],docsH:['Photos or PDF, up to 5','फ़ोटो या PDF, अधिकतम 5'],submit:['Submit matter','मामला भेजें'],
  sent:['Your matter is registered. Case number:','आपका मामला दर्ज हो गया। केस नंबर:'],sentH:['Our team will contact you soon. You can see the status in My account.','हमारी टीम जल्द संपर्क करेगी। स्टेटस "मेरा खाता" में दिखेगा।'],
- pending:['Your registration is received. The team will verify your Bar Council ID and approve. Matters assigned to you will then appear here.','आपका रजिस्ट्रेशन मिल गया है। टीम बार काउंसिल ID जाँचकर मंज़ूरी देगी, उसके बाद सौंपे गए मामले यहाँ दिखेंगे।'],
+ pending:['Your registration is received. Matters assigned to you will appear here.','आपका रजिस्ट्रेशन मिल गया है। आपको सौंपे गए मामले यहाँ दिखेंगे।'],
  assigned:['Matters assigned to you','आपको सौंपे गए मामले'],noAssigned:['No matter assigned yet.','अभी कोई मामला सौंपा नहीं गया है।'],
  client:['Family','परिवार'],contactHidden:['Phone is shared after team approval','नंबर टीम की अनुमति के बाद दिखेगा'],wait:['Please wait…','कृपया रुकें…'],
  vT:['Verify your mobile number','अपना मोबाइल नंबर सत्यापित करें'],
@@ -638,7 +638,7 @@ function idPreview(inId,boxId){var f=document.getElementById(inId),bx=document.g
 /* ID card photo — advocates and volunteers can add or replace it any time from their home page. */
 function idBox(){var u=S.user;if(!u||(u.role!=='advocate'&&u.role!=='volunteer'))return '';var adv=u.role==='advocate',has=!!u.hasId;
   var t=adv?['Bar Council ID card','बार काउंसिल ID कार्ड']:['Your identity document','आपका पहचान-दस्तावेज़'];
-  var h=adv?['Take a clear photo of your Bar Council ID card and upload it here. Your enrolment is completed only after this.','अपने बार काउंसिल ID कार्ड की साफ़ फ़ोटो खींचकर यहाँ अपलोड करें। इसके बाद ही आपका एनरोलमेंट पूरा होगा।']:['Upload a clear photo of any one valid identity document — you can pick both front and back photos together. Photograph the card itself (the side with your name), not your own photo or selfie. It is optional for now.','सत्यापन हेतु किसी एक मान्य पहचान-दस्तावेज़ की साफ़ फ़ोटो अपलोड करें — आगे और पीछे दोनों फ़ोटो एक साथ चुन सकते हैं। कार्ड की ही फ़ोटो लगाएँ (जिस तरफ़ आपका नाम छपा है), अपनी फ़ोटो या सेल्फ़ी नहीं। अभी यह वैकल्पिक है।'];
+  var h=adv?['Bar Council ID card is optional now. You can upload a clear photo here later.','बार काउंसिल ID कार्ड अभी वैकल्पिक है। उसकी साफ़ फ़ोटो बाद में यहाँ लगा सकते हैं।']:['Upload a clear photo of any one valid identity document — you can pick both front and back photos together. Photograph the card itself (the side with your name), not your own photo or selfie. It is optional for now.','सत्यापन हेतु किसी एक मान्य पहचान-दस्तावेज़ की साफ़ फ़ोटो अपलोड करें — आगे और पीछे दोनों फ़ोटो एक साथ चुन सकते हैं। कार्ड की ही फ़ोटो लगाएँ (जिस तरफ़ आपका नाम छपा है), अपनी फ़ोटो या सेल्फ़ी नहीं। अभी यह वैकल्पिक है।'];
   return '<div class="card" id="idc" style="border:2px solid '+(has?'#9DBB6B;background:#F4F9EC':'#E8B04B;background:#FFF8EA')+'"><div class="lbl">🪪 '+esc(P(t))+'</div>'+
   (has?'<p style="margin:0 0 6px">✅ '+B(['ID card received. Thank you!','ID कार्ड मिल गया है। धन्यवाद!'])+'</p>':'<p style="margin:0 0 6px">'+B(h)+'</p>')+
   (adv?'<label>'+B(k('enroll'))+'</label><input id="idEn" placeholder="e.g. UP/1234/2015">':(has?'':idGuide()+agrHtml('idAg')))+
