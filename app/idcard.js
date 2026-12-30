@@ -73,9 +73,7 @@ function box(u){if(!u||u.role!=='volunteer')return '';var k=u.card||{},ok=k.done
   var step=function(done,en,hi){return '<div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><span>'+(done?'✅':'⬜')+'</span><span>'+B(en,hi)+'</span></div>'};
   return '<div class="card" id="rfCard" style="border:2px solid '+(ok?'#9DBB6B':'#C9A24A')+'"><div class="lbl">🪪 '+B('My ID Card','मेरा पहचान पत्र')+'</div>'+
     (ok?'<p style="margin:0 0 6px">✅ '+B('Your Rihai Foundation ID card is ready.','आपका रिहाई फाउंडेशन पहचान पत्र तैयार है।')+'</p><div id="rfCardView"></div>':
-    '<p style="margin:0 0 8px">'+B('You get your Rihai Foundation ID card here in the app after these three steps:','ये तीन काम पूरे होने पर आपका रिहाई फाउंडेशन पहचान पत्र यहीं ऐप में मिलेगा:')+'</p>'+
-    step(!!u.hasId,'Upload any one valid identity document','कोई एक मान्य पहचान-दस्तावेज़ अपलोड करें')+
-    step(u.approved===true&&!!u.hasId,'The team checks your ID and approves you','टीम आपका ID देखकर स्वीकृति देगी')+
+    '<p style="margin:0 0 8px">'+B('You get your Rihai Foundation ID card here in the app as soon as you complete the training:','ट्रेनिंग पूरी होते ही आपका रिहाई फाउंडेशन पहचान पत्र यहीं ऐप में मिलेगा:')+'</p>'+
     step(false,'Complete the online training — starts 1 January 2027. One short video a day on our YouTube channel; answer that day\'s questions the same day.','ऑनलाइन ट्रेनिंग पूरी करें — 1 जनवरी 2027 से शुरू। हमारे YouTube चैनल पर रोज़ एक छोटा वीडियो; उसी दिन उसके सवालों के जवाब दें।')+
     '<div class="okbox" style="margin-top:10px">'+B('Those who complete the training directly get the benefit of the services the foundation provides in future.','ट्रेनिंग पूरी करने वालों को संस्था की तरफ से आगे मिलने वाली सेवाओं का लाभ सीधे मिलेगा।')+'</div>'+
     '<a class="btn pri" style="background:#C4302B;box-shadow:none" target="_blank" rel="noopener" href="https://www.youtube.com/@RihaiFoundation?sub_confirmation=1">▶ '+B('Subscribe on YouTube for the training','ट्रेनिंग के लिए YouTube पर सब्सक्राइब करें')+'</a>'+
