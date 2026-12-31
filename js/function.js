@@ -431,3 +431,16 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz2qlO4X8p1x5SHn18lVu
 	/* Service Item List Prime End */
 	
 })(jQuery);
+/* Analytics: count phone, WhatsApp and "register a case" clicks. No personal data is sent. */
+(function () {
+	document.addEventListener('click', function (e) {
+		var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+		if (!a || typeof window.gtag !== 'function') return;
+		var h = a.getAttribute('href') || '', name = '';
+		if (h.indexOf('tel:') === 0) name = h.indexOf('7906996070') > -1 ? 'callbtn' : 'helpline_click';
+		else if (h.indexOf('wa.me/') > -1) name = 'wabtn';
+		else if (h.indexOf('#reg-family') > -1) name = 'register_case_click';
+		if (!name) return;
+		try { window.gtag('event', name, { send_to: 'G-PBBYKTL2RD', src: 'website', page: location.pathname }); } catch (err) {}
+	}, true);
+})();
