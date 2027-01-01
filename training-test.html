@@ -21,54 +21,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sa
 header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
 header img{width:40px;height:40px;border-radius:50%}header b{flex:1}
 header a{color:var(--p);font-weight:600;text-decoration:none;padding:10px;text-align:center;line-height:1.2}header small{display:block;font-size:12px}
-.hd{background:var(--deep);color:#fff;padding:18px 16px}.hd div,main{max-width:640px;margin:0 auto}
-h1{margin:0;font-size:22px;line-height:1.35}.hd span{color:var(--sun);font-size:17px}
+main{max-width:640px;margin:0 auto}
 main{padding:16px 14px 40px}
 #frame{width:100%;aspect-ratio:16/9;min-height:200px;background:#06302F;border-radius:14px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top b{font-size:18px}
-#tick{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#E6EFED;color:#8FA3A0}
-#tick.on{background:var(--ok);color:#fff}
-#tick svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#map{display:block;width:100%;height:16px;border-radius:8px;margin:14px 0 6px;background:#DCE9E6}
-.mut{color:var(--mut);font-size:14px}
-dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-dl div{background:var(--bg);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column-reverse}
-dt{font-size:13px;color:var(--mut)}dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .msg{background:#DDF3EE;border-radius:12px;padding:12px;margin-top:12px}.err{background:#FDECEC;color:#8C1A1A}
-ol{margin:8px 0 0;padding-left:22px}li{margin:6px 0}
-button{width:100%;min-height:48px;margin-top:14px;border:2px solid var(--p);border-radius:12px;background:#fff;color:var(--p);font:600 16px Inter,"Noto Sans Devanagari",sans-serif;cursor:pointer}
-footer{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
 <header><img src="/app/logo-app.png" alt=""><b>Rihai Foundation</b><a href="/">Home<small>होम</small></a></header>
-<div class="hd"><div><h1>Training video test</h1><span>प्रशिक्षण वीडियो की जाँच</span></div></div>
 <main>
   <div id="frame"><div id="player"></div></div>
   <div class="msg err" id="err" role="alert" hidden></div>
-  <section class="card">
-    <div class="top"><div><b>संस्था का परिचय</b><div class="mut" id="state">वीडियो चलाने के लिए ▶ दबाएँ</div></div>
-      <div id="tick" role="img" aria-label="अभी पूरा नहीं"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-    <canvas id="map" width="600" height="16" role="img" aria-label="देखे हुए हिस्से"></canvas>
-    <div class="mut">हरा = देखा हुआ हिस्सा। खाली = छोड़ा हुआ हिस्सा।</div>
-    <dl>
-      <div><dt>सचमुच देखा</dt><dd id="seen">0:00</dd></div>
-      <div><dt>कुल वीडियो</dt><dd id="total">–</dd></div>
-      <div><dt>पूरा हुआ</dt><dd id="pct">0%</dd></div>
-    </dl>
-    <div class="msg" id="done" role="status" hidden><b>वीडियो पूरा हुआ।</b> 95% देखने पर हरा निशान लग गया।</div>
-  </section>
-  <section class="card"><b>जाँच ऐसे करें</b>
-    <ol><li>थोड़ा वीडियो देखें: हरी पट्टी बढ़ेगी।</li><li>वीडियो आगे बढ़ाएँ: बीच का हिस्सा खाली रहेगा।</li><li>पेज बंद करके फिर खोलें: गिनती वहीं से चलेगी।</li><li>95% देखें: हरा निशान लगेगा।</li></ol>
-    <button id="reset" type="button">Start again · शुरू से जाँचें</button></section>
-  <footer>केवल जागरूकता के लिए। संस्था वकील नहीं है।</footer>
 </main>
 <script>
 /* Trial of the training watch counter. Counts each second of the video that really played;
-   skipped parts are not counted and a repeated part counts once. Saved on this phone only. */
+   skipped parts are not counted and a repeated part counts once. Saved on this phone only, nothing is shown on the page. */
 (function(){
 var VIDEO='bRPvx7wX-Ko',NEED=.95,KEY='rf_train_test_'+VIDEO,$=function(i){return document.getElementById(i)};
 var player,total=0,bits=[],pos=0,last=null,wall=0,done=false,started=false,sent=0;
@@ -76,12 +44,6 @@ try{var s=JSON.parse(localStorage.getItem(KEY));if(s){bits=s.b.split('').map(Num
 function save(){try{localStorage.setItem(KEY,JSON.stringify({b:bits.map(function(x){return x?1:0}).join(''),p:Math.floor(pos),d:done,s:started}))}catch(e){}}
 function ev(n,v){try{gtag('event',n,{video_id:VIDEO,value:v||0})}catch(e){}}
 function count(){var n=0;for(var i=0;i<total;i++)if(bits[i])n++;return n}
-function mmss(x){x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
-function draw(){var n=count(),c=$('map'),g=c.getContext('2d'),w=c.width/(total||1);
-  g.clearRect(0,0,c.width,c.height);g.fillStyle='#1A6B43';
-  for(var i=0;i<total;i++)if(bits[i])g.fillRect(i*w,0,w+.6,c.height);
-  $('seen').textContent=mmss(n);$('total').textContent=total?mmss(total):'–';$('pct').textContent=(total?Math.floor(n/total*100):0)+'%';
-  $('tick').className=done?'on':'';$('tick').setAttribute('aria-label',done?'वीडियो पूरा':'अभी पूरा नहीं');$('done').hidden=!done}
 function setTotal(){var d=Math.floor(player.getDuration()||0);if(d&&d!==total){total=d;bits.length=d;for(var i=0;i<d;i++)bits[i]=bits[i]||0}}
 function tick(){
   if(!player||!player.getPlayerState)return;
@@ -93,19 +55,17 @@ function tick(){
     if(d>0&&d<=can)for(var i=Math.max(0,Math.floor(last));i<=cur&&i<total;i++)if(i+.5>last&&i+.5<=cur)bits[i]=1}
   last=cur;wall=now;pos=cur;
   if(!done&&total&&count()>=Math.ceil(total*NEED)){done=true;save();ev('training_video_done',count())}
-  draw();if(now-sent>5000){sent=now;save()}}
+  if(now-sent>5000){sent=now;save()}}
 function fail(t){$('err').textContent=t;$('err').hidden=false}
 window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:VIDEO,
   playerVars:{playsinline:1,rel:0,start:done?0:Math.floor(pos),origin:location.origin},
-  events:{onReady:function(){$('err').hidden=true;setTotal();draw()},
-    onStateChange:function(e){var t={0:'वीडियो खत्म हुआ',1:'चल रहा है, समय गिना जा रहा है',2:'रुका हुआ है',3:'लोड हो रहा है'}[e.data];if(t)$('state').textContent=t;
+  events:{onReady:function(){$('err').hidden=true;setTotal()},
+    onStateChange:function(e){
       if(e.data===1&&!started){started=true;ev('training_video_start')}
       if(e.data===0||e.data===2)save()},
     onError:function(e){fail('वीडियो नहीं चला (कोड '+e.data+')। पेज दोबारा खोलें।')}}})};
 var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){fail('YouTube नहीं खुला। इंटरनेट देखकर पेज दोबारा खोलें।')};document.head.appendChild(sc);
 setInterval(tick,500);addEventListener('pagehide',save);
-$('reset').onclick=function(){bits=bits.map(function(){return 0});pos=0;last=null;done=false;started=false;save();draw();if(player&&player.seekTo){player.seekTo(0,true);player.pauseVideo()}};
-draw();
 })();
 </script>
 </body>
