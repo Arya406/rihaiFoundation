@@ -25,7 +25,15 @@ main{max-width:640px;margin:0 auto}
 main{padding:16px 14px 40px}
 #frame{width:100%;aspect-ratio:16/9;min-height:200px;background:#06302F;border-radius:14px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
-.msg{background:#DDF3EE;border-radius:12px;padding:12px;margin-top:12px}.err{background:#FDECEC;color:#8C1A1A}
+.msg{background:#DDF3EE;border-radius:12px;padding:12px 14px;margin-top:12px}.err{background:#FDECEC;color:#8C1A1A}
+.msg button{display:block;min-height:44px;margin-top:10px;padding:0 18px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+#list button{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+#list button[aria-current]{border-color:var(--p)}
+#list button:disabled{background:#EAF1EF;color:var(--mut);cursor:not-allowed}
+#list b{display:block;font-size:16px;line-height:1.4}#list small{font-size:14px;color:var(--mut)}
+#list svg{width:34px;height:34px;flex:none;padding:7px;border-radius:50%;background:#DDF3EE;color:var(--p);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#list .done svg{background:var(--ok);color:#fff}#list button:disabled svg{background:#DCE6E4;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -33,37 +41,65 @@ main{padding:16px 14px 40px}
 <main>
   <div id="frame"><div id="player"></div></div>
   <div class="msg err" id="err" role="alert" hidden></div>
+  <div class="msg" id="note" role="status" hidden></div>
+  <ol id="list" aria-label="प्रशिक्षण वीडियो"></ol>
 </main>
 <script>
-/* Trial of the training watch counter. Counts each second of the video that really played;
-   skipped parts are not counted and a repeated part counts once. Saved on this phone only, nothing is shown on the page. */
+/* Trial of the training module: a video opens only after 95% of the one before it has really played.
+   Skipped parts are not counted and a repeated part counts once. Saved on this phone only. */
 (function(){
-var VIDEO='bRPvx7wX-Ko',NEED=.95,KEY='rf_train_test_'+VIDEO,$=function(i){return document.getElementById(i)};
-var player,total=0,bits=[],pos=0,last=null,wall=0,done=false,started=false,sent=0;
-try{var s=JSON.parse(localStorage.getItem(KEY));if(s){bits=s.b.split('').map(Number);total=bits.length;pos=s.p||0;done=!!s.d;started=!!s.s}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({b:bits.map(function(x){return x?1:0}).join(''),p:Math.floor(pos),d:done,s:started}))}catch(e){}}
-function ev(n,v){try{gtag('event',n,{video_id:VIDEO,value:v||0})}catch(e){}}
-function count(){var n=0;for(var i=0;i<total;i++)if(bits[i])n++;return n}
-function setTotal(){var d=Math.floor(player.getDuration()||0);if(d&&d!==total){total=d;bits.length=d;for(var i=0;i<d;i++)bits[i]=bits[i]||0}}
-function tick(){
-  if(!player||!player.getPlayerState)return;
-  var now=Date.now();
-  if(player.getPlayerState()!==1){last=null;return}
-  setTotal();var cur=player.getCurrentTime();
-  if(last!==null){var d=cur-last,can=(now-wall)/1000*(player.getPlaybackRate()||1)+.7;
-    /* a jump longer than the real time passed is a skip, so it is not counted */
-    if(d>0&&d<=can)for(var i=Math.max(0,Math.floor(last));i<=cur&&i<total;i++)if(i+.5>last&&i+.5<=cur)bits[i]=1}
-  last=cur;wall=now;pos=cur;
-  if(!done&&total&&count()>=Math.ceil(total*NEED)){done=true;save();ev('training_video_done',count())}
-  if(now-sent>5000){sent=now;save()}}
+var VIDEOS=[
+  {id:'bRPvx7wX-Ko',t:'संस्था का परिचय'},
+  {id:'EfM7hv_BqyM',t:'साइबर ठगी से सावधान'},
+  {id:'k88P8obTgW4',t:'धोखाधड़ी की धारा: IPC 420 से BNS 318(4)'}];
+var NEED=.95,$=function(i){return document.getElementById(i)},IC={done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M8 5l11 7-11 7z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+var player,ready=false,cur=0,last=null,wall=0,sent=0;
+function key(v){return 'rf_train_test_'+v.id}
+VIDEOS.forEach(function(v){v.bits=[];v.pos=0;v.done=v.started=false;
+  try{var s=JSON.parse(localStorage.getItem(key(v)));if(s){v.bits=s.b.split('').map(Number);v.pos=s.p||0;v.done=!!s.d;v.started=!!s.s}}catch(e){}});
+function save(){var v=VIDEOS[cur];try{localStorage.setItem(key(v),JSON.stringify({b:v.bits.map(function(x){return x?1:0}).join(''),p:Math.floor(v.pos),d:v.done,s:v.started}))}catch(e){}}
+function ev(n,v,x){try{gtag('event',n,{video_id:v.id,value:x||0})}catch(e){}}
+function count(v){return v.bits.filter(Boolean).length}
+function open(i){return i===0||VIDEOS[i-1].done}
+function note(t,label,fn){var n=$('note');n.textContent=t||'';n.hidden=!t;if(label){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;n.appendChild(b)}}
 function fail(t){$('err').textContent=t;$('err').hidden=false}
-window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:VIDEO,
-  playerVars:{playsinline:1,rel:0,start:done?0:Math.floor(pos),origin:location.origin},
-  events:{onReady:function(){$('err').hidden=true;setTotal()},
-    onStateChange:function(e){
-      if(e.data===1&&!started){started=true;ev('training_video_start')}
-      if(e.data===0||e.data===2)save()},
+function list(){var ol=$('list');ol.textContent='';VIDEOS.forEach(function(v,i){
+  var li=document.createElement('li'),b=document.createElement('button'),o=open(i),w=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small');
+  b.type='button';b.disabled=!o;if(v.done)b.className='done';if(i===cur)b.setAttribute('aria-current','true');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(v.done?IC.done:o?IC.play:IC.lock)+'</svg>';
+  t.textContent=(i+1)+'. '+v.t;s.textContent=v.done?'पूरा हुआ':o?'देखें':'पहले वीडियो '+i+' पूरा देखें';
+  w.appendChild(t);w.appendChild(s);b.appendChild(w);b.onclick=function(){show(i)};li.appendChild(b);ol.appendChild(li)})}
+function at(v){return v.done?0:Math.floor(v.pos)}
+function show(i){if(!open(i)||!ready||i===cur)return;save();cur=i;last=null;note();$('err').hidden=true;list();
+  player.cueVideoById({videoId:VIDEOS[i].id,startSeconds:at(VIDEOS[i])});$('frame').scrollIntoView({block:'center'})}
+function onCurrent(){return (player.getVideoUrl()||'').indexOf(VIDEOS[cur].id)>=0}
+function tick(){
+  if(!ready)return;
+  var now=Date.now(),v=VIDEOS[cur];
+  if(player.getPlayerState()!==1||!onCurrent()){last=null;return}
+  var d=Math.floor(player.getDuration()||0);if(d&&d!==v.bits.length){v.bits.length=d;for(var k=0;k<d;k++)v.bits[k]=v.bits[k]||0}
+  var c=player.getCurrentTime(),n=v.bits.length;
+  if(last!==null){var g=c-last,can=(now-wall)/1000*(player.getPlaybackRate()||1)+.7;
+    /* a jump longer than the real time passed is a skip, so it is not counted */
+    if(g>0&&g<=can)for(var i=Math.max(0,Math.floor(last));i<=c&&i<n;i++)if(i+.5>last&&i+.5<=c)v.bits[i]=1}
+  last=c;wall=now;v.pos=c;
+  if(!v.done&&n&&count(v)>=Math.ceil(n*NEED)){v.done=true;save();ev('training_video_done',v,count(v));list();
+    if(cur<VIDEOS.length-1)note('अगला वीडियो खुल गया है।','अगला वीडियो देखें',function(){show(cur+1)});else note('सभी वीडियो पूरे हुए।')}
+  if(now-sent>5000){sent=now;save()}}
+function ended(){var v=VIDEOS[cur];if(v.done||!onCurrent())return;
+  note('वीडियो का कुछ हिस्सा छूट गया है। उसे देखने पर अगला वीडियो खुलेगा।','छूटा हुआ हिस्सा देखें',function(){
+    var m=0;while(m<v.bits.length&&v.bits[m])m++;note();last=null;player.seekTo(m,true);player.playVideo()})}
+window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:VIDEOS[cur].id,
+  playerVars:{playsinline:1,rel:0,start:at(VIDEOS[cur]),origin:location.origin},
+  events:{onReady:function(){ready=true;$('err').hidden=true},
+    onStateChange:function(e){var v=VIDEOS[cur];
+      if(e.data===1&&!v.started){v.started=true;ev('training_video_start',v)}
+      if(e.data===0||e.data===2)save();
+      if(e.data===0)setTimeout(ended,600)},
     onError:function(e){fail('वीडियो नहीं चला (कोड '+e.data+')। पेज दोबारा खोलें।')}}})};
+/* open on the first video that is not finished yet */
+while(cur<VIDEOS.length-1&&VIDEOS[cur].done)cur++;
+list();
 var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){fail('YouTube नहीं खुला। इंटरनेट देखकर पेज दोबारा खोलें।')};document.head.appendChild(sc);
 setInterval(tick,500);addEventListener('pagehide',save);
 })();
