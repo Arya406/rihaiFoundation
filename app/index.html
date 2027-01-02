@@ -351,7 +351,8 @@ function page(inner){app.innerHTML='<main style="padding-top:16px">'+inner+'</ma
 
 function regForm(role){setNav('');
   var tr=role==='trainee',adv=role==='advocate',vol=role==='volunteer',y=new Date().getFullYear(),years='<option value=""></option>';for(var i=y;i>=1960;i--)years+='<option>'+i+'</option>';
-  page('<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):tr?k('regTr'):k('regFam'))+'</h2>'+
+  /* A Seva Sathi who has already joined reaches the training from this page too (through the log-in, if needed). */
+  page((vol?'<div class="card"><h2>'+B(['My Training','मेरा प्रशिक्षण'])+'</h2><p class="mut" style="margin:6px 0 0">'+B(['For those who have already joined as a Seva Sathi.','जो पहले से सेवा साथी हैं, उनके लिए।'])+'</p><button class="btn pri" type="button" onclick="location.hash=\'#volunteer\'">'+B(['Start training','प्रशिक्षण शुरू करें'])+'</button></div>':'')+'<div class="card">'+backBtn('#home')+'<h2>'+B(adv?k('regAdv'):vol?k('regVol'):tr?k('regTr'):k('regFam'))+'</h2>'+
   '<form id="f" novalidate>'+(vol?'<div style="background:#FFF8EA;border:2px solid #E8B04B;border-radius:12px;padding:10px;margin:4px 0 12px"><p style="margin:0 0 8px">⚖️ '+B(['Advocate or law student? Please use your own form, not this one.','वकील हैं या लॉ पढ़ रहे हैं? यह फ़ॉर्म न भरें, अपना फ़ॉर्म भरें।'])+'</p>'+
     '<button class="btn ghost" type="button" style="margin:0 0 6px" onclick="location.hash=\'#reg-advocate\'">'+B(['I am an Advocate','मैं वकील हूँ'])+'</button><button class="btn ghost" type="button" style="margin:0" onclick="location.hash=\'#reg-trainee\'">'+B(['I am a Law student','मैं लॉ का छात्र/छात्रा हूँ'])+'</button></div>':'')+'<label>'+B(k('name'))+' *</label><input id="name" autocomplete="name">'+
   '<label>'+B(k('phone'))+' *</label><input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="98XXXXXXXX">'+distField()+
