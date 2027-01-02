@@ -32,6 +32,7 @@ h1{font-size:22px;line-height:1.35;margin:0}h1+p{margin:0 0 16px;color:#0A5F5B;f
 #frame iframe{width:100%;height:100%;border:0;display:block}
 .msg{background:#DDF3EE;border-radius:12px;padding:12px 14px;margin-top:12px}.err{background:#FDECEC;color:#8C1A1A}
 .msg .btn{width:auto;display:inline-flex;min-height:44px;margin-top:10px}
+.notice{background:#FFF4DC;border:1px solid var(--sun);border-radius:14px;padding:14px 16px;margin-bottom:16px}.notice b{display:block;line-height:1.4}.notice b+b{color:#0A5F5B}.notice p{margin:6px 0 0}
 .list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .list button{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 .list button[aria-current]{border-color:var(--p)}
@@ -51,6 +52,8 @@ footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
 <body>
 <header><img src="/app/logo-app.png" alt=""><b>Rihai Foundation</b><a href="/app#volunteer">Home<small>होम</small></a></header>
 <main>
+  <div class="notice" id="notice" role="note" hidden><b>Training starts on 5 January</b><b>प्रशिक्षण 5 जनवरी से शुरू होगा</b>
+    <p>अभी दिए गए वीडियो परिचय के हैं। इन्हें पहले देख लीजिए। इसके बाद के वीडियो 5 जनवरी को मिलेंगे।</p></div>
   <section id="start" hidden>
     <div class="card"><h1>My Training</h1><p>मेरा प्रशिक्षण</p>
       <button class="btn" id="go" type="button">Start training · प्रशिक्षण शुरू करें</button></div>
@@ -93,6 +96,8 @@ var MODULES=[
   {t:'कानून की समझ',list:'PLU8SphjRHU60',v:[]},
   {t:'मैदान का काम',list:'PLZB-1PCKXwzc',v:[]},
   {t:'अभ्यास',list:'PLHYEaPLCgdno',v:[]}];
+/* The notice goes away by itself when 5 January begins in India. */
+var BEFORE=Date.now()<Date.parse('2027-01-05T00:00:00+05:30');
 var NEED=.95,$=function(i){return document.getElementById(i)},SUB='rf_train_sub';
 var IC={done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M8 5l11 7-11 7z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',soon:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'};
 var player,ready=false,loading=false,mod=-1,cur=null,last=null,wall=0,sent=0;
@@ -146,7 +151,7 @@ function tick(){
   if(!v.done&&n&&seen>=Math.ceil(n*NEED)){v.done=true;save();ev('training_video_done',v,seen);
     var m=MODULES[mod],r=real(m),x=r[r.indexOf(v)+1];
     if(x)note('अगला वीडियो खुल गया है।','अगला वीडियो देखें',function(){location.hash='m'+(mod+1)+'-'+(m.v.indexOf(x)+1)});
-    else note('मॉड्यूल '+(mod+1)+' पूरा हुआ।','सभी मॉड्यूल देखें',function(){location.hash='modules'})}
+    else note('मॉड्यूल '+(mod+1)+' पूरा हुआ।'+(BEFORE?' आगे के वीडियो 5 जनवरी को मिलेंगे।':''),'सभी मॉड्यूल देखें',function(){location.hash='modules'})}
   if(now-sent>5000){sent=now;save()}}
 function ended(){var v=cur;if(!v||v.done||!onCurrent())return;
   note('वीडियो का कुछ हिस्सा छूट गया है। उसे देखने पर आगे बढ़ सकेंगे।','छूटा हुआ हिस्सा देखें',function(){
@@ -156,6 +161,7 @@ function route(){var h=location.hash.slice(1),p=/^m(\d+)(?:-(\d+))?$/.exec(h),i=
   if(p&&p[2]&&(!v||!vidOpen(M,v))){location.replace('#m'+(i+1));return}
   var scr=v?'watch':p?'vids':h==='modules'&&sub?'mods':'start';
   ['start','mods','vids','watch'].forEach(function(x){$(x).hidden=x!==scr});
+  $('notice').hidden=!BEFORE||scr==='watch';
   if(scr!=='watch'){save();if(ready)player.pauseVideo();cur=null}
   mod=i;
   if(scr==='mods')drawMods();
