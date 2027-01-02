@@ -82,7 +82,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
   <button class="x" id="subx" type="button">अभी नहीं</button>
 </dialog>
 <script>
-/* Seva Sathi training (trial). Button -> subscribe request -> modules -> list of videos -> the video.
+/* Seva Sathi training. Button -> subscribe request -> modules -> list of videos -> the video.
    A video opens after 95% of the one before it has really played; skipped parts are not counted
    and a repeated part counts once. A module opens when the one before it is complete.
    Progress is saved on this phone only. To add a lesson, add {id,t} to its module;
@@ -90,7 +90,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
 (function(){
 var MODULES=[
   {t:'परिचय',list:'PLG2_G69QSvxY',v:[{id:'bRPvx7wX-Ko',t:'संस्था का परिचय'},{t:'सेवा साथी और प्रशिक्षण'}]},
-  {t:'कानून की समझ',list:'PLU8SphjRHU60',v:[{id:'EfM7hv_BqyM',t:'साइबर ठगी से सावधान'},{id:'k88P8obTgW4',t:'धोखाधड़ी की धारा: IPC 420 से BNS 318(4)'}]},
+  {t:'कानून की समझ',list:'PLU8SphjRHU60',v:[]},
   {t:'मैदान का काम',list:'PLZB-1PCKXwzc',v:[]},
   {t:'अभ्यास',list:'PLHYEaPLCgdno',v:[]}];
 var NEED=.95,$=function(i){return document.getElementById(i)},SUB='rf_train_sub';
@@ -98,7 +98,7 @@ var IC={done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M8 5l11 7-11 7z
 var player,ready=false,loading=false,mod=-1,cur=null,last=null,wall=0,sent=0;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function key(v){return 'rf_train_test_'+v.id}
+function key(v){return 'rf_train_'+v.id}
 MODULES.forEach(function(m){m.v.forEach(function(v){v.bits=[];v.pos=0;v.done=v.started=false;if(!v.id)return;
   try{var s=JSON.parse(get(key(v)));if(s){v.bits=s.b.split('').map(Number);v.pos=s.p||0;v.done=!!s.d;v.started=!!s.s}}catch(e){}})});
 function save(){if(cur)put(key(cur),JSON.stringify({b:cur.bits.map(function(x){return x?1:0}).join(''),p:Math.floor(cur.pos),d:cur.done,s:cur.started}))}
