@@ -59,13 +59,17 @@ footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
     <h1>Training modules</h1><p>प्रशिक्षण के मॉड्यूल</p>
     <ol class="list" id="mlist" style="margin-top:0"></ol>
   </section>
-  <section id="watch" hidden>
+  <section id="vids" hidden>
     <button class="back" id="back" type="button">‹ All modules · सभी मॉड्यूल</button>
-    <h1 id="mname" style="margin-bottom:12px"></h1>
+    <h1 id="mname"></h1>
+    <ol class="list" id="vlist" aria-label="वीडियो"></ol>
+  </section>
+  <section id="watch" hidden>
+    <button class="back" id="back2" type="button">‹ All videos · वीडियो की सूची</button>
+    <h1 id="vname" style="margin-bottom:12px"></h1>
     <div id="frame"><div id="player"></div></div>
     <div class="msg err" id="err" role="alert" hidden></div>
     <div class="msg" id="note" role="status" hidden></div>
-    <ol class="list" id="vlist" aria-label="वीडियो"></ol>
   </section>
   <footer>केवल जागरूकता के लिए। संस्था वकील नहीं है।</footer>
 </main>
@@ -78,7 +82,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
   <button class="x" id="subx" type="button">अभी नहीं</button>
 </dialog>
 <script>
-/* Seva Sathi training (trial). Button -> subscribe request -> modules -> videos in order.
+/* Seva Sathi training (trial). Button -> subscribe request -> modules -> list of videos -> the video.
    A video opens after 95% of the one before it has really played; skipped parts are not counted
    and a repeated part counts once. A module opens when the one before it is complete.
    Progress is saved on this phone only. To add a lesson, add {id,t} to its module;
@@ -110,54 +114,59 @@ function row(title,sub,ic,off,done,now,fn){var li=document.createElement('li'),b
 function drawMods(){var ol=$('mlist');ol.textContent='';MODULES.forEach(function(m,i){var o=modOpen(i),d=modDone(m),n=real(m).length;
   ol.appendChild(row('मॉड्यूल '+(i+1)+': '+m.t,!n?'वीडियो जल्द आएँगे':d?'पूरा हुआ':o?'खोलें':'पहले पिछला मॉड्यूल पूरा करें',!n?'soon':d?'done':o?'play':'lock',!o,d,false,function(){location.hash='m'+(i+1)}))})}
 function drawVids(){var ol=$('vlist'),m=MODULES[mod];ol.textContent='';m.v.forEach(function(v,i){var o=vidOpen(m,v);
-  ol.appendChild(row((i+1)+'. '+v.t,!v.id?'जल्द आएगा':v.done?'पूरा हुआ':o?'देखें':'पहले पिछला वीडियो पूरा देखें',!v.id?'soon':v.done?'done':o?'play':'lock',!o,v.done,v===cur,function(){show(v)}))})}
+  ol.appendChild(row((i+1)+'. '+v.t,!v.id?'जल्द आएगा':v.done?'पूरा हुआ':o?'देखें':'पहले पिछला वीडियो पूरा देखें',!v.id?'soon':v.done?'done':o?'play':'lock',!o,v.done,false,function(){location.hash='m'+(mod+1)+'-'+(i+1)}))})}
 function note(t,label,fn){var n=$('note');n.textContent=t||'';n.hidden=!t;if(label){n.appendChild(document.createElement('br'));var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;n.appendChild(b)}}
 function fail(t){$('err').textContent=t;$('err').hidden=false}
 function at(v){return v.done?0:Math.floor(v.pos)}
-function show(v){if(v===cur)return;save();cur=v;last=null;note();$('err').hidden=true;drawVids();
-  if(ready){player.cueVideoById({videoId:v.id,startSeconds:at(v)})}else load();$('frame').scrollIntoView({block:'nearest'})}
+/* The video is only made ready here: YouTube counts a view when the viewer presses the player's own play button. */
+function show(v){if(v===cur)return;save();cur=v;last=null;note();$('err').hidden=true;$('vname').textContent=(MODULES[mod].v.indexOf(v)+1)+'. '+v.t;
+  if(ready){player.cueVideoById({videoId:v.id,startSeconds:at(v)})}else load()}
 function load(){if(loading)return;loading=true;
   window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:cur.id,playerVars:{playsinline:1,rel:0,start:at(cur),origin:location.origin},
     events:{onReady:function(){ready=true;$('err').hidden=true;if(cur&&!onCurrent())player.cueVideoById({videoId:cur.id,startSeconds:at(cur)})},
       onStateChange:function(e){if(!cur)return;
+        if(onCurrent()){if(e.data===1){if(last===null){last=player.getCurrentTime();wall=Date.now()}else credit()}else if(last!==null){credit();last=null}}
         if(e.data===1&&!cur.started&&onCurrent()){cur.started=true;ev('training_video_start',cur)}
         if(e.data===0||e.data===2)save();
         if(e.data===0)setTimeout(ended,600)},
       onError:function(e){fail('वीडियो नहीं चला (कोड '+e.data+')। पेज दोबारा खोलें।')}}})};
   var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){loading=false;fail('YouTube नहीं खुला। इंटरनेट देखकर पेज दोबारा खोलें।')};document.head.appendChild(s)}
 function onCurrent(){return !!cur&&(player.getVideoUrl()||'').indexOf(cur.id)>=0}
-function tick(){
-  if(!ready||!cur)return;
-  var now=Date.now(),v=cur;
-  if(player.getPlayerState()!==1||!onCurrent()){last=null;return}
-  var d=Math.floor(player.getDuration()||0);if(d&&d!==v.bits.length){v.bits.length=d;for(var k=0;k<d;k++)v.bits[k]=v.bits[k]||0}
+/* credit what really played since the last look; a jump longer than the real time passed is a skip, so it is not counted */
+function credit(){var v=cur,now=Date.now(),d=Math.floor(player.getDuration()||0);
+  if(d&&d!==v.bits.length){v.bits.length=d;for(var k=0;k<d;k++)v.bits[k]=v.bits[k]||0}
   var c=player.getCurrentTime(),n=v.bits.length;
   if(last!==null){var g=c-last,can=(now-wall)/1000*(player.getPlaybackRate()||1)+.7;
-    /* a jump longer than the real time passed is a skip, so it is not counted */
     if(g>0&&g<=can)for(var i=Math.max(0,Math.floor(last));i<=c&&i<n;i++)if(i+.5>last&&i+.5<=c)v.bits[i]=1}
-  last=c;wall=now;v.pos=c;
+  last=c;wall=now;v.pos=c}
+function tick(){
+  if(!ready||!cur||player.getPlayerState()!==1||!onCurrent())return;
+  credit();var v=cur,n=v.bits.length,now=Date.now();
   var seen=v.bits.filter(Boolean).length;
-  if(!v.done&&n&&seen>=Math.ceil(n*NEED)){v.done=true;save();ev('training_video_done',v,seen);drawVids();
+  if(!v.done&&n&&seen>=Math.ceil(n*NEED)){v.done=true;save();ev('training_video_done',v,seen);
     var m=MODULES[mod],r=real(m),x=r[r.indexOf(v)+1];
-    if(x)note('अगला वीडियो खुल गया है।','अगला वीडियो देखें',function(){show(x)});
+    if(x)note('अगला वीडियो खुल गया है।','अगला वीडियो देखें',function(){location.hash='m'+(mod+1)+'-'+(m.v.indexOf(x)+1)});
     else note('मॉड्यूल '+(mod+1)+' पूरा हुआ।','सभी मॉड्यूल देखें',function(){location.hash='modules'})}
   if(now-sent>5000){sent=now;save()}}
 function ended(){var v=cur;if(!v||v.done||!onCurrent())return;
   note('वीडियो का कुछ हिस्सा छूट गया है। उसे देखने पर आगे बढ़ सकेंगे।','छूटा हुआ हिस्सा देखें',function(){
     var m=0;while(m<v.bits.length&&v.bits[m])m++;note();last=null;player.seekTo(m,true);player.playVideo()})}
-function route(){var h=location.hash.slice(1),m=/^m(\d+)$/.exec(h),i=m?+m[1]-1:-1,sub=get(SUB)==='1';
-  if(m&&(!sub||!MODULES[i]||!modOpen(i))){location.replace('#modules');return}
-  var scr=m?'watch':h==='modules'&&sub?'mods':'start';
-  ['start','mods','watch'].forEach(function(x){$(x).hidden=x!==scr});
-  if(scr!=='watch'){save();if(ready)player.pauseVideo();cur=null;mod=-1}
+function route(){var h=location.hash.slice(1),p=/^m(\d+)(?:-(\d+))?$/.exec(h),i=p?+p[1]-1:-1,sub=get(SUB)==='1',M=MODULES[i],v=p&&p[2]&&M?M.v[+p[2]-1]:null;
+  if(p&&(!sub||!M||!modOpen(i))){location.replace('#modules');return}
+  if(p&&p[2]&&(!v||!vidOpen(M,v))){location.replace('#m'+(i+1));return}
+  var scr=v?'watch':p?'vids':h==='modules'&&sub?'mods':'start';
+  ['start','mods','vids','watch'].forEach(function(x){$(x).hidden=x!==scr});
+  if(scr!=='watch'){save();if(ready)player.pauseVideo();cur=null}
+  mod=i;
   if(scr==='mods')drawMods();
-  if(scr==='watch'){mod=i;var M=MODULES[i],r=real(M);$('mname').textContent='मॉड्यूल '+(i+1)+': '+M.t;cur=null;
-    show(r.filter(function(v){return !v.done})[0]||r[0])}
+  if(scr==='vids'){$('mname').textContent='मॉड्यूल '+(i+1)+': '+M.t;drawVids()}
+  if(scr==='watch')show(v);
   if(h==='modules'&&!sub)ask();else if($('sub').open)$('sub').close();
   window.scrollTo(0,0)}
 function ask(){if(!$('sub').open)$('sub').showModal()}
 $('go').onclick=function(){if(location.hash==='#modules')route();else location.hash='modules'};
 $('back').onclick=function(){location.hash='modules'};
+$('back2').onclick=function(){location.hash='m'+(mod+1)};
 $('subgo').onclick=function(){ev('training_subscribe_click');$('subok').textContent='Subscribe कर लिया, आगे बढ़ें'};
 $('subok').onclick=function(){put(SUB,'1');$('sub').close();route()};
 $('subx').onclick=function(){$('sub').close()};
