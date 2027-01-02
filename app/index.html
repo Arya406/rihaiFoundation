@@ -663,12 +663,12 @@ function advocate(){setNav('cases');needAuth(function(){
       '<p>'+esc(c.description)+'</p><p>'+esc(P(k('client')))+': <b>'+esc(c.clientName)+'</b>'+(c.clientPhone?' — <a href="tel:'+esc(c.clientPhone)+'">'+esc(c.clientPhone)+'</a>':'<br><small class="mut">'+esc(P(k('contactHidden')))+'</small>')+'</p>'+docsBlock(c.caseId)+updForm(c)+'<button class="btn ghost" type="button" onclick="location.hash=\'#case/'+encodeURIComponent(c.caseId)+'\'">📋 '+B(['All updates','सभी अपडेट'])+' →</button></div>'}).join(''):'<p class="mut">'+esc(P(k('noAssigned')))+'</p>');wireUpdForms(el);wireDocs(el)}).catch(function(){document.getElementById('list').textContent=P(ERR.net)});
 })}
 
-/* Training: only an approved Seva Sathi gets the button; the page itself asks to subscribe and then shows the modules. */
-function trainCard(u){return '<div class="card"><h2>'+B(['My Training','मेरा प्रशिक्षण'])+'</h2>'+(u.approved===true?'<a class="btn pri" href="/app/training#modules">'+B(['Start training','प्रशिक्षण शुरू करें'])+'</a>':'<p class="mut" style="margin:8px 0 0">'+B(['Training opens once your registration is approved.','स्वीकृति मिलने के बाद प्रशिक्षण खुलेगा।'])+'</p>')+'</div>'}
+/* Training is open to every Seva Sathi, approved or not; the page itself asks to subscribe and then shows the modules. */
+function trainCard(){return '<div class="card"><h2>'+B(['My Training','मेरा प्रशिक्षण'])+'</h2><a class="btn pri" href="/app/training#modules">'+B(['Start training','प्रशिक्षण शुरू करें'])+'</a></div>'}
 function volunteer(){setNav('cases');needAuth(function(){
   if(S.user.role!=='volunteer')return go(homeOf(S.user.role));
   var ok=S.user.approved===true&&!!S.user.hasId;
-  page(verifyCard(S.user)+trainCard(S.user)+idBox()+(window.RFCard?RFCard.box(S.user):'')+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
+  page(verifyCard(S.user)+trainCard()+idBox()+(window.RFCard?RFCard.box(S.user):'')+'<div class="card"><div class="lbl">'+esc(P(k('hello')))+'</div><h2>'+esc(S.user.name)+' <span class="tag'+(ok?' g':'')+'">🤝 '+esc(P(k('asVol')))+'</span></h2><p class="mut">'+esc(S.user.district)+', '+esc(S.user.state)+'</p>'+
   '<div class="okbox">'+B(ok?k('volOk'):S.user.approved===true?['You are now a Seva Sathi. Complete the training when your batch starts.','आप सेवा साथी बन गए हैं। आपका बैच शुरू होने पर ट्रेनिंग पूरी कीजिए।']:k('volPending'))+'</div>'+
   '<a class="btn pri" style="background:#14803F;box-shadow:none" target="_blank" rel="noopener" href="https://wa.me/917906996070?text='+encodeURIComponent('Volunteer — '+S.user.name+' ('+S.user.district+')')+'">'+WA+' '+B(k('volTeam'))+'</a></div><button class="btn ghost" id="lo">'+esc(P(k('logout')))+'</button>');
   document.getElementById('lo').onclick=logout;wireIdBox();if(window.RFCard)RFCard.wire(S.user);
