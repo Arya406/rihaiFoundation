@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config','G-PBBYKTL2RD',{send_page_view:false});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBBYKTL2RD"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Training · Rihai Foundation</title>
+<link rel="icon" href="/images/logo/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0A7C78;--deep:#063B3A;--bg:#F2F7F6;--ink:#12211F;--mut:#556966;--line:#DCE9E6;--ok:#1A6B43;--sun:#FFB238}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+header img{width:40px;height:40px;border-radius:50%}header b{flex:1}
+header a{color:var(--p);font-weight:600;text-decoration:none;padding:10px;text-align:center;line-height:1.2}header small{display:block;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;line-height:1.35;margin:0}h1+p{margin:0 0 16px;color:#0A5F5B;font-size:17px}
+.back{min-height:44px;border:0;background:none;color:var(--p);font-weight:600;padding:0 8px 0 0;margin-bottom:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 16px;border:0;border-radius:12px;background:var(--p);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.btn.red{background:#B3261E}.btn.line{background:#fff;color:var(--p);border:2px solid var(--p)}
+#frame{width:100%;aspect-ratio:16/9;min-height:200px;background:#06302F;border-radius:14px;overflow:hidden}
+#frame iframe{width:100%;height:100%;border:0;display:block}
+.msg{background:#DDF3EE;border-radius:12px;padding:12px 14px;margin-top:12px}.err{background:#FDECEC;color:#8C1A1A}
+.msg .btn{width:auto;display:inline-flex;min-height:44px;margin-top:10px}
+.list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.list button{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.list button[aria-current]{border-color:var(--p)}
+.list button:disabled{background:#EAF1EF;color:var(--mut);cursor:not-allowed}
+.list b{display:block;line-height:1.4}.list small{font-size:14px;color:var(--mut)}
+.list svg{width:36px;height:36px;flex:none;padding:8px;border-radius:50%;background:#DDF3EE;color:var(--p);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.list .done svg{background:var(--ok);color:#fff}.list button:disabled svg{background:#DCE6E4;color:var(--mut)}
+dialog{width:min(92vw,380px);border:0;border-radius:20px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:rgba(6,48,47,.6)}
+dialog img{display:block;width:72px;height:72px;border-radius:50%;margin:0 auto 10px}
+dialog h2{margin:0;font-size:20px;line-height:1.4;text-align:center}dialog p{margin:8px 0 16px;text-align:center}
+dialog .btn+.btn{margin-top:10px}
+.x{width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<header><img src="/app/logo-app.png" alt=""><b>Rihai Foundation</b><a href="/app#volunteer">Home<small>होम</small></a></header>
+<main>
+  <section id="start" hidden>
+    <div class="card"><h1>My Training</h1><p>मेरा प्रशिक्षण</p>
+      <button class="btn" id="go" type="button">Start training · प्रशिक्षण शुरू करें</button></div>
+  </section>
+  <section id="mods" hidden>
+    <h1>Training modules</h1><p>प्रशिक्षण के मॉड्यूल</p>
+    <ol class="list" id="mlist" style="margin-top:0"></ol>
+  </section>
+  <section id="watch" hidden>
+    <button class="back" id="back" type="button">‹ All modules · सभी मॉड्यूल</button>
+    <h1 id="mname" style="margin-bottom:12px"></h1>
+    <div id="frame"><div id="player"></div></div>
+    <div class="msg err" id="err" role="alert" hidden></div>
+    <div class="msg" id="note" role="status" hidden></div>
+    <ol class="list" id="vlist" aria-label="वीडियो"></ol>
+  </section>
+  <footer>केवल जागरूकता के लिए। संस्था वकील नहीं है।</footer>
+</main>
+<dialog id="sub" aria-labelledby="subh">
+  <img src="/app/logo-app.png" alt="">
+  <h2 id="subh">प्रशिक्षण शुरू करने के लिए चैनल को Subscribe करें</h2>
+  <p>सभी पाठ हमारे YouTube चैनल पर हैं। Subscribe करके घंटी दबाएँ, ताकि नए पाठ की सूचना मिले।</p>
+  <a class="btn red" id="subgo" target="_blank" rel="noopener" href="https://www.youtube.com/@RihaiFoundation?sub_confirmation=1">Subscribe करें</a>
+  <button class="btn line" id="subok" type="button">पहले से Subscribe है, आगे बढ़ें</button>
+  <button class="x" id="subx" type="button">अभी नहीं</button>
+</dialog>
+<script>
+/* Seva Sathi training (trial). Button -> subscribe request -> modules -> videos in order.
+   A video opens after 95% of the one before it has really played; skipped parts are not counted
+   and a repeated part counts once. A module opens when the one before it is complete.
+   Progress is saved on this phone only. To add a lesson, add {id,t} to its module;
+   an entry without an id shows as "coming soon" and blocks nothing. */
+(function(){
+var MODULES=[
+  {t:'परिचय',list:'PLG2_G69QSvxY',v:[{id:'bRPvx7wX-Ko',t:'संस्था का परिचय'},{t:'सेवा साथी और प्रशिक्षण'}]},
+  {t:'कानून की समझ',list:'PLU8SphjRHU60',v:[{id:'EfM7hv_BqyM',t:'साइबर ठगी से सावधान'},{id:'k88P8obTgW4',t:'धोखाधड़ी की धारा: IPC 420 से BNS 318(4)'}]},
+  {t:'मैदान का काम',list:'PLZB-1PCKXwzc',v:[]},
+  {t:'अभ्यास',list:'PLHYEaPLCgdno',v:[]}];
+var NEED=.95,$=function(i){return document.getElementById(i)},SUB='rf_train_sub';
+var IC={done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M8 5l11 7-11 7z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',soon:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'};
+var player,ready=false,loading=false,mod=-1,cur=null,last=null,wall=0,sent=0;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function key(v){return 'rf_train_test_'+v.id}
+MODULES.forEach(function(m){m.v.forEach(function(v){v.bits=[];v.pos=0;v.done=v.started=false;if(!v.id)return;
+  try{var s=JSON.parse(get(key(v)));if(s){v.bits=s.b.split('').map(Number);v.pos=s.p||0;v.done=!!s.d;v.started=!!s.s}}catch(e){}})});
+function save(){if(cur)put(key(cur),JSON.stringify({b:cur.bits.map(function(x){return x?1:0}).join(''),p:Math.floor(cur.pos),d:cur.done,s:cur.started}))}
+function ev(n,v,x){try{gtag('event',n,{video_id:v?v.id:'',value:x||0})}catch(e){}}
+function real(m){return m.v.filter(function(v){return v.id})}
+function modDone(m){var r=real(m);return r.length>0&&r.every(function(v){return v.done})}
+function modOpen(i){if(!real(MODULES[i]).length)return false;for(var k=0;k<i;k++)if(real(MODULES[k]).length&&!modDone(MODULES[k]))return false;return true}
+function vidOpen(m,v){if(!v.id)return false;var r=real(m),i=r.indexOf(v);return i===0||r[i-1].done}
+function row(title,sub,ic,off,done,now,fn){var li=document.createElement('li'),b=document.createElement('button'),w=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small');
+  b.type='button';b.disabled=off;if(done)b.className='done';if(now)b.setAttribute('aria-current','true');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg>';t.textContent=title;s.textContent=sub;
+  w.appendChild(t);w.appendChild(s);b.appendChild(w);b.onclick=fn;li.appendChild(b);return li}
+function drawMods(){var ol=$('mlist');ol.textContent='';MODULES.forEach(function(m,i){var o=modOpen(i),d=modDone(m),n=real(m).length;
+  ol.appendChild(row('मॉड्यूल '+(i+1)+': '+m.t,!n?'वीडियो जल्द आएँगे':d?'पूरा हुआ':o?'खोलें':'पहले पिछला मॉड्यूल पूरा करें',!n?'soon':d?'done':o?'play':'lock',!o,d,false,function(){location.hash='m'+(i+1)}))})}
+function drawVids(){var ol=$('vlist'),m=MODULES[mod];ol.textContent='';m.v.forEach(function(v,i){var o=vidOpen(m,v);
+  ol.appendChild(row((i+1)+'. '+v.t,!v.id?'जल्द आएगा':v.done?'पूरा हुआ':o?'देखें':'पहले पिछला वीडियो पूरा देखें',!v.id?'soon':v.done?'done':o?'play':'lock',!o,v.done,v===cur,function(){show(v)}))})}
+function note(t,label,fn){var n=$('note');n.textContent=t||'';n.hidden=!t;if(label){n.appendChild(document.createElement('br'));var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;n.appendChild(b)}}
+function fail(t){$('err').textContent=t;$('err').hidden=false}
+function at(v){return v.done?0:Math.floor(v.pos)}
+function show(v){if(v===cur)return;save();cur=v;last=null;note();$('err').hidden=true;drawVids();
+  if(ready){player.cueVideoById({videoId:v.id,startSeconds:at(v)})}else load();$('frame').scrollIntoView({block:'nearest'})}
+function load(){if(loading)return;loading=true;
+  window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:cur.id,playerVars:{playsinline:1,rel:0,start:at(cur),origin:location.origin},
+    events:{onReady:function(){ready=true;$('err').hidden=true;if(cur&&!onCurrent())player.cueVideoById({videoId:cur.id,startSeconds:at(cur)})},
+      onStateChange:function(e){if(!cur)return;
+        if(e.data===1&&!cur.started&&onCurrent()){cur.started=true;ev('training_video_start',cur)}
+        if(e.data===0||e.data===2)save();
+        if(e.data===0)setTimeout(ended,600)},
+      onError:function(e){fail('वीडियो नहीं चला (कोड '+e.data+')। पेज दोबारा खोलें।')}}})};
+  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){loading=false;fail('YouTube नहीं खुला। इंटरनेट देखकर पेज दोबारा खोलें।')};document.head.appendChild(s)}
+function onCurrent(){return !!cur&&(player.getVideoUrl()||'').indexOf(cur.id)>=0}
+function tick(){
+  if(!ready||!cur)return;
+  var now=Date.now(),v=cur;
+  if(player.getPlayerState()!==1||!onCurrent()){last=null;return}
+  var d=Math.floor(player.getDuration()||0);if(d&&d!==v.bits.length){v.bits.length=d;for(var k=0;k<d;k++)v.bits[k]=v.bits[k]||0}
+  var c=player.getCurrentTime(),n=v.bits.length;
+  if(last!==null){var g=c-last,can=(now-wall)/1000*(player.getPlaybackRate()||1)+.7;
+    /* a jump longer than the real time passed is a skip, so it is not counted */
+    if(g>0&&g<=can)for(var i=Math.max(0,Math.floor(last));i<=c&&i<n;i++)if(i+.5>last&&i+.5<=c)v.bits[i]=1}
+  last=c;wall=now;v.pos=c;
+  var seen=v.bits.filter(Boolean).length;
+  if(!v.done&&n&&seen>=Math.ceil(n*NEED)){v.done=true;save();ev('training_video_done',v,seen);drawVids();
+    var m=MODULES[mod],r=real(m),x=r[r.indexOf(v)+1];
+    if(x)note('अगला वीडियो खुल गया है।','अगला वीडियो देखें',function(){show(x)});
+    else note('मॉड्यूल '+(mod+1)+' पूरा हुआ।','सभी मॉड्यूल देखें',function(){location.hash='modules'})}
+  if(now-sent>5000){sent=now;save()}}
+function ended(){var v=cur;if(!v||v.done||!onCurrent())return;
+  note('वीडियो का कुछ हिस्सा छूट गया है। उसे देखने पर आगे बढ़ सकेंगे।','छूटा हुआ हिस्सा देखें',function(){
+    var m=0;while(m<v.bits.length&&v.bits[m])m++;note();last=null;player.seekTo(m,true);player.playVideo()})}
+function route(){var h=location.hash.slice(1),m=/^m(\d+)$/.exec(h),i=m?+m[1]-1:-1,sub=get(SUB)==='1';
+  if(m&&(!sub||!MODULES[i]||!modOpen(i))){location.replace('#modules');return}
+  var scr=m?'watch':h==='modules'&&sub?'mods':'start';
+  ['start','mods','watch'].forEach(function(x){$(x).hidden=x!==scr});
+  if(scr!=='watch'){save();if(ready)player.pauseVideo();cur=null;mod=-1}
+  if(scr==='mods')drawMods();
+  if(scr==='watch'){mod=i;var M=MODULES[i],r=real(M);$('mname').textContent='मॉड्यूल '+(i+1)+': '+M.t;cur=null;
+    show(r.filter(function(v){return !v.done})[0]||r[0])}
+  if(h==='modules'&&!sub)ask();else if($('sub').open)$('sub').close();
+  window.scrollTo(0,0)}
+function ask(){if(!$('sub').open)$('sub').showModal()}
+$('go').onclick=function(){if(location.hash==='#modules')route();else location.hash='modules'};
+$('back').onclick=function(){location.hash='modules'};
+$('subgo').onclick=function(){ev('training_subscribe_click');$('subok').textContent='Subscribe कर लिया, आगे बढ़ें'};
+$('subok').onclick=function(){put(SUB,'1');$('sub').close();route()};
+$('subx').onclick=function(){$('sub').close()};
+addEventListener('hashchange',route);setInterval(tick,500);addEventListener('pagehide',save);
+route();
+})();
+</script>
+</body>
+</html>
